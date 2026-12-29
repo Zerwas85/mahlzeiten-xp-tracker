@@ -137,20 +137,6 @@
       object-fit: cover;
     }
 
-    .img-fallback {
-      padding: 16px;
-      text-align: center;
-      color: var(--gold);
-      background: repeating-linear-gradient(
-        -45deg,
-        #131b15,
-        #131b15 10px,
-        #1b261e 10px,
-        #1b261e 20px
-      );
-      font-size: 0.86rem;
-    }
-
     .milestone {
       padding: 10px 12px;
       background: var(--card-2);
@@ -294,11 +280,7 @@
       <div class="bar-wrap"><div class="bar" id="levelBar" style="width: 0%"></div></div>
 
       <div class="stage-hero">
-        <img id="stageImg" src="./level-01-neuling.jpg" alt="Stufen-Bild" />
-        <div id="imgFallback" class="img-fallback" style="display:none;">
-          Bild nicht gefunden: <strong id="missingFileName">level-01-neuling.jpg</strong><br />
-          <button type="button" id="retryImgBtn" style="margin-top:8px;">Bild neu laden</button>
-        </div>
+        <img id="stageImg" src="level-01-neuling.jpg" alt="Stufen-Bild" />
         <div class="milestone">
           <div class="row">
             <strong id="stageTitle">Stufe: Feld-Neuling</strong>
@@ -452,7 +434,7 @@
   <section class="card">
     <div class="row">
       <h2>Heute weggemampft (bis 05:59:59)</h2>
-      <span class="muted" id="entryCount">0 Posten</span>
+      <span class="muted" id="entryCount">0 Einträge</span>
     </div>
     <ul id="logList"></ul>
   </section>
@@ -470,9 +452,8 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v5";
+    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v6";
     const DAILY_ANCHOR = 2000;
-    const RAW_BASE = "https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/main/";
 
     const STAGES = [
       { min: 1,  img: "level-01-neuling.jpg",     title: "Feld-Neuling",       gear: "Kurze Hose, Leih-Maske, erste Schritte", stamp: "Start-Markierer" },
@@ -482,6 +463,17 @@
       { min: 71, img: "level-71-multicam.jpg",    title: "MultiCam-Aufbau",    gear: "EMF 100 + HDR 50, saubere Routine", stamp: "Bessere Luftausbeute" },
       { min: 91, img: "level-91-endstufe.jpg",    title: "Endstufe (Aktuell)", gear: "Delta Six MultiCam, JT Spectra 8 (Lüfter vorn, Osmo 5 hinten)", stamp: "Feld-Routine" }
     ];
+
+    function getImageCandidates(filename) {
+      const repoPath = window.location.pathname.replace(/\/[^/]*$/, "/");
+      return [
+        `${repoPath}${filename}`,
+        `./${filename}`,
+        `${filename}`,
+        `https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/main/${filename}`,
+        `https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/master/${filename}`
+      ];
+    }
 
     function getLogicalDayKey(date = new Date()) {
       const shifted = new Date(date.getTime() - 6 * 60 * 60 * 1000);
@@ -674,27 +666,17 @@
 
     function loadStageImage(stage) {
       const img = document.getElementById("stageImg");
-      const fallback = document.getElementById("imgFallback");
-      const missingName = document.getElementById("missingFileName");
-      fallback.style.display = "none";
-      img.style.display = "block";
-      let triedRaw = false;
+      const candidates = getImageCandidates(stage.img);
+      let idx = 0;
 
-      img.onerror = () => {
-        if (!triedRaw) {
-          triedRaw = true;
-          img.src = `${RAW_BASE}${stage.img}`;
-          return;
-        }
-        img.style.display = "none";
-        missingName.textContent = stage.img;
-        fallback.style.display = "block";
-      };
-      img.onload = () => {
-        fallback.style.display = "none";
-        img.style.display = "block";
-      };
-      img.src = `./${stage.img}`;
+      function tryNext() {
+        if (idx >= candidates.length) return;
+        const url = candidates[idx++];
+        img.onerror = tryNext;
+        img.src = url;
+      }
+
+      tryNext();
     }
 
     function render() {
@@ -805,8 +787,6 @@
       renderCustomSections();
     });
 
-    document.getElementById("retryImgBtn").addEventListener("click", () => loadStageImage(getStage(state.level)));
-
     document.getElementById("saveBackupBtn").addEventListener("click", () => {
       const now = new Date();
       const stampLocale = now.toLocaleString("de-DE", {
@@ -815,7 +795,7 @@
       });
       const payload = {
         app: "zerwas-mahlzeiten-xp-tracker",
-        version: 5,
+        version: 6,
         savedAtIso: now.toISOString(),
         savedAtLocale: stampLocale,
         state
