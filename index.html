@@ -52,7 +52,6 @@
       letter-spacing: 0.06em;
     }
 
-    /* Animierter Farb-Rahmen im Kreis */
     .animated-frame {
       position: relative;
       border-radius: 16px;
@@ -86,7 +85,6 @@
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 12px;
-      transition: transform 0.18s ease, box-shadow 0.25s ease;
     }
 
     .row {
@@ -114,7 +112,6 @@
     }
 
     .bar.buffer {
-      height: 100%;
       background: linear-gradient(90deg, var(--neon-green) 0%, var(--neon-yellow) 62%, var(--neon-red) 100%);
       box-shadow: 0 0 16px rgba(45, 255, 136, 0.65), 0 0 26px rgba(255, 230, 0, 0.35);
       animation: pulseGlow 2.4s ease-in-out infinite alternate;
@@ -136,8 +133,22 @@
     .stage-hero img {
       display: block;
       width: 100%;
-      max-height: 240px;
+      max-height: 260px;
       object-fit: cover;
+    }
+
+    .img-fallback {
+      padding: 16px;
+      text-align: center;
+      color: var(--gold);
+      background: repeating-linear-gradient(
+        -45deg,
+        #131b15,
+        #131b15 10px,
+        #1b261e 10px,
+        #1b261e 20px
+      );
+      font-size: 0.86rem;
     }
 
     .milestone {
@@ -150,17 +161,23 @@
     .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 560px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
 
-    button, input, select {
+    button, input, select, textarea {
       border-radius: 10px;
       font-size: 0.9rem;
     }
 
-    input, select {
+    input, select, textarea {
       background: #0d120f;
       color: var(--text);
       border: 1px solid var(--border);
       padding: 9px 10px;
       width: 100%;
+    }
+
+    textarea {
+      min-height: 110px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
     }
 
     button {
@@ -169,15 +186,31 @@
       border: 1px solid var(--border);
       padding: 10px 8px;
       cursor: pointer;
+      font-weight: 600;
       transition: transform 0.12s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    button:hover {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 12px rgba(44, 245, 255, 0.22);
-    }
-
     button:active { transform: scale(0.96); }
+
+    /* Kräftige Ampel-Buttons */
+    .btn-green {
+      background: linear-gradient(180deg, rgba(45, 255, 136, 0.26), rgba(18, 92, 52, 0.45));
+      border-color: var(--neon-green);
+      color: #caffdf;
+      box-shadow: 0 0 10px rgba(45, 255, 136, 0.22);
+    }
+    .btn-yellow {
+      background: linear-gradient(180deg, rgba(255, 230, 0, 0.26), rgba(122, 98, 10, 0.45));
+      border-color: var(--neon-yellow);
+      color: #fff5b8;
+      box-shadow: 0 0 10px rgba(255, 230, 0, 0.22);
+    }
+    .btn-red {
+      background: linear-gradient(180deg, rgba(255, 59, 92, 0.28), rgba(125, 18, 38, 0.48));
+      border-color: var(--neon-red);
+      color: #ffd0d8;
+      box-shadow: 0 0 10px rgba(255, 59, 92, 0.25);
+    }
 
     button.primary {
       background: linear-gradient(90deg, var(--gold), #ff9f1c);
@@ -196,8 +229,8 @@
     }
 
     button.active-pill {
-      outline: 2px solid var(--neon-cyan);
-      box-shadow: 0 0 14px rgba(44, 245, 255, 0.55);
+      outline: 3px solid var(--neon-cyan);
+      box-shadow: 0 0 16px rgba(44, 245, 255, 0.7);
     }
 
     .pill {
@@ -208,15 +241,15 @@
       font-weight: 800;
     }
 
-    .c-green  { background: rgba(45, 255, 136, 0.18); color: var(--neon-green);  border: 1px solid var(--neon-green);  box-shadow: 0 0 10px rgba(45, 255, 136, 0.35); }
-    .c-yellow { background: rgba(255, 230, 0, 0.18);   color: var(--neon-yellow); border: 1px solid var(--neon-yellow); box-shadow: 0 0 10px rgba(255, 230, 0, 0.35); }
-    .c-red    { background: rgba(255, 59, 92, 0.2);    color: var(--neon-red);    border: 1px solid var(--neon-red);    box-shadow: 0 0 10px rgba(255, 59, 92, 0.4); }
+    .c-green  { background: rgba(45, 255, 136, 0.22); color: var(--neon-green);  border: 1px solid var(--neon-green); }
+    .c-yellow { background: rgba(255, 230, 0, 0.22);   color: var(--neon-yellow); border: 1px solid var(--neon-yellow); }
+    .c-red    { background: rgba(255, 59, 92, 0.24);    color: var(--neon-red);    border: 1px solid var(--neon-red); }
 
     details {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       margin-bottom: 8px;
     }
 
@@ -260,7 +293,11 @@
       <div class="bar-wrap"><div class="bar" id="levelBar" style="width: 0%"></div></div>
 
       <div class="stage-hero">
-        <img id="stageImg" src="level-01-neuling.jpg" alt="Stufen-Bild" onerror="this.style.display='none';" />
+        <img id="stageImg" src="level-01-neuling.jpg" alt="Stufen-Bild" />
+        <div id="imgFallback" class="img-fallback" style="display:none;">
+          Bild nicht gefunden: <strong id="missingFileName">level-01-neuling.jpg</strong><br />
+          <span class="muted">Prüfe im Repo, ob die Datei exakt so heißt (Kleinbuchstaben &amp; .jpg).</span>
+        </div>
         <div class="milestone">
           <div class="row">
             <strong id="stageTitle">Stufe: Feld-Neuling</strong>
@@ -273,7 +310,7 @@
     </section>
   </div>
 
-  <section class="card" style="box-shadow: 0 0 24px rgba(45, 255, 136, 0.14);">
+  <section class="card" style="box-shadow: 0 0 24px rgba(45, 255, 136, 0.16);">
     <div class="row">
       <h2>Tages-Puffer (2.000 kcal Anker)</h2>
       <span class="muted" id="kcalSummary">0 / 2.000 kcal</span>
@@ -288,17 +325,17 @@
   <section class="card">
     <h2>Brot- &amp; Snack-Baukasten</h2>
     <div class="grid-3" id="breadBaseRow" style="margin-bottom:8px;">
-      <button type="button" data-bread="base" data-label="1 Scheibe Brot" data-kcal="120" data-xp="-10" data-color="green">1 Scheibe Brot</button>
-      <button type="button" data-bread="base" data-label="2 Scheiben Brot" data-kcal="240" data-xp="-20" data-color="green">2 Scheiben Brot</button>
-      <button type="button" data-bread="base" data-label="Brötchen" data-kcal="190" data-xp="-18" data-color="yellow">Brötchen</button>
+      <button type="button" class="btn-green" data-bread="base" data-label="1 Scheibe Brot" data-kcal="120" data-xp="-10" data-color="green">1 Scheibe Brot</button>
+      <button type="button" class="btn-green" data-bread="base" data-label="2 Scheiben Brot" data-kcal="240" data-xp="-20" data-color="green">2 Scheiben Brot</button>
+      <button type="button" class="btn-yellow" data-bread="base" data-label="Brötchen" data-kcal="190" data-xp="-18" data-color="yellow">Brötchen</button>
     </div>
     <div class="grid-3" id="toppingRow" style="margin-bottom:8px;">
-      <button type="button" data-topping="Putenbrust" data-kcal="45" data-xp="-5" data-color="green">Putenbrust</button>
-      <button type="button" data-topping="Frischkäse" data-kcal="60" data-xp="-8" data-color="green">Frischkäse</button>
-      <button type="button" data-topping="Käse" data-kcal="110" data-xp="-18" data-color="yellow">Käse</button>
-      <button type="button" data-topping="Fleischwurst" data-kcal="120" data-xp="-22" data-color="yellow">Fleischwurst</button>
-      <button type="button" data-topping="Fleischsalat" data-kcal="210" data-xp="-38" data-color="red">Fleischsalat</button>
-      <button type="button" data-topping="Eiersalat" data-kcal="195" data-xp="-35" data-color="red">Eiersalat</button>
+      <button type="button" class="btn-green" data-topping="Putenbrust" data-kcal="45" data-xp="-5" data-color="green">Putenbrust</button>
+      <button type="button" class="btn-green" data-topping="Frischkäse" data-kcal="60" data-xp="-8" data-color="green">Frischkäse</button>
+      <button type="button" class="btn-yellow" data-topping="Käse" data-kcal="110" data-xp="-18" data-color="yellow">Käse</button>
+      <button type="button" class="btn-yellow" data-topping="Fleischwurst" data-kcal="120" data-xp="-22" data-color="yellow">Fleischwurst</button>
+      <button type="button" class="btn-red" data-topping="Fleischsalat" data-kcal="210" data-xp="-38" data-color="red">Fleischsalat</button>
+      <button type="button" class="btn-red" data-topping="Eiersalat" data-kcal="195" data-xp="-35" data-color="red">Eiersalat</button>
     </div>
     <div id="customButtonsRow" class="grid-2" style="margin-bottom:8px;"></div>
     <button class="primary" id="addBreadBtn" type="button" style="width:100%;">Kombi übernehmen</button>
@@ -322,19 +359,19 @@
   <section class="card">
     <h2>Warmes Essen</h2>
     <div class="grid-4">
-      <button type="button" class="meal-btn" data-label="Warm: Klein" data-kcal="400" data-xp="-35" data-color="green">Klein</button>
-      <button type="button" class="meal-btn" data-label="Warm: Normal" data-kcal="720" data-xp="-70" data-color="yellow">Normal</button>
-      <button type="button" class="meal-btn" data-label="Warm: Groß / Nachschlag" data-kcal="1050" data-xp="-125" data-color="red">Groß / Nachschlag</button>
-      <button type="button" class="meal-btn" data-label="Fast-Food / Frittiert" data-kcal="950" data-xp="-155" data-color="red">Pommes / Pizza / Frittiert</button>
+      <button type="button" class="meal-btn btn-green" data-label="Warm: Klein" data-kcal="400" data-xp="-35" data-color="green">Klein</button>
+      <button type="button" class="meal-btn btn-yellow" data-label="Warm: Normal" data-kcal="720" data-xp="-70" data-color="yellow">Normal</button>
+      <button type="button" class="meal-btn btn-red" data-label="Warm: Groß / Nachschlag" data-kcal="1050" data-xp="-125" data-color="red">Groß / Nachschlag</button>
+      <button type="button" class="meal-btn btn-red" data-label="Fast-Food / Frittiert" data-kcal="950" data-xp="-155" data-color="red">Pommes / Pizza / Frittiert</button>
     </div>
   </section>
 
   <section class="card">
     <h2>Snacks &amp; Süßes</h2>
     <div class="grid-3">
-      <button type="button" class="meal-btn" data-label="Stück Schokolade" data-kcal="140" data-xp="-25" data-color="yellow">Schokolade</button>
-      <button type="button" class="meal-btn" data-label="Handvoll Chips" data-kcal="180" data-xp="-35" data-color="red">Chips</button>
-      <button type="button" class="meal-btn" data-label="Snack-Portion Nuggets" data-kcal="290" data-xp="-55" data-color="red">Nuggets</button>
+      <button type="button" class="meal-btn btn-yellow" data-label="Stück Schokolade" data-kcal="140" data-xp="-25" data-color="yellow">Schokolade</button>
+      <button type="button" class="meal-btn btn-red" data-label="Handvoll Chips" data-kcal="180" data-xp="-35" data-color="red">Chips</button>
+      <button type="button" class="meal-btn btn-red" data-label="Snack-Portion Nuggets" data-kcal="290" data-xp="-55" data-color="red">Nuggets</button>
     </div>
   </section>
 
@@ -348,7 +385,7 @@
     <details>
       <summary>Carbonara (Sahne &amp; Schinken, großer Teller)</summary>
       <p class="muted">Richtwert: ca. 1.050 kcal · schwerer als klassische Bolognese.</p>
-      <button type="button" class="meal-btn" data-label="Carbonara (großer Teller)" data-kcal="1050" data-xp="-145" data-color="red">Vorlage eintragen</button>
+      <button type="button" class="btn-red meal-btn" data-label="Carbonara (großer Teller)" data-kcal="1050" data-xp="-145" data-color="red">Vorlage eintragen</button>
     </details>
   </section>
 
@@ -359,6 +396,24 @@
     </div>
     <ul id="logList"></ul>
   </section>
+
+  <details class="card">
+    <summary>Backup speichern &amp; laden (mit Datum &amp; Zeitstempel)</summary>
+    <div class="muted" id="backupStampInfo" style="margin-top:8px;">Noch kein Backup erzeugt.</div>
+    <div class="grid-2" style="margin-top:8px;">
+      <button type="button" class="primary" id="exportBackupBtn">Backup erzeugen &amp; kopieren</button>
+      <button type="button" id="downloadBackupBtn">JSON-Datei speichern</button>
+    </div>
+    <div class="grid-2" style="margin-top:8px;">
+      <button type="button" class="btn-green" id="importTextBtn">Aus Textfeld laden</button>
+      <label class="btn-yellow" style="display:flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 8px;cursor:pointer;font-weight:600;font-size:0.9rem;">
+        JSON-Datei laden
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+      </label>
+    </div>
+    <textarea id="backupTextarea" style="margin-top:8px;" placeholder="Hier erscheint das Backup mit Zeitstempel – oder du fügst ein Backup zum Laden ein."></textarea>
+    <div class="muted" id="backupStatus" style="margin-top:6px;"></div>
+  </details>
 
   <script>
     const STORAGE_KEY = "zerwas_mahlzeiten_xp_v2";
@@ -508,7 +563,7 @@
         const b = document.createElement("button");
         b.type = "button";
         b.textContent = `${btnData.label} (${btnData.kcal} kcal)`;
-        b.className = btnData.color === "green" ? "c-green" : btnData.color === "yellow" ? "c-yellow" : "c-red";
+        b.className = btnData.color === "green" ? "btn-green" : btnData.color === "yellow" ? "btn-yellow" : "btn-red";
         b.addEventListener("click", () => pushEntry(btnData));
         wrap.appendChild(b);
       }
@@ -525,8 +580,20 @@
       document.getElementById("levelBar").style.width = `${pct}%`;
 
       const img = document.getElementById("stageImg");
+      const fallback = document.getElementById("imgFallback");
+      const missingName = document.getElementById("missingFileName");
+      fallback.style.display = "none";
       img.style.display = "block";
-      img.src = stage.img;
+      img.onerror = () => {
+        img.style.display = "none";
+        missingName.textContent = stage.img;
+        fallback.style.display = "block";
+      };
+      img.onload = () => {
+        fallback.style.display = "none";
+        img.style.display = "block";
+      };
+      img.src = `${stage.img}?v=${state.level}`;
 
       document.getElementById("stageTitle").textContent = `Stufe: ${stage.title}`;
       document.getElementById("stageGear").textContent = stage.gear;
@@ -557,6 +624,89 @@
       document.getElementById("undoBtn").disabled = state.historyStack.length === 0;
       renderCustomButtons();
     }
+
+    function buildBackupPayload() {
+      const now = new Date();
+      return {
+        app: "zerwas-mahlzeiten-xp-tracker",
+        version: 2,
+        savedAtIso: now.toISOString(),
+        savedAtLocale: now.toLocaleString("de-DE", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        }),
+        state
+      };
+    }
+
+    function applyBackupText(rawText) {
+      const statusEl = document.getElementById("backupStatus");
+      try {
+        const parsed = JSON.parse(rawText);
+        const importedState = parsed && parsed.state ? parsed.state : parsed;
+        if (!importedState || typeof importedState.level !== "number") {
+          statusEl.textContent = "Ungültiges Backup-Format.";
+          return;
+        }
+        state = { ...defaultState(), ...importedState };
+        saveState();
+        render();
+        const stamp = parsed.savedAtLocale ? ` (Stand: ${parsed.savedAtLocale})` : "";
+        statusEl.textContent = `Backup erfolgreich geladen${stamp}.`;
+      } catch {
+        statusEl.textContent = "Konnte JSON nicht lesen – bitte Text prüfen.";
+      }
+    }
+
+    document.getElementById("exportBackupBtn").addEventListener("click", async () => {
+      const payload = buildBackupPayload();
+      const json = JSON.stringify(payload, null, 2);
+      document.getElementById("backupTextarea").value = json;
+      document.getElementById("backupStampInfo").textContent = `Letztes Backup: ${payload.savedAtLocale}`;
+      const statusEl = document.getElementById("backupStatus");
+      try {
+        await navigator.clipboard.writeText(json);
+        statusEl.textContent = `Backup erzeugt & in Zwischenablage kopiert (${payload.savedAtLocale}).`;
+      } catch {
+        statusEl.textContent = `Backup erzeugt (${payload.savedAtLocale}) – im Feld markieren & kopieren.`;
+      }
+    });
+
+    document.getElementById("downloadBackupBtn").addEventListener("click", () => {
+      const payload = buildBackupPayload();
+      const json = JSON.stringify(payload, null, 2);
+      document.getElementById("backupTextarea").value = json;
+      document.getElementById("backupStampInfo").textContent = `Letztes Backup: ${payload.savedAtLocale}`;
+      const stampSlug = payload.savedAtIso.replace(/[:.]/g, "-").slice(0, 19);
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `mahlzeiten-backup-${stampSlug}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("backupStatus").textContent = `Datei gespeichert: mahlzeiten-backup-${stampSlug}.json`;
+    });
+
+    document.getElementById("importTextBtn").addEventListener("click", () => {
+      applyBackupText(document.getElementById("backupTextarea").value.trim());
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = String(reader.result || "");
+        document.getElementById("backupTextarea").value = text;
+        applyBackupText(text);
+      };
+      reader.readAsText(file);
+    });
 
     document.querySelectorAll("[data-bread='base']").forEach(btn => {
       btn.addEventListener("click", () => {
