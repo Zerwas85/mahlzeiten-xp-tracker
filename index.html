@@ -280,7 +280,7 @@
       <div class="bar-wrap"><div class="bar" id="levelBar" style="width: 0%"></div></div>
 
       <div class="stage-hero">
-        <img id="stageImg" src="https://zerwas85.github.io/mahlzeiten-xp-tracker/level-01-neuling.jpg" alt="Stufen-Bild" />
+        <img id="stageImg" src="https://zerwas85.github.io/mahlzeiten-xp-tracker/91575.jpg" alt="" />
         <div class="milestone">
           <div class="row">
             <strong id="stageTitle">Stufe: Feld-Neuling</strong>
@@ -452,7 +452,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v8";
+    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v9";
     const DAILY_ANCHOR = 2000;
     const PAGES_BASE = "https://zerwas85.github.io/mahlzeiten-xp-tracker/";
     const RAW_MAIN = "https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/main/";
@@ -462,9 +462,12 @@
       {
         min: 1,
         urls: [
+          PAGES_BASE + "91575.jpg",
+          RAW_MAIN + "91575.jpg",
+          RAW_MASTER + "91575.jpg",
           PAGES_BASE + "level-01-neuling.jpg",
           RAW_MAIN + "level-01-neuling.jpg",
-          RAW_MASTER + "level-01-neuling.jpg",
+          "./91575.jpg",
           "./level-01-neuling.jpg"
         ],
         title: "Feld-Neuling",
@@ -474,9 +477,12 @@
       {
         min: 11,
         urls: [
+          PAGES_BASE + "91577.jpg",
+          RAW_MAIN + "91577.jpg",
+          RAW_MASTER + "91577.jpg",
           PAGES_BASE + "level-11-tippmann-a5.jpg",
           RAW_MAIN + "level-11-tippmann-a5.jpg",
-          RAW_MASTER + "level-11-tippmann-a5.jpg",
+          "./91577.jpg",
           "./level-11-tippmann-a5.jpg"
         ],
         title: "Tippmann-A5-Phase",
@@ -486,9 +492,12 @@
       {
         min: 26,
         urls: [
+          PAGES_BASE + "91579.jpg",
+          RAW_MAIN + "91579.jpg",
+          RAW_MASTER + "91579.jpg",
           PAGES_BASE + "level-26-etha-1.jpg",
           RAW_MAIN + "level-26-etha-1.jpg",
-          RAW_MASTER + "level-26-etha-1.jpg",
+          "./91579.jpg",
           "./level-26-etha-1.jpg"
         ],
         title: "Etha-1- & Freak-Ära",
@@ -498,9 +507,12 @@
       {
         min: 46,
         urls: [
+          PAGES_BASE + "91581.jpg",
+          RAW_MAIN + "91581.jpg",
+          RAW_MASTER + "91581.jpg",
           PAGES_BASE + "level-46-uebergang.jpg",
           RAW_MAIN + "level-46-uebergang.jpg",
-          RAW_MASTER + "level-46-uebergang.jpg",
+          "./91581.jpg",
           "./level-46-uebergang.jpg"
         ],
         title: "Übergang & Tests",
@@ -510,9 +522,12 @@
       {
         min: 71,
         urls: [
+          PAGES_BASE + "91583.jpg",
+          RAW_MAIN + "91583.jpg",
+          RAW_MASTER + "91583.jpg",
           PAGES_BASE + "level-71-multicam.jpg",
           RAW_MAIN + "level-71-multicam.jpg",
-          RAW_MASTER + "level-71-multicam.jpg",
+          "./91583.jpg",
           "./level-71-multicam.jpg"
         ],
         title: "MultiCam-Aufbau",
@@ -522,9 +537,12 @@
       {
         min: 91,
         urls: [
+          PAGES_BASE + "91585.jpg",
+          RAW_MAIN + "91585.jpg",
+          RAW_MASTER + "91585.jpg",
           PAGES_BASE + "level-91-endstufe.jpg",
           RAW_MAIN + "level-91-endstufe.jpg",
-          RAW_MASTER + "level-91-endstufe.jpg",
+          "./91585.jpg",
           "./level-91-endstufe.jpg"
         ],
         title: "Endstufe (Aktuell)",
@@ -729,10 +747,16 @@
       const img = document.getElementById("stageImg");
       let idx = 0;
 
+      img.style.display = "block";
+      img.onload = () => {
+        img.style.display = "block";
+      };
       img.onerror = () => {
         idx += 1;
         if (idx < stage.urls.length) {
           img.src = stage.urls[idx];
+        } else {
+          img.style.display = "none";
         }
       };
 
@@ -855,7 +879,7 @@
       });
       const payload = {
         app: "zerwas-mahlzeiten-xp-tracker",
-        version: 8,
+        version: 9,
         savedAtIso: now.toISOString(),
         savedAtLocale: stampLocale,
         state
