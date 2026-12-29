@@ -280,7 +280,7 @@
       <div class="bar-wrap"><div class="bar" id="levelBar" style="width: 0%"></div></div>
 
       <div class="stage-hero">
-        <img id="stageImg" alt="Stufen-Bild" style="display:none;" />
+        <img id="stageImg" src="https://zerwas85.github.io/mahlzeiten-xp-tracker/level-01-neuling.jpg" alt="Stufen-Bild" />
         <div class="milestone">
           <div class="row">
             <strong id="stageTitle">Stufe: Feld-Neuling</strong>
@@ -452,34 +452,86 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v7";
+    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v8";
     const DAILY_ANCHOR = 2000;
+    const PAGES_BASE = "https://zerwas85.github.io/mahlzeiten-xp-tracker/";
+    const RAW_MAIN = "https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/main/";
+    const RAW_MASTER = "https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/master/";
 
     const STAGES = [
-      { min: 1,  img: "level-01-neuling.jpg",     title: "Feld-Neuling",       gear: "Kurze Hose, Leih-Maske, erste Schritte", stamp: "Start-Markierer" },
-      { min: 11, img: "level-11-tippmann-a5.jpg", title: "Tippmann-A5-Phase",  gear: "0,8-l-Alu + Remote-Schlauch, Rollei-Cam", stamp: "Response Trigger & Apex-Drall" },
-      { min: 26, img: "level-26-etha-1.jpg",      title: "Etha-1- & Freak-Ära", gear: "Schwarz/Rot EMC, Falcon Crusade, Contour ROAM 3", stamp: "Freak-Set & Effizienz-Bolt" },
-      { min: 46, img: "level-46-uebergang.jpg",   title: "Übergang & Tests",   gear: "Tiberius/TMC-Versuche, Dye i4/i5, GoPro-Phase", stamp: "Konstanz-Serie" },
-      { min: 71, img: "level-71-multicam.jpg",    title: "MultiCam-Aufbau",    gear: "EMF 100 + HDR 50, saubere Routine", stamp: "Bessere Luftausbeute" },
-      { min: 91, img: "level-91-endstufe.jpg",    title: "Endstufe (Aktuell)", gear: "Delta Six MultiCam, JT Spectra 8 (Lüfter vorn, Osmo 5 hinten)", stamp: "Feld-Routine" }
+      {
+        min: 1,
+        urls: [
+          PAGES_BASE + "level-01-neuling.jpg",
+          RAW_MAIN + "level-01-neuling.jpg",
+          RAW_MASTER + "level-01-neuling.jpg",
+          "./level-01-neuling.jpg"
+        ],
+        title: "Feld-Neuling",
+        gear: "Kurze Hose, Leih-Maske, erste Schritte",
+        stamp: "Start-Markierer"
+      },
+      {
+        min: 11,
+        urls: [
+          PAGES_BASE + "level-11-tippmann-a5.jpg",
+          RAW_MAIN + "level-11-tippmann-a5.jpg",
+          RAW_MASTER + "level-11-tippmann-a5.jpg",
+          "./level-11-tippmann-a5.jpg"
+        ],
+        title: "Tippmann-A5-Phase",
+        gear: "0,8-l-Alu + Remote-Schlauch, Rollei-Cam",
+        stamp: "Response Trigger & Apex-Drall"
+      },
+      {
+        min: 26,
+        urls: [
+          PAGES_BASE + "level-26-etha-1.jpg",
+          RAW_MAIN + "level-26-etha-1.jpg",
+          RAW_MASTER + "level-26-etha-1.jpg",
+          "./level-26-etha-1.jpg"
+        ],
+        title: "Etha-1- & Freak-Ära",
+        gear: "Schwarz/Rot EMC, Falcon Crusade, Contour ROAM 3",
+        stamp: "Freak-Set & Effizienz-Bolt"
+      },
+      {
+        min: 46,
+        urls: [
+          PAGES_BASE + "level-46-uebergang.jpg",
+          RAW_MAIN + "level-46-uebergang.jpg",
+          RAW_MASTER + "level-46-uebergang.jpg",
+          "./level-46-uebergang.jpg"
+        ],
+        title: "Übergang & Tests",
+        gear: "Tiberius/TMC-Versuche, Dye i4/i5, GoPro-Phase",
+        stamp: "Konstanz-Serie"
+      },
+      {
+        min: 71,
+        urls: [
+          PAGES_BASE + "level-71-multicam.jpg",
+          RAW_MAIN + "level-71-multicam.jpg",
+          RAW_MASTER + "level-71-multicam.jpg",
+          "./level-71-multicam.jpg"
+        ],
+        title: "MultiCam-Aufbau",
+        gear: "EMF 100 + HDR 50, saubere Routine",
+        stamp: "Bessere Luftausbeute"
+      },
+      {
+        min: 91,
+        urls: [
+          PAGES_BASE + "level-91-endstufe.jpg",
+          RAW_MAIN + "level-91-endstufe.jpg",
+          RAW_MASTER + "level-91-endstufe.jpg",
+          "./level-91-endstufe.jpg"
+        ],
+        title: "Endstufe (Aktuell)",
+        gear: "Delta Six MultiCam, JT Spectra 8 (Lüfter vorn, Osmo 5 hinten)",
+        stamp: "Feld-Routine"
+      }
     ];
-
-    const imageUrlCache = new Map();
-    let currentImageLoadId = 0;
-
-    function getImageCandidates(filename) {
-      const basePath = window.location.pathname.endsWith("/")
-        ? window.location.pathname
-        : window.location.pathname.replace(/\/[^/]*$/, "/");
-      return [
-        `${basePath}${filename}`,
-        `./${filename}`,
-        `${filename}`,
-        `https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/main/${filename}`,
-        `https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/master/${filename}`,
-        `https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/refs/heads/main/${filename}`
-      ];
-    }
 
     function getLogicalDayKey(date = new Date()) {
       const shifted = new Date(date.getTime() - 6 * 60 * 60 * 1000);
@@ -506,6 +558,7 @@
 
     let state = loadState();
     let draftParts = [];
+    let activeStageMin = -1;
 
     function loadState() {
       try {
@@ -670,37 +723,20 @@
       });
     }
 
-    async function loadStageImage(stage) {
+    function applyStageImage(stage) {
+      if (activeStageMin === stage.min) return;
+      activeStageMin = stage.min;
       const img = document.getElementById("stageImg");
-      const loadId = ++currentImageLoadId;
+      let idx = 0;
 
-      if (imageUrlCache.has(stage.img)) {
-        img.src = imageUrlCache.get(stage.img);
-        img.style.display = "block";
-        return;
-      }
-
-      const candidates = getImageCandidates(stage.img);
-      for (const url of candidates) {
-        if (loadId !== currentImageLoadId) return;
-        try {
-          const res = await fetch(url, { cache: "no-store" });
-          if (!res.ok) continue;
-          const blob = await res.blob();
-          if (!blob.type.startsWith("image/") && blob.size === 0) continue;
-          const objectUrl = URL.createObjectURL(blob);
-          imageUrlCache.set(stage.img, objectUrl);
-          if (loadId !== currentImageLoadId) return;
-          img.src = objectUrl;
-          img.style.display = "block";
-          return;
-        } catch {
-          // Nächsten Kandidaten probieren
+      img.onerror = () => {
+        idx += 1;
+        if (idx < stage.urls.length) {
+          img.src = stage.urls[idx];
         }
-      }
-      if (loadId === currentImageLoadId) {
-        img.style.display = "none";
-      }
+      };
+
+      img.src = stage.urls[0];
     }
 
     function render() {
@@ -713,7 +749,7 @@
       document.getElementById("xpToNext").textContent = `Noch ${Math.max(0, need - state.xp)} XP bis Level ${Math.min(100, state.level + 1)}`;
       document.getElementById("levelBar").style.width = `${pct}%`;
 
-      loadStageImage(stage);
+      applyStageImage(stage);
 
       document.getElementById("stageTitle").textContent = `Stufe: ${stage.title}`;
       document.getElementById("stageGear").textContent = stage.gear;
@@ -819,7 +855,7 @@
       });
       const payload = {
         app: "zerwas-mahlzeiten-xp-tracker",
-        version: 7,
+        version: 8,
         savedAtIso: now.toISOString(),
         savedAtLocale: stampLocale,
         state
