@@ -280,7 +280,7 @@
       <div class="bar-wrap"><div class="bar" id="levelBar" style="width: 0%"></div></div>
 
       <div class="stage-hero">
-        <img id="stageImg" src="level-01-neuling.jpg" alt="Stufen-Bild" />
+        <img id="stageImg" alt="Stufen-Bild" style="display:none;" />
         <div class="milestone">
           <div class="row">
             <strong id="stageTitle">Stufe: Feld-Neuling</strong>
@@ -452,7 +452,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v6";
+    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v7";
     const DAILY_ANCHOR = 2000;
 
     const STAGES = [
@@ -464,14 +464,20 @@
       { min: 91, img: "level-91-endstufe.jpg",    title: "Endstufe (Aktuell)", gear: "Delta Six MultiCam, JT Spectra 8 (Lüfter vorn, Osmo 5 hinten)", stamp: "Feld-Routine" }
     ];
 
+    const imageUrlCache = new Map();
+    let currentImageLoadId = 0;
+
     function getImageCandidates(filename) {
-      const repoPath = window.location.pathname.replace(/\/[^/]*$/, "/");
+      const basePath = window.location.pathname.endsWith("/")
+        ? window.location.pathname
+        : window.location.pathname.replace(/\/[^/]*$/, "/");
       return [
-        `${repoPath}${filename}`,
+        `${basePath}${filename}`,
         `./${filename}`,
         `${filename}`,
         `https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/main/${filename}`,
-        `https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/master/${filename}`
+        `https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/master/${filename}`,
+        `https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/refs/heads/main/${filename}`
       ];
     }
 
@@ -664,19 +670,37 @@
       });
     }
 
-    function loadStageImage(stage) {
+    async function loadStageImage(stage) {
       const img = document.getElementById("stageImg");
-      const candidates = getImageCandidates(stage.img);
-      let idx = 0;
+      const loadId = ++currentImageLoadId;
 
-      function tryNext() {
-        if (idx >= candidates.length) return;
-        const url = candidates[idx++];
-        img.onerror = tryNext;
-        img.src = url;
+      if (imageUrlCache.has(stage.img)) {
+        img.src = imageUrlCache.get(stage.img);
+        img.style.display = "block";
+        return;
       }
 
-      tryNext();
+      const candidates = getImageCandidates(stage.img);
+      for (const url of candidates) {
+        if (loadId !== currentImageLoadId) return;
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const blob = await res.blob();
+          if (!blob.type.startsWith("image/") && blob.size === 0) continue;
+          const objectUrl = URL.createObjectURL(blob);
+          imageUrlCache.set(stage.img, objectUrl);
+          if (loadId !== currentImageLoadId) return;
+          img.src = objectUrl;
+          img.style.display = "block";
+          return;
+        } catch {
+          // Nächsten Kandidaten probieren
+        }
+      }
+      if (loadId === currentImageLoadId) {
+        img.style.display = "none";
+      }
     }
 
     function render() {
@@ -795,7 +819,7 @@
       });
       const payload = {
         app: "zerwas-mahlzeiten-xp-tracker",
-        version: 6,
+        version: 7,
         savedAtIso: now.toISOString(),
         savedAtLocale: stampLocale,
         state
