@@ -6,16 +6,17 @@
   <title>Mahlzeiten-Tracker</title>
   <style>
     :root {
-      --bg: #070d09;
-      --panel: #0d1710;
-      --panel-2: #122017;
-      --border: #1e3b28;
+      --bg: #050c08;
+      --panel: #0b1811;
+      --panel-2: #11251a;
+      --border: #1f4b32;
       --accent: #22c55e;
-      --accent-soft: rgba(34, 197, 94, 0.16);
-      --warn: #eab308;
+      --accent-bright: #4ade80;
+      --accent-soft: rgba(34, 197, 94, 0.2);
+      --warn: #facc15;
       --danger: #ef4444;
-      --text: #eef6f0;
-      --muted: #9cb3a4;
+      --text: #f0fdf4;
+      --muted: #9ec5ad;
     }
 
     * { box-sizing: border-box; }
@@ -23,7 +24,7 @@
     body {
       margin: 0;
       padding: 14px;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #0d2417 0%, var(--bg) 58%);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
@@ -39,6 +40,7 @@
       margin: 0;
       font-size: 1.5rem;
       letter-spacing: 0.01em;
+      color: var(--accent-bright);
     }
 
     .card {
@@ -46,10 +48,11 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .card-accent {
-      border-color: rgba(34, 197, 94, 0.45);
+      border-color: rgba(74, 222, 128, 0.6);
     }
 
     .top-row {
@@ -61,8 +64,9 @@
     }
 
     .level-title {
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #ffffff;
     }
 
     .sub {
@@ -73,20 +77,20 @@
 
     .pill {
       background: var(--accent-soft);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: var(--accent-bright);
+      border: 1px solid rgba(74, 222, 128, 0.55);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
     }
 
     .stamp-box {
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid #2b4733;
-      background: #0b140e;
+      border: 1px solid #356649;
+      background: #09140d;
     }
 
     .stamp-box svg {
@@ -111,15 +115,15 @@
 
     .section-title {
       margin: 0 0 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--muted);
+      color: var(--accent-bright);
     }
 
     .bar {
-      height: 10px;
-      background: #16241b;
+      height: 11px;
+      background: #142b1e;
       border-radius: 999px;
       overflow: hidden;
       margin: 8px 0 10px;
@@ -128,7 +132,7 @@
     .bar > div {
       height: 100%;
       width: 0%;
-      background: var(--accent);
+      background: linear-gradient(90deg, #16a34a, #4ade80);
       transition: width 0.2s ease, background 0.2s ease;
     }
 
@@ -158,7 +162,7 @@
       border-radius: 10px;
       padding: 11px 10px;
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -167,18 +171,23 @@
     }
 
     .btn-green {
-      background: rgba(22, 101, 52, 0.45);
-      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(21, 128, 61, 0.52);
+      border-color: rgba(74, 222, 128, 0.6);
+    }
+
+    .btn-warm {
+      background: rgba(194, 65, 12, 0.5);
+      border-color: rgba(251, 146, 60, 0.65);
     }
 
     .btn-amber {
-      background: rgba(113, 63, 18, 0.45);
-      border-color: rgba(234, 179, 8, 0.55);
+      background: rgba(161, 98, 7, 0.5);
+      border-color: rgba(250, 204, 21, 0.65);
     }
 
     .btn-red {
-      background: rgba(127, 29, 29, 0.45);
-      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(185, 28, 28, 0.5);
+      border-color: rgba(248, 113, 113, 0.65);
     }
 
     .log {
@@ -187,13 +196,13 @@
       color: var(--muted);
     }
 
-    .stats-grid {
+    .stats-grid, .day-columns {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .stat-box {
+    .stat-box, .day-col {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -207,27 +216,15 @@
 
     .stat-val {
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 800;
       margin-top: 3px;
-    }
-
-    .day-columns {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .day-col {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 0.84rem;
+      color: #ffffff;
     }
 
     .day-col strong {
       display: block;
       margin-bottom: 4px;
+      color: var(--accent-bright);
     }
 
     .history-list {
@@ -250,9 +247,9 @@
 
     textarea {
       width: 100%;
-      min-height: 76px;
+      min-height: 74px;
       margin-top: 8px;
-      background: #08110c;
+      background: #06100a;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -279,17 +276,17 @@
         <svg id="levelStamp" viewBox="0 0 600 420" role="img">
           <defs>
             <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop id="skyTop" offset="0%" stop-color="#1f3526" />
-              <stop id="skyBot" offset="100%" stop-color="#101d14" />
+              <stop id="skyTop" offset="0%" stop-color="#22422b" />
+              <stop id="skyBot" offset="100%" stop-color="#0f1f14" />
             </linearGradient>
             <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2c2419" />
-              <stop offset="100%" stop-color="#14110c" />
+              <stop offset="0%" stop-color="#33281b" />
+              <stop offset="100%" stop-color="#14100b" />
             </linearGradient>
           </defs>
 
           <rect x="0" y="0" width="600" height="420" fill="url(#skyGrad)" />
-          <g fill="#17291d" opacity="0.9">
+          <g fill="#162d1e" opacity="0.9">
             <rect x="42" y="18" width="24" height="270" rx="6" />
             <rect x="118" y="0" width="18" height="260" rx="5" />
             <rect x="205" y="12" width="28" height="250" rx="6" />
@@ -298,7 +295,7 @@
           </g>
 
           <rect x="0" y="268" width="600" height="152" fill="url(#groundGrad)" />
-          <path d="M0 278 Q160 264 310 280 T600 274 L600 420 L0 420 Z" fill="#231c13" />
+          <path d="M0 278 Q160 264 310 280 T600 274 L600 420 L0 420 Z" fill="#241c13" />
 
           <g fill="#1b1f1d" stroke="#39423d" stroke-width="2">
             <ellipse cx="132" cy="245" rx="28" ry="11" />
@@ -316,7 +313,7 @@
             <rect x="214" y="276" width="176" height="28" rx="3" fill="#734c2c" />
           </g>
 
-          <g id="splatterGroup" fill="#4d2c14" opacity="0.88">
+          <g id="splatterGroup" fill="#4d2c14" opacity="0.9">
             <circle cx="294" cy="214" r="14" />
             <circle cx="308" cy="226" r="7" />
             <circle cx="282" cy="232" r="6" />
@@ -328,23 +325,16 @@
             <path id="gearTorso" d="M398 176 L496 176 L508 272 L392 272 Z" fill="#465836" />
             <rect id="gearCarrier" x="416" y="184" width="72" height="76" rx="8" fill="#2c3329" />
             <ellipse cx="458" cy="144" rx="34" ry="38" fill="#1e2320" />
-            <rect x="434" y="132" width="44" height="17" rx="6" fill="#93c5fd" opacity="0.7" />
-            <!-- Cam auf Maske ab Level 11 -->
+            <rect x="434" y="132" width="44" height="17" rx="6" fill="#93c5fd" opacity="0.72" />
             <rect id="maskCam" x="444" y="96" width="26" height="12" rx="3" fill="#334155" opacity="0" />
-            <!-- Markierer -->
             <rect id="markerBody" x="348" y="194" width="142" height="18" rx="4" fill="#1c211e" />
-            <!-- Hopper (Level 1 & 11 & 26) -->
             <g id="hopperGroup">
               <rect x="434" y="172" width="24" height="22" rx="4" fill="#111613" />
               <ellipse cx="446" cy="171" rx="18" ry="8" fill="#252c27" />
             </g>
-            <!-- MagFed-Magazin (ab Level 46) -->
             <rect id="magFedMag" x="424" y="212" width="22" height="40" rx="3" fill="#1f2937" opacity="0" />
-            <!-- Optik (ab Level 71) -->
             <rect id="opticScope" x="426" y="181" width="38" height="11" rx="2" fill="#0f172a" opacity="0" />
-            <!-- Seitenwaffe/Holster (ab Level 71) -->
             <rect id="sideHolster" x="498" y="246" width="18" height="26" rx="3" fill="#292524" opacity="0" />
-            <!-- HPA-Tank -->
             <rect id="hpaTank" x="488" y="218" width="68" height="16" rx="7" fill="#374151" />
           </g>
 
@@ -380,8 +370,13 @@
     </section>
 
     <section class="card">
-      <h2 class="section-title">Brot, Toast &amp; Belag (1-Klick einzeln)</h2>
-      <div class="grid-3" id="foodButtons"></div>
+      <h2 class="section-title">Brot, Toast &amp; Belag</h2>
+      <div class="grid-3" id="coldButtons"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Warme Mahlzeiten</h2>
+      <div class="grid-3" id="warmButtons"></div>
       <div class="log" id="lastEntry">Noch kein Eintrag heute.</div>
     </section>
 
@@ -414,14 +409,12 @@
     </section>
 
     <section class="card">
-      <h2 class="section-title">Backup, Export &amp; Reset</h2>
+      <h2 class="section-title">Backup</h2>
       <div class="grid-2">
-        <button id="exportCsvBtn">CSV exportieren</button>
-        <button id="exportJsonBtn">Backup kopieren</button>
-        <button id="importJsonBtn">Backup laden</button>
-        <button class="btn-red" id="resetAllBtn">Alles zurücksetzen</button>
+        <button class="btn-green" id="saveBackupBtn">Backup sichern</button>
+        <button id="loadBackupBtn">Backup laden</button>
       </div>
-      <textarea id="backupBox" placeholder="Hier erscheint das JSON-Backup oder du fügst eines zum Laden ein..."></textarea>
+      <textarea id="backupBox" placeholder="Hier erscheint dein Backup oder du fügst es zum Laden ein..."></textarea>
       <div class="log" id="backupStatus">Bereit.</div>
     </section>
   </div>
@@ -430,7 +423,7 @@
     const STORAGE_KEY = "zerwas_mahlzeiten_xp_v1";
     const DAILY_GOAL = 2000;
 
-    const ITEMS = [
+    const COLD_ITEMS = [
       { label: "1x Mischbrot", kcal: 160, xp: 20, cls: "btn-green" },
       { label: "1x Toastbrot", kcal: 130, xp: 15, cls: "btn-green" },
       { label: "1x Brötchen", kcal: 190, xp: 20, cls: "btn-green" },
@@ -442,126 +435,57 @@
       { label: "Fleischwurst", kcal: 150, xp: 5, cls: "btn-red" }
     ];
 
+    const WARM_ITEMS = [
+      { label: "Hähnchen + Reis", kcal: 520, xp: 35, cls: "btn-warm" },
+      { label: "Nudelgericht", kcal: 610, xp: 25, cls: "btn-warm" },
+      { label: "Suppe / Eintopf", kcal: 340, xp: 30, cls: "btn-warm" },
+      { label: "Rührei / Pfanne", kcal: 380, xp: 25, cls: "btn-warm" },
+      { label: "Fisch + Kartoffeln", kcal: 480, xp: 35, cls: "btn-warm" },
+      { label: "Fast Food / Pizza", kcal: 820, xp: 10, cls: "btn-red" }
+    ];
+
     const STAGES = [
       {
-        min: 1,
-        name: "Feld-Neuling",
-        stamp: "Start-Markierer",
+        min: 1, name: "Feld-Neuling", stamp: "Start-Markierer",
         flavor: "Kurze Hose, Leih-Maske, erste Schritte",
-        skyTop: "#1f3526",
-        skyBot: "#101d14",
-        torso: "#465836",
-        legs: "#3a332a",
-        carrier: "#2c3329",
-        marker: "#1c211e",
-        splatter: "#4d2c14",
-        border: "#4ade80",
-        cam: 0,
-        hopper: 1,
-        mag: 0,
-        optic: 0,
-        holster: 0,
-        tank: 1
+        skyTop: "#22422b", skyBot: "#0f1f14", torso: "#465836", legs: "#3a332a",
+        carrier: "#2c3329", marker: "#1c211e", splatter: "#4d2c14", border: "#4ade80",
+        cam: 0, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1
       },
       {
-        min: 11,
-        name: "Tippmann A5",
-        stamp: "Hopper- & Cam-Stempel",
+        min: 11, name: "Tippmann A5", stamp: "Hopper- & Cam-Stempel",
         flavor: "Solider Feld-Einstieg mit Cam auf der Maske",
-        skyTop: "#223b28",
-        skyBot: "#112015",
-        torso: "#4d6336",
-        legs: "#383529",
-        carrier: "#2f3b28",
-        marker: "#1e2420",
-        splatter: "#5c3718",
-        border: "#86efac",
-        cam: 1,
-        hopper: 1,
-        mag: 0,
-        optic: 0,
-        holster: 0,
-        tank: 1
+        skyTop: "#26472e", skyBot: "#112416", torso: "#4d6336", legs: "#383529",
+        carrier: "#2f3b28", marker: "#1e2420", splatter: "#5c3718", border: "#86efac",
+        cam: 1, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1
       },
       {
-        min: 26,
-        name: "Etha 1 & Fre…",
-        stamp: "Rot-Akzent-Stempel",
+        min: 26, name: "Etha 1 & Fre…", stamp: "Rot-Akzent-Stempel",
         flavor: "Tempo an der Deckung mit rotem Setup",
-        skyTop: "#2c1b1c",
-        skyBot: "#140d0e",
-        torso: "#27272a",
-        legs: "#18181b",
-        carrier: "#7f1d1d",
-        marker: "#991b1b",
-        splatter: "#dc2626",
-        border: "#f87171",
-        cam: 1,
-        hopper: 1,
-        mag: 0,
-        optic: 0,
-        holster: 0,
-        tank: 1
+        skyTop: "#331c1e", skyBot: "#140c0d", torso: "#27272a", legs: "#18181b",
+        carrier: "#7f1d1d", marker: "#991b1b", splatter: "#dc2626", border: "#f87171",
+        cam: 1, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1
       },
       {
-        min: 46,
-        name: "MagFed & Üb…",
-        stamp: "Magazin-Wechsel",
+        min: 46, name: "MagFed & Üb…", stamp: "Magazin-Wechsel",
         flavor: "Umstieg auf MagFed-Disziplin im Wald",
-        skyTop: "#243429",
-        skyBot: "#111914",
-        torso: "#5c6642",
-        legs: "#464d36",
-        carrier: "#363d2b",
-        marker: "#1f2421",
-        splatter: "#57391c",
-        border: "#facc15",
-        cam: 1,
-        hopper: 0,
-        mag: 1,
-        optic: 0,
-        holster: 0,
-        tank: 0.4
+        skyTop: "#263d2d", skyBot: "#101a13", torso: "#5c6642", legs: "#464d36",
+        carrier: "#363d2b", marker: "#1f2421", splatter: "#57391c", border: "#facc15",
+        cam: 1, hopper: 0, mag: 1, optic: 0, holster: 0, tank: 0.4
       },
       {
-        min: 71,
-        name: "MultiCam & …",
-        stamp: "Optik- & Holster-Stempel",
+        min: 71, name: "MultiCam & …", stamp: "Optik- & Holster-Stempel",
         flavor: "MultiCam-Linie mit Optik und Seitenwaffe",
-        skyTop: "#2a3524",
-        skyBot: "#141a11",
-        torso: "#787153",
-        legs: "#5c5742",
-        carrier: "#444030",
-        marker: "#27272a",
-        splatter: "#6b4423",
-        border: "#38bdf8",
-        cam: 1,
-        hopper: 0,
-        mag: 1,
-        optic: 1,
-        holster: 1,
-        tank: 0.35
+        skyTop: "#2c3d28", skyBot: "#131b11", torso: "#787153", legs: "#5c5742",
+        carrier: "#444030", marker: "#27272a", splatter: "#6b4423", border: "#38bdf8",
+        cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35
       },
       {
-        min: 91,
-        name: "Endstufe (91–100)",
-        stamp: "Taktik-Siegel",
+        min: 91, name: "Endstufe (91–100)", stamp: "Taktik-Siegel",
         flavor: "Volles MultiCam-Finale auf dem Feld",
-        skyTop: "#332c19",
-        skyBot: "#14120b",
-        torso: "#857a55",
-        legs: "#59523b",
-        carrier: "#3f3a29",
-        marker: "#1c1917",
-        splatter: "#eab308",
-        border: "#facc15",
-        cam: 1,
-        hopper: 0,
-        mag: 1,
-        optic: 1,
-        holster: 1,
-        tank: 0.35
+        skyTop: "#3b321b", skyBot: "#14110a", torso: "#857a55", legs: "#59523b",
+        carrier: "#3f3a29", marker: "#1c1917", splatter: "#eab308", border: "#facc15",
+        cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35
       }
     ];
 
@@ -632,14 +556,13 @@
 
     function addItem(item) {
       const key = dayKey();
-      const entry = {
+      state.history.unshift({
         time: new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }),
         day: key,
         label: item.label,
         kcal: item.kcal,
         xp: item.xp
-      };
-      state.history.unshift(entry);
+      });
       state.kcalByDay[key] = (state.kcalByDay[key] || 0) + item.kcal;
       state.xp += item.xp;
       state.lastDeduct = 0;
@@ -665,17 +588,10 @@
       render();
     }
 
-    function resetAll() {
-      state = { xp: 0, kcalByDay: {}, lastDeduct: 0, history: [] };
-      saveState();
-      render();
-      document.getElementById("backupStatus").textContent = "Alles zurückgesetzt.";
-    }
-
-    function renderButtons() {
-      const box = document.getElementById("foodButtons");
+    function renderButtonGroup(targetId, items) {
+      const box = document.getElementById(targetId);
       box.innerHTML = "";
-      ITEMS.forEach((item) => {
+      items.forEach((item) => {
         const btn = document.createElement("button");
         btn.className = item.cls;
         btn.textContent = item.label;
@@ -764,7 +680,7 @@
       const pct = Math.min(100, (todayKcal / DAILY_GOAL) * 100);
       const bar = document.getElementById("kcalBar");
       bar.style.width = `${pct}%`;
-      bar.style.background = todayKcal > DAILY_GOAL ? "var(--danger)" : "var(--accent)";
+      bar.style.background = todayKcal > DAILY_GOAL ? "var(--danger)" : "linear-gradient(90deg, #16a34a, #4ade80)";
 
       document.getElementById("kcalText").textContent = `${todayKcal} / ${DAILY_GOAL} kcal`;
       const free = DAILY_GOAL - todayKcal;
@@ -786,27 +702,19 @@
 
     document.getElementById("undoBtn").addEventListener("click", undoLast);
     document.getElementById("resetDayBtn").addEventListener("click", resetDay);
-    document.getElementById("resetAllBtn").addEventListener("click", resetAll);
 
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const lines = ["Tag,Uhrzeit,Eintrag,kcal,XP"];
-      state.history.forEach((h) => lines.push(`${h.day},${h.time || ""},${h.label},${h.kcal},${h.xp}`));
-      document.getElementById("backupBox").value = lines.join("\n");
-      document.getElementById("backupStatus").textContent = "CSV ins Feld geschrieben.";
-    });
-
-    document.getElementById("exportJsonBtn").addEventListener("click", async () => {
+    document.getElementById("saveBackupBtn").addEventListener("click", async () => {
       const json = JSON.stringify(state);
       document.getElementById("backupBox").value = json;
       try {
         await navigator.clipboard.writeText(json);
-        document.getElementById("backupStatus").textContent = "Backup kopiert.";
+        document.getElementById("backupStatus").textContent = "Backup gesichert & kopiert.";
       } catch (_) {
-        document.getElementById("backupStatus").textContent = "Backup im Feld angezeigt.";
+        document.getElementById("backupStatus").textContent = "Backup ins Feld geschrieben.";
       }
     });
 
-    document.getElementById("importJsonBtn").addEventListener("click", () => {
+    document.getElementById("loadBackupBtn").addEventListener("click", () => {
       try {
         const parsed = JSON.parse(document.getElementById("backupBox").value);
         if (parsed && typeof parsed.xp === "number") {
@@ -821,13 +729,15 @@
           document.getElementById("backupStatus").textContent = "Backup geladen.";
         }
       } catch (_) {
-        document.getElementById("backupStatus").textContent = "Ungültiges Backup-Format.";
+        document.getElementById("backupStatus").textContent = "Ungültiges Backup.";
       }
     });
 
-    renderButtons();
+    renderButtonGroup("coldButtons", COLD_ITEMS);
+    renderButtonGroup("warmButtons", WARM_ITEMS);
     render();
     setInterval(renderCountdown, 30000);
   </script>
 </body>
 </html>
+
