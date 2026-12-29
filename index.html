@@ -102,7 +102,7 @@
 
     .stamp-box svg { display: block; width: 100%; height: auto; }
 
-    .kcal-head {
+    .xp-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -111,8 +111,8 @@
       margin-bottom: 8px;
     }
 
-    .kcal-main { font-size: 1.1rem; font-weight: 800; }
-    .kcal-bar-bg {
+    .xp-main { font-size: 1.1rem; font-weight: 800; }
+    .xp-bar-bg {
       height: 16px;
       width: 100%;
       background: #1e263b;
@@ -121,7 +121,7 @@
       border: 1px solid #334155;
     }
 
-    .kcal-bar-fill {
+    .xp-bar-fill {
       height: 100%;
       width: 100%;
       background: linear-gradient(90deg, #16a34a, #4ade80);
@@ -302,7 +302,7 @@
           <svg id="rankSvg" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"></svg>
           <div>
             <div style="font-weight:800;font-size:0.9rem" id="rankName">Gefreiter</div>
-            <div class="sub" style="margin:0" id="spentInfo">Abgezogen: 0 kcal</div>
+            <div class="sub" style="margin:0" id="penaltyInfo">Straf-XP: 0</div>
           </div>
         </div>
       </div>
@@ -374,22 +374,21 @@
     </section>
 
     <section class="card">
-      <div class="kcal-head">
-        <div class="kcal-main" id="kcalRemainText">2000 kcal übrig</div>
-        <div class="sub" id="kcalUsedText">Verbraucht: 0 / 2000 kcal</div>
+      <div class="xp-head">
+        <div class="xp-main" id="xpRemainText">2000 XP übrig</div>
+        <div class="sub" id="xpSpentText">Verbraucht: 0 / 2000 XP</div>
       </div>
-      <div class="kcal-bar-bg">
-        <div class="kcal-bar-fill" id="kcalBarFill"></div>
+      <div class="xp-bar-bg">
+        <div class="xp-bar-fill" id="xpBarFill"></div>
       </div>
       <div class="row" style="justify-content:space-between;margin-top:10px">
-        <div class="sub" id="lastDeductText">Letzter Abzug: 0 kcal</div>
+        <div class="sub" id="lastDeductText">Letzter Abzug: 0 XP</div>
         <div class="sub">Automatischer Reset: täglich 06:00 Uhr</div>
       </div>
     </section>
 
     <div class="main-grid">
       <div style="display:grid;gap:12px">
-        <!-- 1. Brot & Co. (GRÜN) -->
         <details class="acc ring-green" open>
           <summary><span>Brot &amp; Co.</span><span class="sub" style="margin:0">3s halten = löschen</span></summary>
           <div class="acc-body">
@@ -422,7 +421,6 @@
           </div>
         </details>
 
-        <!-- 2. Warme Mahlzeiten (GELB) -->
         <details class="acc ring-yellow" open>
           <summary><span>Warme Mahlzeiten</span><span class="sub" style="margin:0">3s halten = löschen</span></summary>
           <div class="acc-body">
@@ -432,7 +430,7 @@
               <select id="warmSize">
                 <option value="0.75">Wenig (≤ 100 g)</option>
                 <option value="1" selected>Mittel (≤ 200 g)</option>
-                <option value="1.4">Viel (&gt; 200 g)</option>
+                <option value="1.35">Viel (&gt; 200 g)</option>
               </select>
             </div>
             <div class="builder-box" id="warmBuilderBox" style="display:none">
@@ -460,7 +458,6 @@
           </div>
         </details>
 
-        <!-- 3. Süßigkeiten (ROT, ohne Menü-Baukasten) -->
         <details class="acc ring-red" open>
           <summary><span>Süßigkeiten</span><span class="sub" style="margin:0">Antippen = buchen · 3s = löschen</span></summary>
           <div class="acc-body">
@@ -477,7 +474,6 @@
           </div>
         </details>
 
-        <!-- 4. McDonald's Bereich -->
         <details class="acc ring-mcd" open>
           <summary><span>McDonald's</span><span class="sub" style="margin:0">Frei eintragen · 3s = löschen</span></summary>
           <div class="acc-body">
@@ -516,13 +512,13 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v7";
-    const DAILY_LIMIT = 2000;
+    const KEY = "zerwas_tracker_v8";
+    const DAILY_XP = 2000;
     const COLOR_SCORE = { green: 1, yellow: 2, red: 3 };
-    const BREAD_DEDUCT = { green: 150, yellow: 260, red: 380 };
-    const WARM_DEDUCT = { green: 350, yellow: 550, red: 800 };
-    const SWEET_DEDUCT = { green: 140, yellow: 260, red: 420 };
-    const MCD_DEDUCT = { green: 320, yellow: 580, red: 850 };
+    const BREAD_XP = { green: 110, yellow: 170, red: 230 };
+    const WARM_XP = { green: 240, yellow: 360, red: 500 };
+    const SWEET_XP = { green: 75, yellow: 125, red: 185 };
+    const MCD_XP_BASE = { green: 140, yellow: 220, red: 320 };
 
     const STAGES = [
       { min: 1, name: "Feld-Neuling", stamp: "Start-Markierer", rank: "Gefreiter", chevrons: 1, skyTop: "#22422b", skyBot: "#0f1f14", torso: "#465836", legs: "#3a332a", carrier: "#2c3329", marker: "#1c211e", splatter: "#4d2c14", border: "#4ade80", cam: 0, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1 },
@@ -542,7 +538,7 @@
     function defaultState() {
       return {
         lastResetDay: resetDayKey(),
-        usedKcal: 0,
+        usedXp: 0,
         lastDeduct: 0,
         totalLogged: 0,
         breadItems: [
@@ -563,7 +559,10 @@
         ],
         mcdItems: [
           { name: "Big Mac", color: "red" },
-          { name: "Pommes", color: "yellow" }
+          { name: "Pommes Mittel", color: "yellow" },
+          { name: "Pommes Groß", color: "red" },
+          { name: "Soße z.B. Majo", color: "red" },
+          { name: "Nugget", color: "yellow" }
         ],
         savedBreadMenus: [],
         savedWarmMenus: [
@@ -578,7 +577,7 @@
     function loadState() {
       try {
         const raw = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (raw && typeof raw.usedKcal === "number") return { ...defaultState(), ...raw };
+        if (raw && typeof raw.usedXp === "number") return { ...defaultState(), ...raw };
       } catch (_) {}
       return defaultState();
     }
@@ -594,7 +593,7 @@
       const currentKey = resetDayKey();
       if (state.lastResetDay !== currentKey) {
         state.lastResetDay = currentKey;
-        state.usedKcal = 0;
+        state.usedXp = 0;
         state.lastDeduct = 0;
         state.counts = {};
         save();
@@ -636,8 +635,15 @@
 
     function colorLabel(c) { return c === "green" ? "Grün" : c === "yellow" ? "Gelb" : "Rot"; }
 
-    function bookDeduct(label, deduct) {
-      state.usedKcal += deduct;
+    function mcdItemXp(item) {
+      const n = item.name.toLowerCase();
+      if (n.includes("nugget")) return item.color === "red" ? 65 : 45;
+      if (n.includes("soße") || n.includes("dip") || n.includes("majo") || n.includes("mayo")) return item.color === "red" ? 95 : 65;
+      return MCD_XP_BASE[item.color] || 180;
+    }
+
+    function bookXp(label, deduct) {
+      state.usedXp += deduct;
       state.lastDeduct = deduct;
       state.totalLogged += 1;
       state.counts[label] = (state.counts[label] || 0) + 1;
@@ -664,18 +670,20 @@
     }
 
     function renderBar() {
-      const remain = DAILY_LIMIT - state.usedKcal;
-      const pct = Math.max(0, Math.min(100, (remain / DAILY_LIMIT) * 100));
-      const fill = document.getElementById("kcalBarFill");
+      const remain = DAILY_XP - state.usedXp;
+      const penalty = Math.max(0, state.usedXp - DAILY_XP);
+      const pct = Math.max(0, Math.min(100, (remain / DAILY_XP) * 100));
+      const fill = document.getElementById("xpBarFill");
       fill.style.width = `${pct}%`;
       if (remain <= 0 || pct < 25) fill.style.background = "linear-gradient(90deg, #ea580c, #ef4444)";
       else if (pct < 55) fill.style.background = "linear-gradient(90deg, #eab308, #fb923c)";
       else fill.style.background = "linear-gradient(90deg, #16a34a, #4ade80)";
 
-      document.getElementById("kcalRemainText").textContent =
-        remain >= 0 ? `${remain} kcal übrig` : `${Math.abs(remain)} kcal über 2000`;
-      document.getElementById("kcalUsedText").textContent = `Verbraucht: ${state.usedKcal} / ${DAILY_LIMIT} kcal`;
-      document.getElementById("lastDeductText").textContent = `Letzter Abzug: ${state.lastDeduct} kcal`;
+      document.getElementById("xpRemainText").textContent =
+        remain >= 0 ? `${remain} XP übrig` : `${penalty} Straf-XP`;
+      document.getElementById("xpSpentText").textContent = `Verbraucht: ${state.usedXp} / ${DAILY_XP} XP`;
+      document.getElementById("lastDeductText").textContent = `Letzter Abzug: ${state.lastDeduct} XP`;
+      document.getElementById("penaltyInfo").textContent = `Straf-XP: ${penalty}`;
     }
 
     function renderStage() {
@@ -684,7 +692,6 @@
       document.getElementById("levelText").textContent = `Level ${level} / 100`;
       document.getElementById("stageText").textContent = `${stage.name} · ${stage.stamp}`;
       document.getElementById("rankName").textContent = stage.rank;
-      document.getElementById("spentInfo").textContent = `Abgezogen: ${state.usedKcal} kcal`;
       renderRankSvg(stage.chevrons);
 
       document.getElementById("skyTop").setAttribute("stop-color", stage.skyTop);
@@ -813,7 +820,7 @@
       });
     }
 
-    function renderSimpleChips(boxId, items, deductMap) {
+    function renderSimpleChips(boxId, items, xpFn) {
       const box = document.getElementById(boxId);
       box.innerHTML = "";
       items.forEach((item, idx) => {
@@ -822,12 +829,12 @@
         chip.innerHTML = `<span class="dot dot-${item.color}"></span>${item.name}`;
         attachLongPress(
           chip,
-          () => bookDeduct(item.name, deductMap[item.color] || 250),
+          () => bookXp(item.name, xpFn(item)),
           () => {
             if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
               items.splice(idx, 1);
               save();
-              renderSimpleChips(boxId, items, deductMap);
+              renderSimpleChips(boxId, items, xpFn);
             }
           }
         );
@@ -839,7 +846,7 @@
       const m = state.savedBreadMenus[idx];
       if (!m) return;
       if (!confirm(`Hast du „${m.name}“ wirklich gegessen?`)) return;
-      bookDeduct(m.name, BREAD_DEDUCT[m.color] || 200);
+      bookXp(m.name, BREAD_XP[m.color] || 150);
     };
 
     window.bookWarmMenu = (idx) => {
@@ -847,7 +854,7 @@
       if (!m) return;
       if (!confirm(`Hast du „${m.name}“ wirklich gegessen?`)) return;
       const factor = Number(document.getElementById("warmSize").value) || 1;
-      bookDeduct(m.name, Math.round((WARM_DEDUCT[m.color] || 500) * factor));
+      bookXp(m.name, Math.round((WARM_XP[m.color] || 320) * factor));
     };
 
     window.editWarmMenu = (idx) => {
@@ -889,8 +896,8 @@
       renderStage();
       renderBread();
       renderWarm();
-      renderSimpleChips("sweetChips", state.sweetItems, SWEET_DEDUCT);
-      renderSimpleChips("mcdChips", state.mcdItems, MCD_DEDUCT);
+      renderSimpleChips("sweetChips", state.sweetItems, (item) => SWEET_XP[item.color] || 125);
+      renderSimpleChips("mcdChips", state.mcdItems, mcdItemXp);
       renderSummary();
     }
 
@@ -964,7 +971,7 @@
       state.sweetItems.push({ name, color });
       document.getElementById("newSweetName").value = "";
       save();
-      renderSimpleChips("sweetChips", state.sweetItems, SWEET_DEDUCT);
+      renderSimpleChips("sweetChips", state.sweetItems, (item) => SWEET_XP[item.color] || 125);
     };
 
     document.getElementById("addMcdBtn").onclick = () => {
@@ -974,7 +981,7 @@
       state.mcdItems.push({ name, color });
       document.getElementById("newMcdName").value = "";
       save();
-      renderSimpleChips("mcdChips", state.mcdItems, MCD_DEDUCT);
+      renderSimpleChips("mcdChips", state.mcdItems, mcdItemXp);
     };
 
     document.getElementById("saveBackupBtn").onclick = async () => {
@@ -987,7 +994,7 @@
     document.getElementById("loadBackupBtn").onclick = () => {
       try {
         const parsed = JSON.parse(document.getElementById("backupBox").value);
-        if (parsed && typeof parsed.usedKcal === "number") {
+        if (parsed && typeof parsed.usedXp === "number") {
           state = { ...defaultState(), ...parsed };
           save();
           renderAll();
