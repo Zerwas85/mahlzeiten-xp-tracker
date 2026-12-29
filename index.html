@@ -83,14 +83,12 @@
     .level-title { font-size: 1.18rem; font-weight: 800; color: #fff; }
     .sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
 
-    .rank-badge {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .status-badge {
       background: var(--panel-2);
       border: 1px solid #3b4b70;
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 8px 14px;
+      text-align: right;
     }
 
     .stamp-box {
@@ -298,12 +296,9 @@
           <div class="level-title" id="levelText">Level 1 / 100</div>
           <div class="sub" id="stageText">Feld-Neuling · Start-Markierer</div>
         </div>
-        <div class="rank-badge">
-          <svg id="rankSvg" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"></svg>
-          <div>
-            <div style="font-weight:800;font-size:0.9rem" id="rankName">Gefreiter</div>
-            <div class="sub" style="margin:0" id="penaltyInfo">Straf-XP: 0</div>
-          </div>
+        <div class="status-badge">
+          <div style="font-weight:800;font-size:0.9rem" id="levelXpText">Level-XP: 0</div>
+          <div class="sub" style="margin:0" id="penaltyInfo">Straf-XP: 0</div>
         </div>
       </div>
 
@@ -316,7 +311,7 @@
             </linearGradient>
             <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#33281b" />
-              <stop offset="100%" stop-color="#14100b" />
+              <stop id="groundBot" offset="100%" stop-color="#14100b" />
             </linearGradient>
           </defs>
           <rect x="0" y="0" width="600" height="420" fill="url(#skyGrad)" />
@@ -368,7 +363,7 @@
           </g>
           <rect id="stampFrame" x="280" y="346" width="304" height="54" rx="8" fill="#09110c" stroke="#4ade80" stroke-width="2" />
           <text id="stampTitle" x="432" y="372" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800" font-family="system-ui, sans-serif">LEVEL 1: FELD-NEULING</text>
-          <text id="stampSub" x="432" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">START-MARKIERER · GEFREITER</text>
+          <text id="stampSub" x="432" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">START-MARKIERER</text>
         </svg>
       </div>
     </section>
@@ -383,7 +378,7 @@
       </div>
       <div class="row" style="justify-content:space-between;margin-top:10px">
         <div class="sub" id="lastDeductText">Letzter Abzug: 0 XP</div>
-        <div class="sub">Automatischer Reset: täglich 06:00 Uhr</div>
+        <div class="sub" id="dayRewardPreview">Tages-Belohnung bisher: +0 Level-XP</div>
       </div>
     </section>
 
@@ -410,7 +405,7 @@
             </div>
             <div id="savedBreadMenus" style="display:grid;gap:6px"></div>
             <div class="row">
-              <input id="newBreadName" type="text" placeholder="Neue Zutat (z. B. Brot, Gurke)" />
+              <input id="newBreadName" type="text" placeholder="Neue Zutat (z. B. Gurke, Käse)" />
               <select id="newBreadColor">
                 <option value="green">Grün</option>
                 <option value="yellow">Gelb</option>
@@ -512,7 +507,7 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v8";
+    const KEY = "zerwas_tracker_v9";
     const DAILY_XP = 2000;
     const COLOR_SCORE = { green: 1, yellow: 2, red: 3 };
     const BREAD_XP = { green: 110, yellow: 170, red: 230 };
@@ -521,12 +516,12 @@
     const MCD_XP_BASE = { green: 140, yellow: 220, red: 320 };
 
     const STAGES = [
-      { min: 1, name: "Feld-Neuling", stamp: "Start-Markierer", rank: "Gefreiter", chevrons: 1, skyTop: "#22422b", skyBot: "#0f1f14", torso: "#465836", legs: "#3a332a", carrier: "#2c3329", marker: "#1c211e", splatter: "#4d2c14", border: "#4ade80", cam: 0, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1 },
-      { min: 11, name: "Tippmann A5", stamp: "Hopper & Cam", rank: "Obergefreiter", chevrons: 2, skyTop: "#26472e", skyBot: "#112416", torso: "#4d6336", legs: "#383529", carrier: "#2f3b28", marker: "#1e2420", splatter: "#5c3718", border: "#86efac", cam: 1, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1 },
-      { min: 26, name: "Etha 1 & Fre…", stamp: "Rot-Akzent", rank: "Hauptgefreiter", chevrons: 3, skyTop: "#331c1e", skyBot: "#140c0d", torso: "#27272a", legs: "#18181b", carrier: "#7f1d1d", marker: "#991b1b", splatter: "#dc2626", border: "#f87171", cam: 1, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1 },
-      { min: 46, name: "MagFed & Üb…", stamp: "Magazin-Wechsel", rank: "Stabsgefreiter", chevrons: 4, skyTop: "#263d2d", skyBot: "#101a13", torso: "#5c6642", legs: "#464d36", carrier: "#363d2b", marker: "#1f2421", splatter: "#57391c", border: "#facc15", cam: 1, hopper: 0, mag: 1, optic: 0, holster: 0, tank: 0.4 },
-      { min: 71, name: "MultiCam & …", stamp: "Optik & Holster", rank: "Feldwebel", chevrons: 5, skyTop: "#2c3d28", skyBot: "#131b11", torso: "#787153", legs: "#5c5742", carrier: "#444030", marker: "#27272a", splatter: "#6b4423", border: "#38bdf8", cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35 },
-      { min: 91, name: "Endstufe", stamp: "Taktik-Siegel", rank: "Hauptfeldwebel", chevrons: 6, skyTop: "#3b321b", skyBot: "#14110a", torso: "#857a55", legs: "#59523b", carrier: "#3f3a29", marker: "#1c1917", splatter: "#eab308", border: "#facc15", cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35 }
+      { min: 1, name: "Feld-Neuling", stamp: "Start-Markierer", skyTop: "#22422b", skyBot: "#0f1f14", torso: "#465836", legs: "#3a332a", carrier: "#2c3329", marker: "#1c211e", splatter: "#4d2c14", border: "#4ade80", cam: 0, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1 },
+      { min: 11, name: "Tippmann A5", stamp: "Hopper & Cam", skyTop: "#26472e", skyBot: "#112416", torso: "#4d6336", legs: "#383529", carrier: "#2f3b28", marker: "#1e2420", splatter: "#5c3718", border: "#86efac", cam: 1, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1 },
+      { min: 26, name: "Etha 1 & Fre…", stamp: "Rot-Akzent", skyTop: "#331c1e", skyBot: "#140c0d", torso: "#27272a", legs: "#18181b", carrier: "#7f1d1d", marker: "#991b1b", splatter: "#dc2626", border: "#f87171", cam: 1, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1 },
+      { min: 46, name: "MagFed & Üb…", stamp: "Magazin-Wechsel", skyTop: "#263d2d", skyBot: "#101a13", torso: "#5c6642", legs: "#464d36", carrier: "#363d2b", marker: "#1f2421", splatter: "#57391c", border: "#facc15", cam: 1, hopper: 0, mag: 1, optic: 0, holster: 0, tank: 0.4 },
+      { min: 71, name: "MultiCam & …", stamp: "Optik & Holster", skyTop: "#2c3d28", skyBot: "#131b11", torso: "#787153", legs: "#5c5742", carrier: "#444030", marker: "#27272a", splatter: "#6b4423", border: "#38bdf8", cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35 },
+      { min: 91, name: "Endstufe", stamp: "Taktik-Siegel", skyTop: "#3b321b", skyBot: "#14110a", torso: "#857a55", legs: "#59523b", carrier: "#3f3a29", marker: "#1c1917", splatter: "#eab308", border: "#facc15", cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35 }
     ];
 
     function resetDayKey(now = new Date()) {
@@ -535,14 +530,26 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
+    function computeDayLevelDelta(usedXp) {
+      if (usedXp <= DAILY_XP) {
+        const savedRatio = (DAILY_XP - usedXp) / DAILY_XP;
+        return Math.round(25 + savedRatio * 95);
+      }
+      const over = usedXp - DAILY_XP;
+      return -Math.min(120, Math.round(over * 0.04));
+    }
+
     function defaultState() {
       return {
         lastResetDay: resetDayKey(),
         usedXp: 0,
         lastDeduct: 0,
-        totalLogged: 0,
+        levelXp: 0,
+        settledDayDelta: 0,
         breadItems: [
-          { name: "Brot", color: "green" },
+          { name: "Mischbrot", color: "green" },
+          { name: "Toast", color: "yellow" },
+          { name: "Brötchen", color: "yellow" },
           { name: "Putenbrust", color: "green" },
           { name: "Käse", color: "yellow" },
           { name: "Salami", color: "red" }
@@ -592,6 +599,9 @@
     function checkAutoReset() {
       const currentKey = resetDayKey();
       if (state.lastResetDay !== currentKey) {
+        const prevDelta = computeDayLevelDelta(state.usedXp);
+        state.levelXp = Math.max(0, state.levelXp + prevDelta);
+        state.settledDayDelta = 0;
         state.lastResetDay = currentKey;
         state.usedXp = 0;
         state.lastDeduct = 0;
@@ -645,28 +655,32 @@
     function bookXp(label, deduct) {
       state.usedXp += deduct;
       state.lastDeduct = deduct;
-      state.totalLogged += 1;
       state.counts[label] = (state.counts[label] || 0) + 1;
       save();
       renderAll();
     }
 
-    function getLevel(totalLogged) { return Math.min(100, Math.floor(totalLogged / 2) + 1); }
+    function effectiveLevelXp() {
+      const liveDelta = computeDayLevelDelta(state.usedXp);
+      return Math.max(0, state.levelXp + liveDelta);
+    }
+
+    function getLevelFromXp(xp) {
+      let level = 1;
+      let needed = 70;
+      let acc = 0;
+      while (level < 100 && acc + needed <= xp) {
+        acc += needed;
+        level += 1;
+        needed = 70 + level * 4;
+      }
+      return level;
+    }
+
     function getStage(level) {
       let s = STAGES[0];
       for (const item of STAGES) if (level >= item.min) s = item;
       return s;
-    }
-
-    function renderRankSvg(chevrons) {
-      const svg = document.getElementById("rankSvg");
-      let lines = "";
-      for (let i = 0; i < Math.min(chevrons, 4); i++) {
-        const y = 12 + i * 7;
-        lines += `<polyline points="8,${y + 7} 22,${y} 36,${y + 7}" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round"/>`;
-      }
-      if (chevrons >= 5) lines += `<circle cx="22" cy="9" r="3.5" fill="#22d3ee"/>`;
-      svg.innerHTML = `<rect x="2" y="2" width="40" height="40" rx="8" fill="#101522" stroke="#38bdf8" stroke-width="1.5"/>${lines}`;
     }
 
     function renderBar() {
@@ -684,15 +698,19 @@
       document.getElementById("xpSpentText").textContent = `Verbraucht: ${state.usedXp} / ${DAILY_XP} XP`;
       document.getElementById("lastDeductText").textContent = `Letzter Abzug: ${state.lastDeduct} XP`;
       document.getElementById("penaltyInfo").textContent = `Straf-XP: ${penalty}`;
+
+      const liveDelta = computeDayLevelDelta(state.usedXp);
+      const sign = liveDelta >= 0 ? "+" : "";
+      document.getElementById("dayRewardPreview").textContent = `Tages-Belohnung bisher: ${sign}${liveDelta} Level-XP`;
     }
 
     function renderStage() {
-      const level = getLevel(state.totalLogged);
+      const xp = effectiveLevelXp();
+      const level = getLevelFromXp(xp);
       const stage = getStage(level);
       document.getElementById("levelText").textContent = `Level ${level} / 100`;
       document.getElementById("stageText").textContent = `${stage.name} · ${stage.stamp}`;
-      document.getElementById("rankName").textContent = stage.rank;
-      renderRankSvg(stage.chevrons);
+      document.getElementById("levelXpText").textContent = `Level-XP: ${xp}`;
 
       document.getElementById("skyTop").setAttribute("stop-color", stage.skyTop);
       document.getElementById("skyBot").setAttribute("stop-color", stage.skyBot);
@@ -709,7 +727,7 @@
       document.getElementById("sideHolster").setAttribute("opacity", String(stage.holster));
       document.getElementById("hpaTank").setAttribute("opacity", String(stage.tank));
       document.getElementById("stampTitle").textContent = `LEVEL ${level}: ${stage.name.toUpperCase()}`;
-      document.getElementById("stampSub").textContent = `${stage.stamp.toUpperCase()} · ${stage.rank.toUpperCase()}`;
+      document.getElementById("stampSub").textContent = stage.stamp.toUpperCase();
     }
 
     function renderBread() {
