@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahlzeiten-Tracker (1–100)</title>
+  <style>
+    :root {
+      --bg: #121512;
+      --card: #1b201b;
+      --card-2: #242b24;
+      --text: #eef2ec;
+      --muted: #a6b2a3;
+      --accent: #c59b27;
+      --green: #2e8b57;
+      --yellow: #c89d1c;
+      --red: #b83a3a;
+      --border: #333d33;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      max-width: 720px;
+      margin-inline: auto;
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 10px; letter-spacing: 0.03em; }
+    h2 { font-size: 0.95rem; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bar-wrap { background: #0c0e0c; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 6px; border: 1px solid var(--border); }
+    .bar { height: 100%; background: linear-gradient(90deg, var(--accent), #e0be58); transition: width 0.25s ease; }
+    .bar.buffer { background: linear-gradient(90deg, var(--green), var(--yellow), var(--red)); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 560px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.98); }
+    button.primary { background: var(--accent); color: #121512; font-weight: 700; border-color: transparent; }
+    button.undo { background: #2c2618; border-color: var(--accent); color: #f3d57a; font-weight: 600; }
+    button.active-pill { outline: 2px solid var(--accent); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .c-green { background: rgba(46, 139, 87, 0.25); color: #7be0a6; border: 1px solid var(--green); }
+    .c-yellow { background: rgba(200, 157, 28, 0.25); color: #ffd966; border: 1px solid var(--yellow); }
+    .c-red { background: rgba(184, 58, 58, 0.28); color: #ff8c8c; border: 1px solid var(--red); }
+    .milestone {
+      background: var(--card-2);
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+    summary { cursor: pointer; font-weight: 600; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--card-2);
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+    }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <h1>Mahlzeiten-Tracker</h1>
+
+  <section class="card">
+    <div class="row">
+      <div>
+        <strong id="levelLabel">Level 1 / 100</strong>
+        <div class="muted" id="xpToNext">Noch 120 XP bis Level 2</div>
+      </div>
+      <span class="pill c-green" id="lastDelta">Letzter Abzug: ±0 XP</span>
+    </div>
+    <div class="bar-wrap"><div class="bar" id="levelBar" style="width: 0%"></div></div>
+
+    <div class="milestone">
+      <div class="row">
+        <strong id="stageTitle">Stufe: Feld-Neuling</strong>
+        <span class="muted" id="resetCountdown">Reset 06:00 Uhr: --:--</span>
+      </div>
+      <div class="muted" id="stageGear">Einstieg mit Leih-Maske &amp; ersten Grundregeln</div>
+      <div class="muted" id="tuningStamp" style="margin-top:4px;">Tuning-Stempel: Start-Markierer</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <h2>Tages-Puffer (2.000 kcal Anker)</h2>
+      <span class="muted" id="kcalSummary">0 / 2.000 kcal</span>
+    </div>
+    <div class="bar-wrap"><div class="bar buffer" id="bufferBar" style="width: 0%"></div></div>
+    <div class="row" style="margin-top:8px;">
+      <span class="muted" id="dayProjection">Tages-Tendenz: Bonus-Bereich</span>
+      <button class="undo" id="undoBtn" type="button">↩ Rückgängig</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Brot-Baukasten</h2>
+    <div class="grid-3" id="breadBaseRow" style="margin-bottom:8px;">
+      <button type="button" data-bread="base" data-label="1 Scheibe Brot" data-kcal="120" data-xp="-10" data-color="green">1 Scheibe Brot</button>
+      <button type="button" data-bread="base" data-label="2 Scheiben Brot" data-kcal="240" data-xp="-20" data-color="green">2 Scheiben Brot</button>
+      <button type="button" data-bread="base" data-label="Brötchen" data-kcal="190" data-xp="-18" data-color="yellow">Brötchen</button>
+    </div>
+    <div class="grid-3" id="toppingRow" style="margin-bottom:8px;">
+      <button type="button" data-topping="Putenbrust" data-kcal="45" data-xp="-5" data-color="green">Putenbrust</button>
+      <button type="button" data-topping="Frischkäse" data-kcal="60" data-xp="-8" data-color="green">Frischkäse</button>
+      <button type="button" data-topping="Käse" data-kcal="110" data-xp="-18" data-color="yellow">Käse</button>
+      <button type="button" data-topping="Fleischwurst" data-kcal="120" data-xp="-22" data-color="yellow">Fleischwurst</button>
+      <button type="button" data-topping="Fleischsalat" data-kcal="210" data-xp="-38" data-color="red">Fleischsalat</button>
+      <button type="button" data-topping="Eiersalat" data-kcal="195" data-xp="-35" data-color="red">Eiersalat</button>
+    </div>
+    <button class="primary" id="addBreadBtn" type="button" style="width:100%;">Brot-Kombi übernehmen</button>
+  </section>
+
+  <section class="card">
+    <h2>Warmes Essen</h2>
+    <div class="grid-4">
+      <button type="button" class="meal-btn" data-label="Warm: Klein" data-kcal="400" data-xp="-35" data-color="green">Klein</button>
+      <button type="button" class="meal-btn" data-label="Warm: Normal" data-kcal="720" data-xp="-70" data-color="yellow">Normal</button>
+      <button type="button" class="meal-btn" data-label="Warm: Groß / Nachschlag" data-kcal="1050" data-xp="-125" data-color="red">Groß / Nachschlag</button>
+      <button type="button" class="meal-btn" data-label="Fast-Food / Frittiert" data-kcal="950" data-xp="-155" data-color="red">Pommes / Pizza / Frittiert</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Snacks &amp; Süßes</h2>
+    <div class="grid-3">
+      <button type="button" class="meal-btn" data-label="Stück Schokolade" data-kcal="140" data-xp="-25" data-color="yellow">Schokolade</button>
+      <button type="button" class="meal-btn" data-label="Handvoll Chips" data-kcal="180" data-xp="-35" data-color="red">Chips</button>
+      <button type="button" class="meal-btn" data-label="Snack-Portion Nuggets" data-kcal="290" data-xp="-55" data-color="red">Nuggets</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Gespeicherte Vorlagen (Akkordeon)</h2>
+    <details open>
+      <summary>Standard-Nudelgericht (130 g Nudeln, ½ Glas Pesto, 3 Würstchen, Zwiebel, Öl, Tomaten)</summary>
+      <p class="muted">Richtwert: ca. 890 kcal · starker Abzug wegen Kombi aus Pesto, Würstchen &amp; Öl.</p>
+      <button type="button" class="primary meal-btn" data-label="Standard-Nudelgericht (Pesto + 3 Würstchen)" data-kcal="890" data-xp="-110" data-color="yellow">Vorlage eintragen</button>
+    </details>
+    <details>
+      <summary>Carbonara (Sahne &amp; Schinken, großer Teller)</summary>
+      <p class="muted">Richtwert: ca. 1.050 kcal · schwerer als klassische Bolognese.</p>
+      <button type="button" class="meal-btn" data-label="Carbonara (großer Teller)" data-kcal="1050" data-xp="-145" data-color="red">Vorlage eintragen</button>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <h2>Heute weggemampft (bis 05:59:59)</h2>
+      <span class="muted" id="entryCount">0 Einträge</span>
+    </div>
+    <ul id="logList"></ul>
+  </section>
+
+  <script>
+    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v1";
+    const DAILY_ANCHOR = 2000;
+
+    const STAGES = [
+      { min: 1, title: "Feld-Neuling", gear: "Kurze Hose, Leih-Maske, erste Schritte", stamp: "Start-Markierer" },
+      { min: 11, title: "Tippmann-A5-Phase", gear: "0,8-l-Alu + Remote-Schlauch, Rollei-Cam", stamp: "Response Trigger & Apex-Drall" },
+      { min: 26, title: "Etha-1- &amp; Freak-Ära", gear: "Schwarz/Rot EMC, Falcon Crusade, Contour ROAM 3", stamp: "Freak-Set &amp; Effizienz-Bolt" },
+      { min: 46, title: "Übergang &amp; Tests", gear: "Tiberius/TMC-Versuche, Dye i4/i5, GoPro-Phase", stamp: "Konstanz-Serie" },
+      { min: 71, title: "MultiCam-Aufbau", gear: "EMF 100 + HDR 50, saubere Routine", stamp: "Bessere Luftausbeute" },
+      { min: 91, title: "Endstufe (Aktuell)", gear: "Delta Six MultiCam, JT Spectra 8 (Lüfter vorn, Osmo 5 hinten)", stamp: "Feld-Routine" }
+    ];
+
+    function getLogicalDayKey(date = new Date()) {
+      const shifted = new Date(date.getTime() - 6 * 60 * 60 * 1000);
+      return shifted.toISOString().slice(0, 10);
+    }
+
+    function xpRequiredForLevel(level) {
+      if (level === 1) return 120;
+      if (level < 25) return Math.round(120 + (level - 1) * 35);
+      return Math.round(960 + Math.pow(level - 24, 1.35) * 45);
+    }
+
+    function defaultState() {
+      return {
+        dayKey: getLogicalDayKey(),
+        level: 1,
+        xp: 0,
+        lastDelta: 0,
+        entries: [],
+        historyStack: []
+      };
+    }
+
+    let state = loadState();
+    let selectedBase = null;
+    let selectedToppings = new Set();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function settlePreviousDayIfNeeded() {
+      const currentKey = getLogicalDayKey();
+      if (state.dayKey === currentKey) return;
+
+      const totalKcal = state.entries.reduce((sum, e) => sum + e.kcal, 0);
+      const diff = DAILY_ANCHOR - totalKcal;
+      let delta = 0;
+
+      if (state.entries.length > 0) {
+        if (diff >= 0) {
+          delta = Math.min(180, Math.round(diff * 0.14));
+        } else {
+          // Gedämpfter Rückschlag, damit ein Ausreißer nicht alles vernichtet
+          delta = -Math.min(140, Math.round(Math.abs(diff) * 0.1));
+        }
+      }
+
+      applyXpDelta(delta);
+      state.lastDelta = delta;
+      state.entries = [];
+      state.historyStack = [];
+      state.dayKey = currentKey;
+      saveState();
+    }
+
+    function applyXpDelta(delta) {
+      state.xp += delta;
+      while (state.level < 100 && state.xp >= xpRequiredForLevel(state.level)) {
+        state.xp -= xpRequiredForLevel(state.level);
+        state.level += 1;
+      }
+      while (state.level > 1 && state.xp < 0) {
+        state.level -= 1;
+        state.xp += xpRequiredForLevel(state.level);
+      }
+      if (state.level === 1 && state.xp < 0) state.xp = 0;
+    }
+
+    function pushEntry(entry) {
+      settlePreviousDayIfNeeded();
+      state.historyStack.push({
+        level: state.level,
+        xp: state.xp,
+        lastDelta: state.lastDelta,
+        entries: JSON.parse(JSON.stringify(state.entries))
+      });
+      if (state.historyStack.length > 25) state.historyStack.shift();
+
+      const item = { ...entry, time: new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) };
+      state.entries.unshift(item);
+      applyXpDelta(item.xp);
+      state.lastDelta = item.xp;
+      saveState();
+      render();
+    }
+
+    function undoLast() {
+      settlePreviousDayIfNeeded();
+      const prev = state.historyStack.pop();
+      if (!prev) return;
+      state.level = prev.level;
+      state.xp = prev.xp;
+      state.lastDelta = prev.lastDelta;
+      state.entries = prev.entries;
+      saveState();
+      render();
+    }
+
+    function getStage(level) {
+      let current = STAGES[0];
+      for (const s of STAGES) {
+        if (level >= s.min) current = s;
+      }
+      return current;
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const nextReset = new Date(now);
+      nextReset.setHours(6, 0, 0, 0);
+      if (now >= nextReset) nextReset.setDate(nextReset.getDate() + 1);
+      const diffMs = nextReset - now;
+      const h = String(Math.floor(diffMs / 3600000)).padStart(2, "0");
+      const m = String(Math.floor((diffMs % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("resetCountdown").textContent = `Reset 06:00 Uhr: ${h}:${m} h`;
+    }
+
+    function render() {
+      settlePreviousDayIfNeeded();
+      const need = xpRequiredForLevel(state.level);
+      const pct = Math.max(0, Math.min(100, (state.xp / need) * 100));
+      const stage = getStage(state.level);
+
+      document.getElementById("levelLabel").textContent = `Level ${state.level} / 100`;
+      document.getElementById("xpToNext").textContent = `Noch ${Math.max(0, need - state.xp)} XP bis Level ${Math.min(100, state.level + 1)}`;
+      document.getElementById("levelBar").style.width = `${pct}%`;
+
+      document.getElementById("stageTitle").textContent = `Stufe: ${stage.title}`;
+      document.getElementById("stageGear").innerHTML = stage.gear;
+      document.getElementById("tuningStamp").innerHTML = `Tuning-Stempel: ${stage.stamp}`;
+
+      const deltaEl = document.getElementById("lastDelta");
+      const sign = state.lastDelta > 0 ? "+" : "";
+      deltaEl.textContent = `Letzter Abzug: ${sign}${state.lastDelta} XP`;
+      deltaEl.className = "pill " + (state.lastDelta >= 0 ? "c-green" : state.lastDelta >= -45 ? "c-yellow" : "c-red");
+
+      const totalKcal = state.entries.reduce((sum, e) => sum + e.kcal, 0);
+      document.getElementById("kcalSummary").textContent = `${totalKcal} / ${DAILY_ANCHOR} kcal`;
+      document.getElementById("bufferBar").style.width = `${Math.min(100, (totalKcal / DAILY_ANCHOR) * 100)}%`;
+
+      const projEl = document.getElementById("dayProjection");
+      if (totalKcal <= DAILY_ANCHOR) {
+        projEl.textContent = `Tages-Tendenz: Bonus-Puffer (${DAILY_ANCHOR - totalKcal} kcal frei)`;
+      } else {
+        projEl.textContent = `Tages-Tendenz: Über 2.000 kcal (+${totalKcal - DAILY_ANCHOR} kcal)`;
+      }
+
+      const list = document.getElementById("logList");
+      list.innerHTML = "";
+      for (const e of state.entries) {
+        const li = document.createElement("li");
+        const colorClass = e.color === "green" ? "c-green" : e.color === "yellow" ? "c-yellow" : "c-red";
+        li.innerHTML = `<span><strong>${e.time}</strong> · ${e.label}</span><span class="pill ${colorClass}">${e.xp} XP</span>`;
+        list.appendChild(li);
+      }
+      document.getElementById("entryCount").textContent = `${state.entries.length} Einträge`;
+      document.getElementById("undoBtn").disabled = state.historyStack.length === 0;
+    }
+
+    document.querySelectorAll("[data-bread='base']").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-bread='base']").forEach(b => b.classList.remove("active-pill"));
+        btn.classList.add("active-pill");
+        selectedBase = {
+          label: btn.dataset.label,
+          kcal: Number(btn.dataset.kcal),
+          xp: Number(btn.dataset.xp),
+          color: btn.dataset.color
+        };
+      });
+    });
+
+    document.querySelectorAll("[data-topping]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.topping;
+        if (selectedToppings.has(key)) {
+          selectedToppings.delete(key);
+          btn.classList.remove("active-pill");
+        } else {
+          selectedToppings.add(key);
+          btn.classList.add("active-pill");
+        }
+      });
+    });
+
+    document.getElementById("addBreadBtn").addEventListener("click", () => {
+      if (!selectedBase && selectedToppings.size === 0) return;
+      let kcal = selectedBase ? selectedBase.kcal : 0;
+      let xp = selectedBase ? selectedBase.xp : 0;
+      const parts = selectedBase ? [selectedBase.label] : [];
+
+      document.querySelectorAll("[data-topping]").forEach(btn => {
+        if (selectedToppings.has(btn.dataset.topping)) {
+          kcal += Number(btn.dataset.kcal);
+          xp += Number(btn.dataset.xp);
+          parts.push(btn.dataset.topping);
+        }
+      });
+
+      const color = xp >= -25 ? "green" : xp >= -60 ? "yellow" : "red";
+      pushEntry({ label: parts.join(" + "), kcal, xp, color });
+
+      selectedBase = null;
+      selectedToppings.clear();
+      document.querySelectorAll(".active-pill").forEach(b => b.classList.remove("active-pill"));
+    });
+
+    document.querySelectorAll(".meal-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        pushEntry({
+          label: btn.dataset.label,
+          kcal: Number(btn.dataset.kcal),
+          xp: Number(btn.dataset.xp),
+          color: btn.dataset.color
+        });
+      });
+    });
+
+    document.getElementById("undoBtn").addEventListener("click", undoLast);
+
+    updateCountdown();
+    render();
+    setInterval(() => {
+      updateCountdown();
+      settlePreviousDayIfNeeded();
+      render();
+    }, 30000);
+  </script>
+</body>
+</html>
