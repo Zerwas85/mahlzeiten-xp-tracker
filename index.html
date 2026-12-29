@@ -29,20 +29,33 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
 
-    .wrap { max-width: 820px; margin: 0 auto; display: grid; gap: 14px; }
+    .wrap { max-width: 840px; margin: 0 auto; display: grid; gap: 14px; }
     h1 {
       margin: 0;
       font-size: 1.5rem;
-      background: linear-gradient(90deg, #22d3ee, #4ade80, #facc15);
+      background: linear-gradient(90deg, #4ade80, #facc15, #f87171);
       -webkit-background-clip: text;
       color: transparent;
     }
 
-    @keyframes borderGlow {
-      0% { border-color: #22d3ee; box-shadow: 0 0 14px rgba(34, 211, 238, 0.25); }
-      33% { border-color: #4ade80; box-shadow: 0 0 14px rgba(74, 222, 128, 0.28); }
-      66% { border-color: #facc15; box-shadow: 0 0 14px rgba(250, 204, 21, 0.25); }
-      100% { border-color: #22d3ee; box-shadow: 0 0 14px rgba(34, 211, 238, 0.25); }
+    @keyframes glowGreen {
+      0%, 100% { border-color: #22c55e; box-shadow: 0 0 12px rgba(34, 197, 94, 0.35), inset 0 0 8px rgba(34, 197, 94, 0.12); }
+      50% { border-color: #86efac; box-shadow: 0 0 22px rgba(74, 222, 128, 0.65), inset 0 0 12px rgba(74, 222, 128, 0.22); }
+    }
+
+    @keyframes glowYellow {
+      0%, 100% { border-color: #eab308; box-shadow: 0 0 12px rgba(234, 179, 8, 0.35), inset 0 0 8px rgba(234, 179, 8, 0.12); }
+      50% { border-color: #fef08a; box-shadow: 0 0 22px rgba(250, 204, 21, 0.65), inset 0 0 12px rgba(250, 204, 21, 0.22); }
+    }
+
+    @keyframes glowRed {
+      0%, 100% { border-color: #ef4444; box-shadow: 0 0 12px rgba(239, 68, 68, 0.35), inset 0 0 8px rgba(239, 68, 68, 0.12); }
+      50% { border-color: #fca5a5; box-shadow: 0 0 22px rgba(248, 113, 113, 0.65), inset 0 0 12px rgba(248, 113, 113, 0.22); }
+    }
+
+    @keyframes glowMcd {
+      0%, 100% { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.35); }
+      50% { border-color: #fde047; box-shadow: 0 0 20px rgba(253, 224, 71, 0.6); }
     }
 
     .card {
@@ -53,7 +66,10 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
-    .card-glow { border: 2px solid #22d3ee; animation: borderGlow 6s linear infinite; }
+    .ring-green { border: 2px solid #22c55e; animation: glowGreen 3.2s ease-in-out infinite; }
+    .ring-yellow { border: 2px solid #eab308; animation: glowYellow 3.2s ease-in-out infinite; }
+    .ring-red { border: 2px solid #ef4444; animation: glowRed 3.2s ease-in-out infinite; }
+    .ring-mcd { border: 2px solid #f59e0b; animation: glowMcd 3.6s ease-in-out infinite; }
 
     .top-row {
       display: flex;
@@ -114,7 +130,7 @@
 
     .main-grid {
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
+      grid-template-columns: 1.32fr 0.68fr;
       gap: 14px;
       align-items: start;
     }
@@ -123,7 +139,6 @@
 
     details.acc {
       background: var(--panel);
-      border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
     }
@@ -133,12 +148,16 @@
       cursor: pointer;
       padding: 13px 14px;
       font-weight: 800;
-      color: var(--cyan);
       background: var(--panel-2);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
+
+    details.acc.ring-green summary { color: #4ade80; }
+    details.acc.ring-yellow summary { color: #fde047; }
+    details.acc.ring-red summary { color: #fca5a5; }
+    details.acc.ring-mcd summary { color: #fcd34d; }
 
     details.acc summary::-webkit-details-marker { display: none; }
     .acc-body { padding: 14px; display: grid; gap: 10px; }
@@ -152,14 +171,16 @@
       color: var(--text);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     button:active { transform: scale(0.98); }
-    .btn-primary { background: linear-gradient(135deg, #0284c7, #16a34a); border-color: #38bdf8; }
-    .btn-accent { background: #1e2a47; border-color: #38bdf8; }
+    .btn-green { background: rgba(21, 128, 61, 0.55); border-color: #4ade80; }
+    .btn-yellow { background: rgba(161, 98, 7, 0.55); border-color: #facc15; }
+    .btn-red { background: rgba(185, 28, 28, 0.55); border-color: #f87171; }
+    .btn-mcd { background: rgba(180, 83, 9, 0.55); border-color: #fbbf24; }
 
     .chip {
       position: relative;
@@ -186,7 +207,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.42);
       animation: holdFill 3s linear forwards;
       pointer-events: none;
     }
@@ -258,7 +279,7 @@
       padding: 6px 12px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       border: 1px solid #3b4b70;
       background: #0a0f1a;
       width: fit-content;
@@ -271,7 +292,7 @@
   <div class="wrap">
     <h1>Mahlzeiten-Tracker</h1>
 
-    <section class="card card-glow">
+    <section class="card">
       <div class="top-row">
         <div>
           <div class="level-title" id="levelText">Level 1 / 100</div>
@@ -352,7 +373,7 @@
       </div>
     </section>
 
-    <section class="card card-glow">
+    <section class="card">
       <div class="kcal-head">
         <div class="kcal-main" id="kcalRemainText">2000 kcal übrig</div>
         <div class="sub" id="kcalUsedText">Verbraucht: 0 / 2000 kcal</div>
@@ -368,54 +389,65 @@
 
     <div class="main-grid">
       <div style="display:grid;gap:12px">
-        <details class="acc" open>
+        <!-- 1. Brot & Co. (GRÜN) -->
+        <details class="acc ring-green" open>
           <summary><span>Brot &amp; Co.</span><span class="sub" style="margin:0">3s halten = löschen</span></summary>
           <div class="acc-body">
             <div id="breadChips" class="row"></div>
             <div class="row">
-              <button class="btn-primary" id="bookBreadBtn">Brot-Runde abziehen</button>
+              <button class="btn-green" id="toggleBreadBuilderBtn">Menü zusammenstellen</button>
               <button id="clearBreadBtn">Auswahl leeren</button>
             </div>
+            <div class="builder-box" id="breadBuilderBox" style="display:none">
+              <div class="sub" id="breadBuilderText">Zutaten aus Brot &amp; Co. antippen…</div>
+              <div class="avg-badge">
+                <span class="dot dot-green" id="breadBuilderDot"></span>
+                <span id="breadBuilderColor">Farbe: –</span>
+              </div>
+              <div class="row">
+                <input id="breadMenuName" type="text" placeholder="Menü-Name (z. B. Abendbrot-Platte)" />
+                <button class="btn-green" id="saveBreadMenuBtn">Menü speichern</button>
+              </div>
+            </div>
+            <div id="savedBreadMenus" style="display:grid;gap:6px"></div>
             <div class="row">
-              <input id="newBreadName" type="text" placeholder="Neue Zutat (z. B. Butter, Gurke)" />
+              <input id="newBreadName" type="text" placeholder="Neue Zutat (z. B. Brot, Gurke)" />
               <select id="newBreadColor">
                 <option value="green">Grün</option>
                 <option value="yellow">Gelb</option>
                 <option value="red">Rot</option>
               </select>
-              <button id="addBreadBtn">+ Hinzufügen</button>
+              <button class="btn-green" id="addBreadBtn">+ Zutat</button>
             </div>
           </div>
         </details>
 
-        <details class="acc" open>
+        <!-- 2. Warme Mahlzeiten (GELB) -->
+        <details class="acc ring-yellow" open>
           <summary><span>Warme Mahlzeiten</span><span class="sub" style="margin:0">3s halten = löschen</span></summary>
           <div class="acc-body">
             <div id="warmChips" class="row"></div>
             <div class="row">
-              <button class="btn-accent" id="toggleBuilderBtn">Menü zusammenstellen</button>
+              <button class="btn-yellow" id="toggleWarmBuilderBtn">Menü zusammenstellen</button>
               <select id="warmSize">
                 <option value="0.75">Wenig (≤ 100 g)</option>
                 <option value="1" selected>Mittel (≤ 200 g)</option>
                 <option value="1.4">Viel (&gt; 200 g)</option>
               </select>
             </div>
-
-            <div class="builder-box" id="builderBox" style="display:none">
-              <div class="sub" id="builderSelectedText">Zutaten aus der Liste oben antippen…</div>
+            <div class="builder-box" id="warmBuilderBox" style="display:none">
+              <div class="sub" id="warmBuilderText">Zutaten aus Warme Mahlzeiten antippen…</div>
               <div class="avg-badge">
-                <span class="dot dot-green" id="builderColorDot"></span>
-                <span id="builderColorText">Berechnete Farbe: –</span>
+                <span class="dot dot-green" id="warmBuilderDot"></span>
+                <span id="warmBuilderColor">Farbe: –</span>
               </div>
               <div class="row">
-                <input id="menuNameInput" type="text" placeholder="Menü-Name (z. B. Kassler mit Kartoffeln)" />
-                <button class="btn-primary" id="saveMenuBtn">Menü speichern</button>
-                <button id="cancelEditMenuBtn" style="display:none">Abbrechen</button>
+                <input id="warmMenuName" type="text" placeholder="Menü-Name (z. B. Kassler mit Kartoffeln)" />
+                <button class="btn-yellow" id="saveWarmMenuBtn">Menü speichern</button>
+                <button id="cancelEditWarmBtn" style="display:none">Abbrechen</button>
               </div>
             </div>
-
-            <div id="savedMenusList" style="display:grid;gap:6px"></div>
-
+            <div id="savedWarmMenus" style="display:grid;gap:6px"></div>
             <div class="row">
               <input id="newWarmName" type="text" placeholder="Neue Zutat (z. B. Kartoffeln, Kassler)" />
               <select id="newWarmColor">
@@ -423,7 +455,41 @@
                 <option value="yellow">Gelb</option>
                 <option value="red">Rot</option>
               </select>
-              <button id="addWarmBtn">+ Zutat</button>
+              <button class="btn-yellow" id="addWarmBtn">+ Zutat</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- 3. Süßigkeiten (ROT, ohne Menü-Baukasten) -->
+        <details class="acc ring-red" open>
+          <summary><span>Süßigkeiten</span><span class="sub" style="margin:0">Antippen = buchen · 3s = löschen</span></summary>
+          <div class="acc-body">
+            <div id="sweetChips" class="row"></div>
+            <div class="row">
+              <input id="newSweetName" type="text" placeholder="Neue Süßigkeit (z. B. Chips, Schokolade)" />
+              <select id="newSweetColor">
+                <option value="green">Grün</option>
+                <option value="yellow">Gelb</option>
+                <option value="red" selected>Rot</option>
+              </select>
+              <button class="btn-red" id="addSweetBtn">+ Hinzufügen</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- 4. McDonald's Bereich -->
+        <details class="acc ring-mcd" open>
+          <summary><span>McDonald's</span><span class="sub" style="margin:0">Frei eintragen · 3s = löschen</span></summary>
+          <div class="acc-body">
+            <div id="mcdChips" class="row"></div>
+            <div class="row">
+              <input id="newMcdName" type="text" placeholder="McDonald's Eintrag (z. B. Big Mac, Pommes)" />
+              <select id="newMcdColor">
+                <option value="green">Grün</option>
+                <option value="yellow" selected>Gelb</option>
+                <option value="red">Rot</option>
+              </select>
+              <button class="btn-mcd" id="addMcdBtn">+ Eintragen</button>
             </div>
           </div>
         </details>
@@ -441,7 +507,7 @@
     <section class="card">
       <h2 style="margin:0 0 10px;font-size:0.95rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.05em">Backup</h2>
       <div class="grid-2">
-        <button class="btn-primary" id="saveBackupBtn">Backup sichern</button>
+        <button class="btn-green" id="saveBackupBtn">Backup sichern</button>
         <button id="loadBackupBtn">Backup laden</button>
       </div>
       <textarea id="backupBox" placeholder="Backup hier einfügen oder sichern..."></textarea>
@@ -450,11 +516,13 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v6";
+    const KEY = "zerwas_tracker_v7";
     const DAILY_LIMIT = 2000;
     const COLOR_SCORE = { green: 1, yellow: 2, red: 3 };
     const BREAD_DEDUCT = { green: 150, yellow: 260, red: 380 };
     const WARM_DEDUCT = { green: 350, yellow: 550, red: 800 };
+    const SWEET_DEDUCT = { green: 140, yellow: 260, red: 420 };
+    const MCD_DEDUCT = { green: 320, yellow: 580, red: 850 };
 
     const STAGES = [
       { min: 1, name: "Feld-Neuling", stamp: "Start-Markierer", rank: "Gefreiter", chevrons: 1, skyTop: "#22422b", skyBot: "#0f1f14", torso: "#465836", legs: "#3a332a", carrier: "#2c3329", marker: "#1c211e", splatter: "#4d2c14", border: "#4ade80", cam: 0, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1 },
@@ -489,7 +557,16 @@
           { name: "Soße", color: "yellow" },
           { name: "Kassler", color: "red" }
         ],
-        savedMenus: [
+        sweetItems: [
+          { name: "Chips", color: "red" },
+          { name: "Schokolade", color: "red" }
+        ],
+        mcdItems: [
+          { name: "Big Mac", color: "red" },
+          { name: "Pommes", color: "yellow" }
+        ],
+        savedBreadMenus: [],
+        savedWarmMenus: [
           { name: "Kassler mit Kartoffeln", items: ["Kartoffeln", "Rotkohl", "Soße", "Kassler"], color: "yellow" }
         ],
         selectedBread: [],
@@ -507,8 +584,9 @@
     }
 
     let state = loadState();
-    let builderOpen = false;
-    let editingMenuIndex = null;
+    let breadBuilderOpen = false;
+    let warmBuilderOpen = false;
+    let editingWarmIndex = null;
 
     function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
 
@@ -554,6 +632,17 @@
       if (avg <= 1.6) return "green";
       if (avg <= 2.35) return "yellow";
       return "red";
+    }
+
+    function colorLabel(c) { return c === "green" ? "Grün" : c === "yellow" ? "Gelb" : "Rot"; }
+
+    function bookDeduct(label, deduct) {
+      state.usedKcal += deduct;
+      state.lastDeduct = deduct;
+      state.totalLogged += 1;
+      state.counts[label] = (state.counts[label] || 0) + 1;
+      save();
+      renderAll();
     }
 
     function getLevel(totalLogged) { return Math.min(100, Math.floor(totalLogged / 2) + 1); }
@@ -616,7 +705,7 @@
       document.getElementById("stampSub").textContent = `${stage.stamp.toUpperCase()} · ${stage.rank.toUpperCase()}`;
     }
 
-    function renderBreadChips() {
+    function renderBread() {
       const box = document.getElementById("breadChips");
       box.innerHTML = "";
       state.breadItems.forEach((item, idx) => {
@@ -628,22 +717,47 @@
           () => {
             if (state.selectedBread.includes(idx)) state.selectedBread = state.selectedBread.filter((i) => i !== idx);
             else state.selectedBread.push(idx);
-            renderBreadChips();
+            renderBread();
           },
           () => {
             if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
               state.breadItems.splice(idx, 1);
               state.selectedBread = [];
               save();
-              renderBreadChips();
+              renderBread();
             }
           }
         );
         box.appendChild(chip);
       });
+
+      document.getElementById("breadBuilderBox").style.display = breadBuilderOpen ? "grid" : "none";
+      const chosen = state.selectedBread.map((i) => state.breadItems[i]).filter(Boolean);
+      document.getElementById("breadBuilderText").textContent =
+        chosen.length ? `Gewählt: ${chosen.map((x) => x.name).join(" + ")}` : "Zutaten aus Brot & Co. antippen…";
+      const col = calcColor(chosen);
+      document.getElementById("breadBuilderDot").className = `dot dot-${col}`;
+      document.getElementById("breadBuilderColor").textContent = chosen.length ? `Farbe: ${colorLabel(col)}` : "Farbe: –";
+
+      const list = document.getElementById("savedBreadMenus");
+      list.innerHTML = "";
+      state.savedBreadMenus.forEach((m, idx) => {
+        const row = document.createElement("div");
+        row.className = "menu-card hold-row";
+        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong><div class="sub">${m.items.join(" + ")}</div></div>
+          <button class="btn-green" style="padding:7px 11px;font-size:0.82rem" onclick="bookBreadMenu(${idx})">Buchen</button>`;
+        attachLongPress(row, () => {}, () => {
+          if (confirm(`Möchtest du „${m.name}“ löschen?`)) {
+            state.savedBreadMenus.splice(idx, 1);
+            save();
+            renderBread();
+          }
+        });
+        list.appendChild(row);
+      });
     }
 
-    function renderWarmChips() {
+    function renderWarm() {
       const box = document.getElementById("warmChips");
       box.innerHTML = "";
       state.warmItems.forEach((item, idx) => {
@@ -655,16 +769,65 @@
           () => {
             if (state.selectedWarm.includes(idx)) state.selectedWarm = state.selectedWarm.filter((i) => i !== idx);
             else state.selectedWarm.push(idx);
-            renderWarmChips();
-            renderBuilderPreview();
+            renderWarm();
           },
           () => {
             if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
               state.warmItems.splice(idx, 1);
               state.selectedWarm = [];
               save();
-              renderWarmChips();
-              renderBuilderPreview();
+              renderWarm();
+            }
+          }
+        );
+        box.appendChild(chip);
+      });
+
+      document.getElementById("warmBuilderBox").style.display = warmBuilderOpen ? "grid" : "none";
+      const chosen = state.selectedWarm.map((i) => state.warmItems[i]).filter(Boolean);
+      document.getElementById("warmBuilderText").textContent =
+        chosen.length ? `Gewählt: ${chosen.map((x) => x.name).join(" + ")}` : "Zutaten aus Warme Mahlzeiten antippen…";
+      const col = calcColor(chosen);
+      document.getElementById("warmBuilderDot").className = `dot dot-${col}`;
+      document.getElementById("warmBuilderColor").textContent = chosen.length ? `Farbe: ${colorLabel(col)}` : "Farbe: –";
+      document.getElementById("cancelEditWarmBtn").style.display = editingWarmIndex !== null ? "inline-block" : "none";
+
+      const list = document.getElementById("savedWarmMenus");
+      list.innerHTML = "";
+      state.savedWarmMenus.forEach((m, idx) => {
+        const row = document.createElement("div");
+        row.className = "menu-card hold-row";
+        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong><div class="sub">${m.items.join(" + ")}</div></div>
+          <div class="row" style="margin:0">
+            <button class="btn-yellow" style="padding:7px 10px;font-size:0.82rem" onclick="bookWarmMenu(${idx})">Essen</button>
+            <button style="padding:7px 10px;font-size:0.82rem" onclick="editWarmMenu(${idx})">Ändern</button>
+          </div>`;
+        attachLongPress(row, () => {}, () => {
+          if (confirm(`Möchtest du „${m.name}“ löschen?`)) {
+            state.savedWarmMenus.splice(idx, 1);
+            save();
+            renderWarm();
+          }
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function renderSimpleChips(boxId, items, deductMap) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = "";
+      items.forEach((item, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.innerHTML = `<span class="dot dot-${item.color}"></span>${item.name}`;
+        attachLongPress(
+          chip,
+          () => bookDeduct(item.name, deductMap[item.color] || 250),
+          () => {
+            if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
+              items.splice(idx, 1);
+              save();
+              renderSimpleChips(boxId, items, deductMap);
             }
           }
         );
@@ -672,77 +835,29 @@
       });
     }
 
-    function renderBuilderPreview() {
-      document.getElementById("builderBox").style.display = builderOpen ? "grid" : "none";
-      const chosen = state.selectedWarm.map((i) => state.warmItems[i]).filter(Boolean);
-      document.getElementById("builderSelectedText").textContent =
-        chosen.length ? `Gewählt: ${chosen.map((x) => x.name).join(" + ")}` : "Zutaten aus der Liste oben antippen…";
-      const color = calcColor(chosen);
-      document.getElementById("builderColorDot").className = `dot dot-${color}`;
-      const label = color === "green" ? "Grün" : color === "yellow" ? "Gelb" : "Rot";
-      document.getElementById("builderColorText").textContent = chosen.length ? `Berechnete Farbe: ${label}` : "Berechnete Farbe: –";
-      document.getElementById("cancelEditMenuBtn").style.display = editingMenuIndex !== null ? "inline-block" : "none";
-    }
-
-    function renderSavedMenus() {
-      const box = document.getElementById("savedMenusList");
-      if (!state.savedMenus.length) {
-        box.innerHTML = '<div class="sub">Noch keine gespeicherten Menüs.</div>';
-        return;
-      }
-      box.innerHTML = "";
-      state.savedMenus.forEach((m, idx) => {
-        const row = document.createElement("div");
-        row.className = "menu-card hold-row";
-        row.innerHTML = `
-          <div>
-            <div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong></div>
-            <div class="sub">${m.items.join(" + ")}</div>
-          </div>
-          <div class="row" style="margin:0">
-            <button class="btn-primary" style="padding:7px 10px;font-size:0.82rem" onclick="bookSavedMenu(${idx})">Essen</button>
-            <button style="padding:7px 10px;font-size:0.82rem" onclick="editSavedMenu(${idx})">Ändern</button>
-          </div>`;
-        attachLongPress(
-          row,
-          () => {},
-          () => {
-            if (confirm(`Möchtest du das Menü „${m.name}“ löschen?`)) {
-              state.savedMenus.splice(idx, 1);
-              save();
-              renderSavedMenus();
-            }
-          }
-        );
-        box.appendChild(row);
-      });
-    }
-
-    window.editSavedMenu = (idx) => {
-      const m = state.savedMenus[idx];
+    window.bookBreadMenu = (idx) => {
+      const m = state.savedBreadMenus[idx];
       if (!m) return;
-      builderOpen = true;
-      editingMenuIndex = idx;
-      document.getElementById("menuNameInput").value = m.name;
-      state.selectedWarm = m.items
-        .map((name) => state.warmItems.findIndex((w) => w.name === name))
-        .filter((i) => i >= 0);
-      renderWarmChips();
-      renderBuilderPreview();
+      if (!confirm(`Hast du „${m.name}“ wirklich gegessen?`)) return;
+      bookDeduct(m.name, BREAD_DEDUCT[m.color] || 200);
     };
 
-    window.bookSavedMenu = (idx) => {
-      const m = state.savedMenus[idx];
+    window.bookWarmMenu = (idx) => {
+      const m = state.savedWarmMenus[idx];
       if (!m) return;
       if (!confirm(`Hast du „${m.name}“ wirklich gegessen?`)) return;
       const factor = Number(document.getElementById("warmSize").value) || 1;
-      const deduct = Math.round(WARM_DEDUCT[m.color] * factor);
-      state.usedKcal += deduct;
-      state.lastDeduct = deduct;
-      state.totalLogged += 1;
-      state.counts[m.name] = (state.counts[m.name] || 0) + 1;
-      save();
-      renderAll();
+      bookDeduct(m.name, Math.round((WARM_DEDUCT[m.color] || 500) * factor));
+    };
+
+    window.editWarmMenu = (idx) => {
+      const m = state.savedWarmMenus[idx];
+      if (!m) return;
+      warmBuilderOpen = true;
+      editingWarmIndex = idx;
+      document.getElementById("warmMenuName").value = m.name;
+      state.selectedWarm = m.items.map((n) => state.warmItems.findIndex((w) => w.name === n)).filter((i) => i >= 0);
+      renderWarm();
     };
 
     function renderSummary() {
@@ -757,17 +872,13 @@
         const row = document.createElement("div");
         row.className = "pill-line hold-row";
         row.innerHTML = `<span>${label}</span><strong>(${count})</strong>`;
-        attachLongPress(
-          row,
-          () => {},
-          () => {
-            if (confirm(`Möchtest du „${label}“ löschen?`)) {
-              delete state.counts[label];
-              save();
-              renderSummary();
-            }
+        attachLongPress(row, () => {}, () => {
+          if (confirm(`Möchtest du „${label}“ löschen?`)) {
+            delete state.counts[label];
+            save();
+            renderSummary();
           }
-        );
+        });
         box.appendChild(row);
       });
     }
@@ -776,44 +887,25 @@
       checkAutoReset();
       renderBar();
       renderStage();
-      renderBreadChips();
-      renderWarmChips();
-      renderBuilderPreview();
-      renderSavedMenus();
+      renderBread();
+      renderWarm();
+      renderSimpleChips("sweetChips", state.sweetItems, SWEET_DEDUCT);
+      renderSimpleChips("mcdChips", state.mcdItems, MCD_DEDUCT);
       renderSummary();
     }
 
-    document.getElementById("toggleBuilderBtn").onclick = () => {
-      builderOpen = !builderOpen;
-      if (!builderOpen) editingMenuIndex = null;
-      renderBuilderPreview();
-    };
-
-    document.getElementById("cancelEditMenuBtn").onclick = () => {
-      editingMenuIndex = null;
-      document.getElementById("menuNameInput").value = "";
-      state.selectedWarm = [];
-      renderWarmChips();
-      renderBuilderPreview();
-    };
-
-    document.getElementById("saveMenuBtn").onclick = () => {
-      const chosen = state.selectedWarm.map((i) => state.warmItems[i]).filter(Boolean);
-      const name = document.getElementById("menuNameInput").value.trim() || chosen.map((x) => x.name).join(" + ");
+    document.getElementById("toggleBreadBuilderBtn").onclick = () => { breadBuilderOpen = !breadBuilderOpen; renderBread(); };
+    document.getElementById("clearBreadBtn").onclick = () => { state.selectedBread = []; renderBread(); };
+    document.getElementById("saveBreadMenuBtn").onclick = () => {
+      const chosen = state.selectedBread.map((i) => state.breadItems[i]).filter(Boolean);
+      const name = document.getElementById("breadMenuName").value.trim() || chosen.map((x) => x.name).join(" + ");
       if (!chosen.length || !name) return;
-      const menuObj = { name, items: chosen.map((x) => x.name), color: calcColor(chosen) };
-      if (editingMenuIndex !== null && state.savedMenus[editingMenuIndex]) {
-        state.savedMenus[editingMenuIndex] = menuObj;
-        editingMenuIndex = null;
-      } else {
-        state.savedMenus.push(menuObj);
-      }
-      document.getElementById("menuNameInput").value = "";
-      state.selectedWarm = [];
+      state.savedBreadMenus.push({ name, items: chosen.map((x) => x.name), color: calcColor(chosen) });
+      document.getElementById("breadMenuName").value = "";
+      state.selectedBread = [];
+      breadBuilderOpen = false;
       save();
-      renderWarmChips();
-      renderBuilderPreview();
-      renderSavedMenus();
+      renderBread();
     };
 
     document.getElementById("addBreadBtn").onclick = () => {
@@ -823,7 +915,36 @@
       state.breadItems.push({ name, color });
       document.getElementById("newBreadName").value = "";
       save();
-      renderBreadChips();
+      renderBread();
+    };
+
+    document.getElementById("toggleWarmBuilderBtn").onclick = () => {
+      warmBuilderOpen = !warmBuilderOpen;
+      if (!warmBuilderOpen) editingWarmIndex = null;
+      renderWarm();
+    };
+    document.getElementById("cancelEditWarmBtn").onclick = () => {
+      editingWarmIndex = null;
+      document.getElementById("warmMenuName").value = "";
+      state.selectedWarm = [];
+      renderWarm();
+    };
+    document.getElementById("saveWarmMenuBtn").onclick = () => {
+      const chosen = state.selectedWarm.map((i) => state.warmItems[i]).filter(Boolean);
+      const name = document.getElementById("warmMenuName").value.trim() || chosen.map((x) => x.name).join(" + ");
+      if (!chosen.length || !name) return;
+      const obj = { name, items: chosen.map((x) => x.name), color: calcColor(chosen) };
+      if (editingWarmIndex !== null && state.savedWarmMenus[editingWarmIndex]) {
+        state.savedWarmMenus[editingWarmIndex] = obj;
+        editingWarmIndex = null;
+      } else {
+        state.savedWarmMenus.push(obj);
+      }
+      document.getElementById("warmMenuName").value = "";
+      state.selectedWarm = [];
+      warmBuilderOpen = false;
+      save();
+      renderWarm();
     };
 
     document.getElementById("addWarmBtn").onclick = () => {
@@ -833,25 +954,28 @@
       state.warmItems.push({ name, color });
       document.getElementById("newWarmName").value = "";
       save();
-      renderWarmChips();
+      renderWarm();
     };
 
-    document.getElementById("bookBreadBtn").onclick = () => {
-      const chosen = state.selectedBread.map((i) => state.breadItems[i]).filter(Boolean);
-      if (!chosen.length) return;
-      const color = calcColor(chosen);
-      const deduct = BREAD_DEDUCT[color];
-      state.usedKcal += deduct;
-      state.lastDeduct = deduct;
-      state.totalLogged += 1;
-      chosen.forEach((x) => { state.counts[x.name] = (state.counts[x.name] || 0) + 1; });
-      state.selectedBread = [];
+    document.getElementById("addSweetBtn").onclick = () => {
+      const name = document.getElementById("newSweetName").value.trim();
+      const color = document.getElementById("newSweetColor").value;
+      if (!name) return;
+      state.sweetItems.push({ name, color });
+      document.getElementById("newSweetName").value = "";
       save();
-      renderAll();
+      renderSimpleChips("sweetChips", state.sweetItems, SWEET_DEDUCT);
     };
 
-    document.getElementById("clearBreadBtn").onclick = () => { state.selectedBread = []; renderBreadChips(); };
-    document.getElementById("clearWarmBtn").onclick = () => { state.selectedWarm = []; renderWarmChips(); renderBuilderPreview(); };
+    document.getElementById("addMcdBtn").onclick = () => {
+      const name = document.getElementById("newMcdName").value.trim();
+      const color = document.getElementById("newMcdColor").value;
+      if (!name) return;
+      state.mcdItems.push({ name, color });
+      document.getElementById("newMcdName").value = "";
+      save();
+      renderSimpleChips("mcdChips", state.mcdItems, MCD_DEDUCT);
+    };
 
     document.getElementById("saveBackupBtn").onclick = async () => {
       const json = JSON.stringify(state);
