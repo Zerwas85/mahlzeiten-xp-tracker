@@ -5,110 +5,275 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mahlzeiten-Tracker (1–100)</title>
   <style>
-    :root {
-      --bg: #121512;
-      --card: #1b201b;
-      --card-2: #242b24;
-      --text: #eef2ec;
-      --muted: #a6b2a3;
-      --accent: #c59b27;
-      --green: #2e8b57;
-      --yellow: #c89d1c;
-      --red: #b83a3a;
-      --border: #333d33;
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
     }
+
+    :root {
+      --bg: #0c110e;
+      --card: #151c17;
+      --card-2: #1e2821;
+      --text: #f3f7f2;
+      --muted: #a9b8a8;
+      --gold: #ffd23f;
+      --neon-green: #2dff88;
+      --neon-yellow: #ffe600;
+      --neon-red: #ff3b5c;
+      --neon-cyan: #2cf5ff;
+      --border: #2f3d33;
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #17241b 0%, var(--bg) 60%);
       color: var(--text);
       padding: 14px;
       max-width: 720px;
       margin-inline: auto;
     }
-    h1 { font-size: 1.35rem; margin: 0 0 10px; letter-spacing: 0.03em; }
-    h2 { font-size: 0.95rem; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    h1 {
+      font-size: 1.35rem;
+      margin: 0 0 10px;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 14px rgba(45, 255, 136, 0.25);
+    }
+
+    h2 {
+      font-size: 0.92rem;
+      margin: 0 0 8px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Animierter Farb-Rahmen im Kreis */
+    .animated-frame {
+      position: relative;
+      border-radius: 16px;
+      padding: 2.5px;
+      background: conic-gradient(
+        from var(--angle),
+        var(--gold),
+        var(--neon-cyan),
+        var(--neon-green),
+        var(--neon-red),
+        var(--gold)
+      );
+      animation: spinBorder 6s linear infinite;
+      box-shadow: 0 0 22px rgba(255, 210, 63, 0.22), 0 0 34px rgba(44, 245, 255, 0.14);
+      margin-bottom: 14px;
+    }
+
+    .animated-frame > .card {
+      margin-bottom: 0;
+      border-radius: 14px;
+      border-color: transparent;
+    }
+
+    @keyframes spinBorder {
+      to { --angle: 360deg; }
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px;
       margin-bottom: 12px;
+      transition: transform 0.18s ease, box-shadow 0.25s ease;
     }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .bar-wrap { background: #0c0e0c; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 6px; border: 1px solid var(--border); }
-    .bar { height: 100%; background: linear-gradient(90deg, var(--accent), #e0be58); transition: width 0.25s ease; }
-    .bar.buffer { background: linear-gradient(90deg, var(--green), var(--yellow), var(--red)); }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bar-wrap {
+      background: #080b09;
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      margin-top: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-green), var(--gold), var(--neon-cyan));
+      box-shadow: 0 0 14px rgba(255, 210, 63, 0.55);
+      transition: width 0.35s ease;
+    }
+
+    .bar.buffer {
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-green) 0%, var(--neon-yellow) 62%, var(--neon-red) 100%);
+      box-shadow: 0 0 16px rgba(45, 255, 136, 0.65), 0 0 26px rgba(255, 230, 0, 0.35);
+      animation: pulseGlow 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { filter: brightness(1) saturate(1.15); }
+      to   { filter: brightness(1.28) saturate(1.45); }
+    }
+
+    .stage-hero {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 210, 63, 0.45);
+      background: #0b0f0c;
+    }
+
+    .stage-hero img {
+      display: block;
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+    }
+
+    .milestone {
+      padding: 10px 12px;
+      background: var(--card-2);
+    }
+
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 560px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    button, input, select {
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    input, select {
+      background: #0d120f;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      width: 100%;
+    }
+
     button {
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
       padding: 10px 8px;
-      font-size: 0.9rem;
       cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    button:active { transform: scale(0.98); }
-    button.primary { background: var(--accent); color: #121512; font-weight: 700; border-color: transparent; }
-    button.undo { background: #2c2618; border-color: var(--accent); color: #f3d57a; font-weight: 600; }
-    button.active-pill { outline: 2px solid var(--accent); }
-    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .c-green { background: rgba(46, 139, 87, 0.25); color: #7be0a6; border: 1px solid var(--green); }
-    .c-yellow { background: rgba(200, 157, 28, 0.25); color: #ffd966; border: 1px solid var(--yellow); }
-    .c-red { background: rgba(184, 58, 58, 0.28); color: #ff8c8c; border: 1px solid var(--red); }
-    .milestone {
+
+    button:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(44, 245, 255, 0.22);
+    }
+
+    button:active { transform: scale(0.96); }
+
+    button.primary {
+      background: linear-gradient(90deg, var(--gold), #ff9f1c);
+      color: #101411;
+      font-weight: 800;
+      border-color: transparent;
+      box-shadow: 0 0 16px rgba(255, 210, 63, 0.45);
+    }
+
+    button.undo {
+      background: #272112;
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(255, 210, 63, 0.25);
+    }
+
+    button.active-pill {
+      outline: 2px solid var(--neon-cyan);
+      box-shadow: 0 0 14px rgba(44, 245, 255, 0.55);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .c-green  { background: rgba(45, 255, 136, 0.18); color: var(--neon-green);  border: 1px solid var(--neon-green);  box-shadow: 0 0 10px rgba(45, 255, 136, 0.35); }
+    .c-yellow { background: rgba(255, 230, 0, 0.18);   color: var(--neon-yellow); border: 1px solid var(--neon-yellow); box-shadow: 0 0 10px rgba(255, 230, 0, 0.35); }
+    .c-red    { background: rgba(255, 59, 92, 0.2);    color: var(--neon-red);    border: 1px solid var(--neon-red);    box-shadow: 0 0 10px rgba(255, 59, 92, 0.4); }
+
+    details {
       background: var(--card-2);
-      border-left: 4px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
     }
-    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
-    summary { cursor: pointer; font-weight: 600; }
+
+    summary { cursor: pointer; font-weight: 700; }
+
     ul { list-style: none; padding: 0; margin: 0; }
+
     li {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 8px 10px;
-      border-radius: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
       background: var(--card-2);
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       font-size: 0.88rem;
+      animation: popIn 0.25s ease;
     }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .muted { color: var(--muted); font-size: 0.84rem; }
   </style>
 </head>
 <body>
   <h1>Mahlzeiten-Tracker</h1>
 
-  <section class="card">
-    <div class="row">
-      <div>
-        <strong id="levelLabel">Level 1 / 100</strong>
-        <div class="muted" id="xpToNext">Noch 120 XP bis Level 2</div>
-      </div>
-      <span class="pill c-green" id="lastDelta">Letzter Abzug: ±0 XP</span>
-    </div>
-    <div class="bar-wrap"><div class="bar" id="levelBar" style="width: 0%"></div></div>
-
-    <div class="milestone">
+  <div class="animated-frame">
+    <section class="card">
       <div class="row">
-        <strong id="stageTitle">Stufe: Feld-Neuling</strong>
-        <span class="muted" id="resetCountdown">Reset 06:00 Uhr: --:--</span>
+        <div>
+          <strong id="levelLabel">Level 1 / 100</strong>
+          <div class="muted" id="xpToNext">Noch 120 XP bis Level 2</div>
+        </div>
+        <span class="pill c-green" id="lastDelta">Letzter Abzug: ±0 XP</span>
       </div>
-      <div class="muted" id="stageGear">Einstieg mit Leih-Maske &amp; ersten Grundregeln</div>
-      <div class="muted" id="tuningStamp" style="margin-top:4px;">Tuning-Stempel: Start-Markierer</div>
-    </div>
-  </section>
+      <div class="bar-wrap"><div class="bar" id="levelBar" style="width: 0%"></div></div>
 
-  <section class="card">
+      <div class="stage-hero">
+        <img id="stageImg" src="level-01-neuling.jpg" alt="Stufen-Bild" onerror="this.style.display='none';" />
+        <div class="milestone">
+          <div class="row">
+            <strong id="stageTitle">Stufe: Feld-Neuling</strong>
+            <span class="muted" id="resetCountdown">Reset 06:00 Uhr: --:--</span>
+          </div>
+          <div class="muted" id="stageGear">Kurze Hose, Leih-Maske, erste Schritte</div>
+          <div class="muted" id="tuningStamp" style="margin-top:4px;">Tuning-Stempel: Start-Markierer</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" style="box-shadow: 0 0 24px rgba(45, 255, 136, 0.14);">
     <div class="row">
       <h2>Tages-Puffer (2.000 kcal Anker)</h2>
       <span class="muted" id="kcalSummary">0 / 2.000 kcal</span>
@@ -121,7 +286,7 @@
   </section>
 
   <section class="card">
-    <h2>Brot-Baukasten</h2>
+    <h2>Brot- &amp; Snack-Baukasten</h2>
     <div class="grid-3" id="breadBaseRow" style="margin-bottom:8px;">
       <button type="button" data-bread="base" data-label="1 Scheibe Brot" data-kcal="120" data-xp="-10" data-color="green">1 Scheibe Brot</button>
       <button type="button" data-bread="base" data-label="2 Scheiben Brot" data-kcal="240" data-xp="-20" data-color="green">2 Scheiben Brot</button>
@@ -135,7 +300,23 @@
       <button type="button" data-topping="Fleischsalat" data-kcal="210" data-xp="-38" data-color="red">Fleischsalat</button>
       <button type="button" data-topping="Eiersalat" data-kcal="195" data-xp="-35" data-color="red">Eiersalat</button>
     </div>
-    <button class="primary" id="addBreadBtn" type="button" style="width:100%;">Brot-Kombi übernehmen</button>
+    <div id="customButtonsRow" class="grid-2" style="margin-bottom:8px;"></div>
+    <button class="primary" id="addBreadBtn" type="button" style="width:100%;">Kombi übernehmen</button>
+
+    <details style="margin-top:10px;">
+      <summary>+ Eigenes Essen / Belag speichern</summary>
+      <div class="grid-2" style="margin-top:8px;">
+        <input id="customName" type="text" placeholder="z. B. Eiweiß-Shake oder Döner" />
+        <input id="customKcal" type="number" placeholder="kcal (z. B. 350)" />
+        <input id="customXp" type="number" placeholder="XP (z. B. -45)" />
+        <select id="customColor">
+          <option value="green">Grün (leicht)</option>
+          <option value="yellow" selected>Gelb (mittel)</option>
+          <option value="red">Rot (schwer)</option>
+        </select>
+      </div>
+      <button id="saveCustomBtn" type="button" style="width:100%; margin-top:8px;">Button dauerhaft anlegen</button>
+    </details>
   </section>
 
   <section class="card">
@@ -180,16 +361,16 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v1";
+    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v2";
     const DAILY_ANCHOR = 2000;
 
     const STAGES = [
-      { min: 1, title: "Feld-Neuling", gear: "Kurze Hose, Leih-Maske, erste Schritte", stamp: "Start-Markierer" },
-      { min: 11, title: "Tippmann-A5-Phase", gear: "0,8-l-Alu + Remote-Schlauch, Rollei-Cam", stamp: "Response Trigger & Apex-Drall" },
-      { min: 26, title: "Etha-1- &amp; Freak-Ära", gear: "Schwarz/Rot EMC, Falcon Crusade, Contour ROAM 3", stamp: "Freak-Set &amp; Effizienz-Bolt" },
-      { min: 46, title: "Übergang &amp; Tests", gear: "Tiberius/TMC-Versuche, Dye i4/i5, GoPro-Phase", stamp: "Konstanz-Serie" },
-      { min: 71, title: "MultiCam-Aufbau", gear: "EMF 100 + HDR 50, saubere Routine", stamp: "Bessere Luftausbeute" },
-      { min: 91, title: "Endstufe (Aktuell)", gear: "Delta Six MultiCam, JT Spectra 8 (Lüfter vorn, Osmo 5 hinten)", stamp: "Feld-Routine" }
+      { min: 1,  img: "level-01-neuling.jpg",     title: "Feld-Neuling",       gear: "Kurze Hose, Leih-Maske, erste Schritte", stamp: "Start-Markierer" },
+      { min: 11, img: "level-11-tippmann-a5.jpg", title: "Tippmann-A5-Phase",  gear: "0,8-l-Alu + Remote-Schlauch, Rollei-Cam", stamp: "Response Trigger & Apex-Drall" },
+      { min: 26, img: "level-26-etha-1.jpg",      title: "Etha-1- & Freak-Ära", gear: "Schwarz/Rot EMC, Falcon Crusade, Contour ROAM 3", stamp: "Freak-Set & Effizienz-Bolt" },
+      { min: 46, img: "level-46-uebergang.jpg",   title: "Übergang & Tests",   gear: "Tiberius/TMC-Versuche, Dye i4/i5, GoPro-Phase", stamp: "Konstanz-Serie" },
+      { min: 71, img: "level-71-multicam.jpg",    title: "MultiCam-Aufbau",    gear: "EMF 100 + HDR 50, saubere Routine", stamp: "Bessere Luftausbeute" },
+      { min: 91, img: "level-91-endstufe.jpg",    title: "Endstufe (Aktuell)", gear: "Delta Six MultiCam, JT Spectra 8 (Lüfter vorn, Osmo 5 hinten)", stamp: "Feld-Routine" }
     ];
 
     function getLogicalDayKey(date = new Date()) {
@@ -210,7 +391,8 @@
         xp: 0,
         lastDelta: 0,
         entries: [],
-        historyStack: []
+        historyStack: [],
+        customButtons: []
       };
     }
 
@@ -222,8 +404,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed };
+        return { ...defaultState(), ...JSON.parse(raw) };
       } catch {
         return defaultState();
       }
@@ -242,12 +423,9 @@
       let delta = 0;
 
       if (state.entries.length > 0) {
-        if (diff >= 0) {
-          delta = Math.min(180, Math.round(diff * 0.14));
-        } else {
-          // Gedämpfter Rückschlag, damit ein Ausreißer nicht alles vernichtet
-          delta = -Math.min(140, Math.round(Math.abs(diff) * 0.1));
-        }
+        delta = diff >= 0
+          ? Math.min(180, Math.round(diff * 0.14))
+          : -Math.min(140, Math.round(Math.abs(diff) * 0.1));
       }
 
       applyXpDelta(delta);
@@ -281,7 +459,10 @@
       });
       if (state.historyStack.length > 25) state.historyStack.shift();
 
-      const item = { ...entry, time: new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) };
+      const item = {
+        ...entry,
+        time: new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })
+      };
       state.entries.unshift(item);
       applyXpDelta(item.xp);
       state.lastDelta = item.xp;
@@ -320,6 +501,19 @@
       document.getElementById("resetCountdown").textContent = `Reset 06:00 Uhr: ${h}:${m} h`;
     }
 
+    function renderCustomButtons() {
+      const wrap = document.getElementById("customButtonsRow");
+      wrap.innerHTML = "";
+      for (const btnData of state.customButtons) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = `${btnData.label} (${btnData.kcal} kcal)`;
+        b.className = btnData.color === "green" ? "c-green" : btnData.color === "yellow" ? "c-yellow" : "c-red";
+        b.addEventListener("click", () => pushEntry(btnData));
+        wrap.appendChild(b);
+      }
+    }
+
     function render() {
       settlePreviousDayIfNeeded();
       const need = xpRequiredForLevel(state.level);
@@ -330,9 +524,13 @@
       document.getElementById("xpToNext").textContent = `Noch ${Math.max(0, need - state.xp)} XP bis Level ${Math.min(100, state.level + 1)}`;
       document.getElementById("levelBar").style.width = `${pct}%`;
 
+      const img = document.getElementById("stageImg");
+      img.style.display = "block";
+      img.src = stage.img;
+
       document.getElementById("stageTitle").textContent = `Stufe: ${stage.title}`;
-      document.getElementById("stageGear").innerHTML = stage.gear;
-      document.getElementById("tuningStamp").innerHTML = `Tuning-Stempel: ${stage.stamp}`;
+      document.getElementById("stageGear").textContent = stage.gear;
+      document.getElementById("tuningStamp").textContent = `Tuning-Stempel: ${stage.stamp}`;
 
       const deltaEl = document.getElementById("lastDelta");
       const sign = state.lastDelta > 0 ? "+" : "";
@@ -343,12 +541,9 @@
       document.getElementById("kcalSummary").textContent = `${totalKcal} / ${DAILY_ANCHOR} kcal`;
       document.getElementById("bufferBar").style.width = `${Math.min(100, (totalKcal / DAILY_ANCHOR) * 100)}%`;
 
-      const projEl = document.getElementById("dayProjection");
-      if (totalKcal <= DAILY_ANCHOR) {
-        projEl.textContent = `Tages-Tendenz: Bonus-Puffer (${DAILY_ANCHOR - totalKcal} kcal frei)`;
-      } else {
-        projEl.textContent = `Tages-Tendenz: Über 2.000 kcal (+${totalKcal - DAILY_ANCHOR} kcal)`;
-      }
+      document.getElementById("dayProjection").textContent = totalKcal <= DAILY_ANCHOR
+        ? `Tages-Tendenz: Bonus-Puffer (${DAILY_ANCHOR - totalKcal} kcal frei)`
+        : `Tages-Tendenz: Über 2.000 kcal (+${totalKcal - DAILY_ANCHOR} kcal)`;
 
       const list = document.getElementById("logList");
       list.innerHTML = "";
@@ -360,6 +555,7 @@
       }
       document.getElementById("entryCount").textContent = `${state.entries.length} Einträge`;
       document.getElementById("undoBtn").disabled = state.historyStack.length === 0;
+      renderCustomButtons();
     }
 
     document.querySelectorAll("[data-bread='base']").forEach(btn => {
@@ -419,6 +615,20 @@
           color: btn.dataset.color
         });
       });
+    });
+
+    document.getElementById("saveCustomBtn").addEventListener("click", () => {
+      const label = document.getElementById("customName").value.trim();
+      const kcal = Number(document.getElementById("customKcal").value) || 0;
+      const xp = Number(document.getElementById("customXp").value) || 0;
+      const color = document.getElementById("customColor").value;
+      if (!label) return;
+      state.customButtons.push({ label, kcal, xp, color });
+      saveState();
+      document.getElementById("customName").value = "";
+      document.getElementById("customKcal").value = "";
+      document.getElementById("customXp").value = "";
+      render();
     });
 
     document.getElementById("undoBtn").addEventListener("click", undoLast);
