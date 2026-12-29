@@ -3,619 +3,357 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mahlzeiten-Tracker (1–100)</title>
+  <title>Mahlzeiten-Tracker</title>
   <style>
-    @property --angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: false;
-    }
-
     :root {
-      --bg: #0c110e;
-      --card: #151c17;
-      --card-2: #1e2821;
-      --text: #f3f7f2;
-      --muted: #a9b8a8;
-      --gold: #ffd23f;
-      --neon-green: #2dff88;
-      --neon-yellow: #ffe600;
-      --neon-red: #ff3b5c;
-      --neon-cyan: #2cf5ff;
-      --border: #2f3d33;
+      --bg: #070d09;
+      --panel: #0d1710;
+      --panel-2: #122017;
+      --border: #1e3b28;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.16);
+      --warn: #eab308;
+      --danger: #ef4444;
+      --text: #eef6f0;
+      --muted: #9cb3a4;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #17241b 0%, var(--bg) 60%);
-      color: var(--text);
       padding: 14px;
-      max-width: 720px;
-      margin-inline: auto;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
     }
 
     h1 {
-      font-size: 1.35rem;
-      margin: 0 0 10px;
-      letter-spacing: 0.04em;
-      text-shadow: 0 0 14px rgba(45, 255, 136, 0.25);
-    }
-
-    h2 {
-      font-size: 0.92rem;
-      margin: 0 0 8px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .animated-frame {
-      position: relative;
-      border-radius: 16px;
-      padding: 2.5px;
-      background: conic-gradient(
-        from var(--angle),
-        var(--gold),
-        var(--neon-cyan),
-        var(--neon-green),
-        var(--neon-red),
-        var(--gold)
-      );
-      animation: spinBorder 6s linear infinite;
-      box-shadow: 0 0 22px rgba(255, 210, 63, 0.22), 0 0 34px rgba(44, 245, 255, 0.14);
-      margin-bottom: 14px;
-    }
-
-    .animated-frame > .card {
-      margin-bottom: 0;
-      border-radius: 14px;
-      border-color: transparent;
-    }
-
-    @keyframes spinBorder {
-      to { --angle: 360deg; }
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.01em;
     }
 
     .card {
-      background: var(--card);
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
+      padding: 14px;
+    }
+
+    .card-accent {
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
       margin-bottom: 12px;
     }
 
-    .row {
+    .level-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .pill {
+      background: var(--accent-soft);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .stamp-box {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2b4733;
+      background: #0b140e;
+    }
+
+    .stamp-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .meta {
+      margin-top: 10px;
+      display: grid;
+      gap: 4px;
+      font-size: 0.92rem;
+    }
+
+    .meta-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .bar-wrap {
-      background: #080b09;
-      border-radius: 999px;
-      height: 14px;
-      overflow: hidden;
-      margin-top: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
 
     .bar {
-      height: 100%;
-      background: linear-gradient(90deg, var(--neon-green), var(--gold), var(--neon-cyan));
-      box-shadow: 0 0 14px rgba(255, 210, 63, 0.55);
-      transition: width 0.35s ease;
-    }
-
-    .bar.buffer {
-      background: linear-gradient(90deg, var(--neon-green) 0%, var(--neon-yellow) 62%, var(--neon-red) 100%);
-      box-shadow: 0 0 16px rgba(45, 255, 136, 0.65), 0 0 26px rgba(255, 230, 0, 0.35);
-      animation: pulseGlow 2.4s ease-in-out infinite alternate;
-    }
-
-    @keyframes pulseGlow {
-      from { filter: brightness(1) saturate(1.15); }
-      to   { filter: brightness(1.28) saturate(1.45); }
-    }
-
-    .stage-hero {
-      margin-top: 10px;
-      border-radius: 12px;
+      height: 10px;
+      background: #16241b;
+      border-radius: 999px;
       overflow: hidden;
-      border: 1px solid rgba(255, 210, 63, 0.45);
-      background: #0b0f0c;
+      margin: 8px 0 10px;
     }
 
-    .stage-media {
-      position: relative;
-      min-height: 170px;
+    .bar > div {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-row {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0b0f0c;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
     }
 
-    .stage-media img {
-      display: block;
-      width: 100%;
-      max-height: 260px;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .stage-fallback {
-      display: none;
-      padding: 20px 14px;
-      text-align: center;
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .stage-media.is-fallback img { display: none; }
-    .stage-media.is-fallback .stage-fallback { display: block; }
-
-    .milestone {
-      padding: 10px 12px;
-      background: var(--card-2);
-    }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    @media (min-width: 560px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
-
-    button, input, select {
-      border-radius: 10px;
-      font-size: 0.9rem;
-    }
-
-    input, select {
-      background: #0d120f;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 10px;
-      width: 100%;
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
     button {
-      background: var(--card-2);
-      color: var(--text);
       border: 1px solid var(--border);
-      padding: 10px 8px;
-      cursor: pointer;
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 10px;
+      font-size: 0.92rem;
       font-weight: 600;
-      transition: transform 0.12s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
     }
 
-    button:active { transform: scale(0.96); }
+    button:active {
+      transform: scale(0.98);
+    }
 
     .btn-green {
-      background: linear-gradient(180deg, rgba(45, 255, 136, 0.26), rgba(18, 92, 52, 0.45));
-      border-color: var(--neon-green);
-      color: #caffdf;
-      box-shadow: 0 0 10px rgba(45, 255, 136, 0.22);
+      background: rgba(22, 101, 52, 0.45);
+      border-color: rgba(34, 197, 94, 0.55);
     }
-    .btn-yellow {
-      background: linear-gradient(180deg, rgba(255, 230, 0, 0.26), rgba(122, 98, 10, 0.45));
-      border-color: var(--neon-yellow);
-      color: #fff5b8;
-      box-shadow: 0 0 10px rgba(255, 230, 0, 0.22);
+
+    .btn-amber {
+      background: rgba(113, 63, 18, 0.45);
+      border-color: rgba(234, 179, 8, 0.55);
     }
+
     .btn-red {
-      background: linear-gradient(180deg, rgba(255, 59, 92, 0.28), rgba(125, 18, 38, 0.48));
-      border-color: var(--neon-red);
-      color: #ffd0d8;
-      box-shadow: 0 0 10px rgba(255, 59, 92, 0.25);
+      background: rgba(127, 29, 29, 0.45);
+      border-color: rgba(239, 68, 68, 0.55);
     }
 
-    button.primary {
-      background: linear-gradient(90deg, var(--gold), #ff9f1c);
-      color: #101411;
-      font-weight: 800;
-      border-color: transparent;
-      box-shadow: 0 0 16px rgba(255, 210, 63, 0.45);
-    }
-
-    button.undo {
-      background: #272112;
-      border-color: var(--gold);
-      color: var(--gold);
-      font-weight: 700;
-      box-shadow: 0 0 12px rgba(255, 210, 63, 0.25);
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-    }
-
-    .c-green  { background: rgba(45, 255, 136, 0.22); color: var(--neon-green);  border: 1px solid var(--neon-green); }
-    .c-yellow { background: rgba(255, 230, 0, 0.22);   color: var(--neon-yellow); border: 1px solid var(--neon-yellow); }
-    .c-red    { background: rgba(255, 59, 92, 0.24);    color: var(--neon-red);    border: 1px solid var(--neon-red); }
-
-    details {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-    }
-
-    summary { cursor: pointer; font-weight: 700; }
-
-    ul { list-style: none; padding: 0; margin: 0; }
-
-    li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 10px;
-      border-radius: 10px;
-      background: var(--card-2);
-      margin-bottom: 7px;
-      font-size: 0.88rem;
-      animation: popIn 0.25s ease;
-    }
-
-    .part-chip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: #0d120f;
-      border: 1px solid var(--border);
-      margin-bottom: 6px;
+    .log {
+      margin-top: 10px;
       font-size: 0.85rem;
+      color: var(--muted);
     }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .muted { color: var(--muted); font-size: 0.84rem; }
   </style>
 </head>
 <body>
-  <h1>Mahlzeiten-Tracker</h1>
+  <div class="wrap">
+    <h1>Mahlzeiten-Tracker</h1>
 
-  <div class="animated-frame">
-    <section class="card">
-      <div class="row">
+    <section class="card card-accent">
+      <div class="top-row">
         <div>
-          <strong id="levelLabel">Level 1 / 100</strong>
-          <div class="muted" id="xpToNext">Noch 120 XP bis Level 2</div>
+          <div class="level-title" id="levelText">Level 1 / 100</div>
+          <div class="sub" id="xpNextText">Noch 120 XP bis Level 2</div>
         </div>
-        <span class="pill c-green" id="lastDelta">Letzter Abzug: ±0 XP</span>
+        <div class="pill" id="lastDeductText">Letzter Abzug: 0 XP</div>
       </div>
-      <div class="bar-wrap"><div class="bar" id="levelBar" style="width: 0%"></div></div>
 
-      <div class="stage-hero">
-        <div class="stage-media" id="stageMedia">
-          <img id="stageImg" src="./level-01-neuling.jpg" alt="" />
-          <div class="stage-fallback" id="stageFallback">level-01-neuling.jpg</div>
-        </div>
-        <div class="milestone">
-          <div class="row">
-            <strong id="stageTitle">Stufe: Feld-Neuling</strong>
-            <span class="muted" id="resetCountdown">Reset 06:00 Uhr: --:--</span>
-          </div>
-          <div class="muted" id="stageGear">Kurze Hose, Leih-Maske, erste Schritte</div>
-          <div class="muted" id="tuningStamp" style="margin-top:4px;">Tuning-Stempel: Start-Markierer</div>
-        </div>
+      <div class="stamp-box" aria-label="Stufen-Stempel">
+        <svg id="levelStamp" viewBox="0 0 600 420" role="img">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1f3526" />
+              <stop offset="100%" stop-color="#101d14" />
+            </linearGradient>
+            <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2c2419" />
+              <stop offset="100%" stop-color="#14110c" />
+            </linearGradient>
+          </defs>
+
+          <!-- Wald-Hintergrund -->
+          <rect x="0" y="0" width="600" height="420" fill="url(#skyGrad)" />
+          <g fill="#17291d" opacity="0.9">
+            <rect x="42" y="18" width="24" height="270" rx="6" />
+            <rect x="118" y="0" width="18" height="260" rx="5" />
+            <rect x="205" y="12" width="28" height="250" rx="6" />
+            <rect x="492" y="5" width="22" height="275" rx="5" />
+            <rect x="552" y="25" width="26" height="265" rx="6" />
+          </g>
+
+          <!-- Boden -->
+          <rect x="0" y="268" width="600" height="152" fill="url(#groundGrad)" />
+          <path d="M0 278 Q160 264 310 280 T600 274 L600 420 L0 420 Z" fill="#231c13" />
+
+          <!-- Reifenstapel links -->
+          <g fill="#1b1f1d" stroke="#39423d" stroke-width="2">
+            <ellipse cx="132" cy="245" rx="28" ry="11" />
+            <ellipse cx="132" cy="233" rx="28" ry="11" />
+            <ellipse cx="132" cy="221" rx="28" ry="11" />
+            <ellipse cx="82" cy="264" rx="34" ry="14" />
+          </g>
+
+          <!-- Holzbarrikade in der Mitte -->
+          <g stroke="#2a1b10" stroke-width="2.5">
+            <polygon points="188,334 218,225 234,228 205,334" fill="#5b3d24" />
+            <rect x="214" y="148" width="176" height="28" rx="3" fill="#7a5230" />
+            <rect x="214" y="180" width="176" height="28" rx="3" fill="#6b4729" />
+            <rect x="214" y="212" width="176" height="28" rx="3" fill="#7d5432" />
+            <rect x="214" y="244" width="176" height="28" rx="3" fill="#664326" />
+            <rect x="214" y="276" width="176" height="28" rx="3" fill="#734c2c" />
+          </g>
+
+          <!-- Treffer-Spuren auf den Brettern -->
+          <g fill="#4d2c14" opacity="0.85">
+            <circle cx="294" cy="214" r="14" />
+            <circle cx="308" cy="226" r="7" />
+            <circle cx="282" cy="232" r="6" />
+            <circle cx="332" cy="252" r="11" />
+          </g>
+
+          <!-- Spieler-Silhouette mit Maske & Markierer -->
+          <g stroke="#101812" stroke-width="3" stroke-linejoin="round">
+            <!-- Beine -->
+            <path d="M412 268 L392 346 L422 348 L442 294 L468 348 L498 344 L474 265 Z" fill="#3a332a" />
+            <!-- Oberkörper -->
+            <path d="M398 176 L496 176 L508 272 L392 272 Z" fill="#465836" />
+            <!-- Plate Carrier -->
+            <rect x="416" y="184" width="72" height="76" rx="8" fill="#2c3329" />
+            <!-- Maske & Kopf -->
+            <ellipse cx="458" cy="144" rx="34" ry="38" fill="#1e2320" />
+            <rect x="434" y="132" width="44" height="17" rx="6" fill="#93c5fd" opacity="0.7" />
+            <!-- Markierer -->
+            <rect x="348" y="194" width="142" height="18" rx="4" fill="#1c211e" />
+            <rect x="434" y="172" width="24" height="22" rx="4" fill="#111613" />
+            <ellipse cx="446" cy="171" rx="18" ry="8" fill="#252c27" />
+            <!-- HPA-Tank -->
+            <rect x="488" y="218" width="68" height="16" rx="7" fill="#374151" />
+          </g>
+
+          <!-- Stempel-Banner unten rechts -->
+          <rect x="322" y="346" width="262" height="54" rx="8" fill="#09110c" stroke="#4ade80" stroke-width="2" />
+          <text id="stampTitle" x="453" y="372" text-anchor="middle" fill="#facc15" font-size="18" font-weight="800" font-family="system-ui, sans-serif">
+            LEVEL 1: FELD-NEULING
+          </text>
+          <text id="stampSub" x="453" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">
+            START-MARKIERER · STUFE 1
+          </text>
+        </svg>
       </div>
+
+      <div class="meta">
+        <div class="meta-head">
+          <strong id="stageName">Stufe: Feld-Neuling</strong>
+          <span class="sub" id="resetCountdown">Reset 06:00 Uhr</span>
+        </div>
+        <div class="sub">Kurze Hose, Leih-Maske, erste Schritte</div>
+        <div class="sub" id="stampLine">Tuning-Stempel: Start-Markierer</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Tages-Puffer (2.000 kcal Anker)</h2>
+      <div id="kcalText">0 / 2000 kcal</div>
+      <div class="bar"><div id="kcalBar"></div></div>
+      <div class="sub" id="trendText">Tages-Tendenz: Bonus-Puffer (2000 kcal frei)</div>
+      <div class="btn-row">
+        <button id="undoBtn">↩ Rückgängig</button>
+        <button id="resetDayBtn">Tages-Reset</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Brot, Toast &amp; Belag (1-Klick einzeln)</h2>
+      <div class="grid-3" id="foodButtons"></div>
+      <div class="log" id="lastEntry">Noch kein Eintrag heute.</div>
     </section>
   </div>
 
-  <section class="card" style="box-shadow: 0 0 24px rgba(45, 255, 136, 0.16);">
-    <div class="row">
-      <h2>Tages-Puffer (2.000 kcal Anker)</h2>
-      <span class="muted" id="kcalSummary">0 / 2.000 kcal</span>
-    </div>
-    <div class="bar-wrap"><div class="bar buffer" id="bufferBar" style="width: 0%"></div></div>
-    <div class="row" style="margin-top:8px;">
-      <span class="muted" id="dayProjection">Tages-Tendenz: Bonus-Bereich</span>
-      <button class="undo" id="undoBtn" type="button">↩ Rückgängig</button>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>Brot, Toast &amp; Belag (1-Klick einzeln)</h2>
-    <div class="grid-3" style="margin-bottom:8px;">
-      <button type="button" class="quick-btn btn-green" data-section="bread" data-label="1x Mischbrot" data-kcal="120" data-xp="-10" data-color="green">1x Mischbrot</button>
-      <button type="button" class="quick-btn btn-green" data-section="bread" data-label="1x Toastbrot" data-kcal="95" data-xp="-9" data-color="green">1x Toastbrot</button>
-      <button type="button" class="quick-btn btn-yellow" data-section="bread" data-label="1x Brötchen" data-kcal="190" data-xp="-20" data-color="yellow">1x Brötchen</button>
-    </div>
-    <div class="grid-3" style="margin-bottom:8px;">
-      <button type="button" class="quick-btn btn-green" data-section="bread" data-label="Putenbrust" data-kcal="45" data-xp="-6" data-color="green">Putenbrust</button>
-      <button type="button" class="quick-btn btn-green" data-section="bread" data-label="Frischkäse" data-kcal="60" data-xp="-9" data-color="green">Frischkäse</button>
-      <button type="button" class="quick-btn btn-yellow" data-section="bread" data-label="Schinken" data-kcal="55" data-xp="-10" data-color="yellow">Schinken</button>
-      <button type="button" class="quick-btn btn-yellow" data-section="bread" data-label="Käse (Scheibe/Stück)" data-kcal="115" data-xp="-22" data-color="yellow">Käse</button>
-      <button type="button" class="quick-btn btn-red" data-section="bread" data-label="Salami (große Scheiben)" data-kcal="165" data-xp="-34" data-color="red">Salami</button>
-      <button type="button" class="quick-btn btn-red" data-section="bread" data-label="Fleischwurst" data-kcal="125" data-xp="-26" data-color="red">Fleischwurst</button>
-      <button type="button" class="quick-btn btn-red" data-section="bread" data-label="Fleischsalat" data-kcal="210" data-xp="-42" data-color="red">Fleischsalat</button>
-      <button type="button" class="quick-btn btn-red" data-section="bread" data-label="Eiersalat" data-kcal="195" data-xp="-38" data-color="red">Eiersalat</button>
-      <button type="button" class="quick-btn btn-yellow" data-section="bread" data-label="1x Ei" data-kcal="75" data-xp="-12" data-color="yellow">1x Ei</button>
-    </div>
-    <div id="custom-bread" class="grid-2" style="margin-bottom:8px;"></div>
-    <details>
-      <summary>+ Eigenen Brot-/Belag-Button anlegen</summary>
-      <div class="grid-2" style="margin-top:8px;">
-        <input type="text" data-cname="bread" placeholder="Name (z. B. Butterkäse)" />
-        <input type="number" data-ckcal="bread" placeholder="kcal (z. B. 95)" />
-        <input type="number" data-cxp="bread" placeholder="XP (z. B. -18)" />
-        <select data-ccolor="bread">
-          <option value="green">Grün (leicht)</option>
-          <option value="yellow" selected>Gelb (mit Bedacht)</option>
-          <option value="red">Rot (No-Go)</option>
-        </select>
-      </div>
-      <button type="button" class="add-custom-btn" data-section="bread" style="width:100%; margin-top:8px;">Button speichern</button>
-    </details>
-  </section>
-
-  <section class="card">
-    <h2>Warmes Essen</h2>
-    <div class="grid-4" style="margin-bottom:8px;">
-      <button type="button" class="quick-btn btn-green" data-section="warm" data-label="Warm: Klein" data-kcal="400" data-xp="-38" data-color="green">Klein</button>
-      <button type="button" class="quick-btn btn-yellow" data-section="warm" data-label="Warm: Normal" data-kcal="720" data-xp="-78" data-color="yellow">Normal</button>
-      <button type="button" class="quick-btn btn-red" data-section="warm" data-label="Warm: Groß / Nachschlag" data-kcal="1050" data-xp="-135" data-color="red">Groß / Nachschlag</button>
-      <button type="button" class="quick-btn btn-red" data-section="warm" data-label="Pommes / Pizza / Frittiert" data-kcal="950" data-xp="-160" data-color="red">Pommes / Pizza / Frittiert</button>
-    </div>
-    <div id="custom-warm" class="grid-2" style="margin-bottom:8px;"></div>
-    <details>
-      <summary>+ Eigenen Warmes-Essen-Button anlegen</summary>
-      <div class="grid-2" style="margin-top:8px;">
-        <input type="text" data-cname="warm" placeholder="Name (z. B. Kassler-Portion)" />
-        <input type="number" data-ckcal="warm" placeholder="kcal" />
-        <input type="number" data-cxp="warm" placeholder="XP (z. B. -90)" />
-        <select data-ccolor="warm">
-          <option value="green">Grün</option>
-          <option value="yellow" selected>Gelb</option>
-          <option value="red">Rot</option>
-        </select>
-      </div>
-      <button type="button" class="add-custom-btn" data-section="warm" style="width:100%; margin-top:8px;">Button speichern</button>
-    </details>
-  </section>
-
-  <section class="card">
-    <h2>Snacks, Süßes &amp; McDonald’s</h2>
-    <div class="grid-3" style="margin-bottom:8px;">
-      <button type="button" class="quick-btn btn-red" data-section="snack" data-label="Schokolade" data-kcal="140" data-xp="-32" data-color="red">Schokolade</button>
-      <button type="button" class="quick-btn btn-red" data-section="snack" data-label="Chips" data-kcal="180" data-xp="-40" data-color="red">Chips</button>
-      <button type="button" class="quick-btn btn-red" data-section="snack" data-label="Nuggets (Portion)" data-kcal="290" data-xp="-60" data-color="red">Nuggets (Portion)</button>
-    </div>
-    <div class="grid-2" style="margin-bottom:8px;">
-      <button type="button" class="quick-btn btn-red" data-section="snack" data-label="McDonald's: +1 Nugget" data-kcal="45" data-xp="-14" data-color="red">+1 Nugget</button>
-      <button type="button" class="quick-btn btn-red" data-section="snack" data-label="McDonald's: Soße (Max-Dip)" data-kcal="175" data-xp="-45" data-color="red">McDonald's Soße (Dip)</button>
-    </div>
-    <div id="custom-snack" class="grid-2" style="margin-bottom:8px;"></div>
-    <details>
-      <summary>+ Eigenen Snack-Button anlegen</summary>
-      <div class="grid-2" style="margin-top:8px;">
-        <input type="text" data-cname="snack" placeholder="Name" />
-        <input type="number" data-ckcal="snack" placeholder="kcal" />
-        <input type="number" data-cxp="snack" placeholder="XP" />
-        <select data-ccolor="snack">
-          <option value="green">Grün</option>
-          <option value="yellow">Gelb</option>
-          <option value="red" selected>Rot</option>
-        </select>
-      </div>
-      <button type="button" class="add-custom-btn" data-section="snack" style="width:100%; margin-top:8px;">Button speichern</button>
-    </details>
-  </section>
-
-  <section class="card">
-    <h2>Fertige Gerichte &amp; eigener Teller-Baukasten</h2>
-    <details open>
-      <summary>Fertiges Gericht: Standard-Nudelgericht (Pesto + 3 Würstchen)</summary>
-      <p class="muted">Warmes Gericht · 130 g Nudeln, ½ Glas Pesto, 3 Würstchen, Zwiebel, Öl, Tomaten · ca. 890 kcal (streng als Rot gewertet).</p>
-      <button type="button" class="quick-btn btn-red" data-section="dish" data-label="Fertiges Gericht: Nudelgericht (Pesto + 3 Würstchen)" data-kcal="890" data-xp="-130" data-color="red">Fertiges Gericht eintragen</button>
-    </details>
-    <details>
-      <summary>Fertiges Gericht: Carbonara (großer Teller)</summary>
-      <p class="muted">Warmes Gericht · Sahne &amp; Schinken · ca. 1.050 kcal (Rot).</p>
-      <button type="button" class="quick-btn btn-red" data-section="dish" data-label="Fertiges Gericht: Carbonara (großer Teller)" data-kcal="1050" data-xp="-155" data-color="red">Fertiges Gericht eintragen</button>
-    </details>
-    <div id="custom-dish" class="grid-2" style="margin-bottom:8px;"></div>
-
-    <details style="margin-top:8px;">
-      <summary>+ Eigenes Gericht aus Einzelteilen zusammenbauen (strenge Ampel)</summary>
-      <div class="grid-2" style="margin-top:8px;">
-        <input id="dishTitle" type="text" placeholder="Gericht-Name (z. B. Kartoffeln + Kassler)" />
-        <select id="partColor">
-          <option value="green">Teil-Ampel: Grün</option>
-          <option value="yellow" selected>Teil-Ampel: Gelb</option>
-          <option value="red">Teil-Ampel: Rot</option>
-        </select>
-        <input id="partName" type="text" placeholder="Zutat (z. B. Kartoffeln / Rotkohl / Soße)" />
-        <input id="partKcal" type="number" placeholder="kcal (z. B. 220)" />
-      </div>
-      <div class="grid-2" style="margin-top:8px;">
-        <input id="partXp" type="number" placeholder="XP-Abzug (z. B. -25)" />
-        <button type="button" class="btn-yellow" id="addPartBtn">+ Zutat hinzufügen</button>
-      </div>
-      <div id="partsList" style="margin-top:8px;"></div>
-      <div class="row" style="margin-top:6px;">
-        <span class="muted" id="dishPreview">Gesamt: 0 kcal · 0 XP · Ampel: Grün</span>
-        <button type="button" class="primary" id="saveDishBtn">Als Gericht-Button speichern</button>
-      </div>
-    </details>
-  </section>
-
-  <section class="card">
-    <div class="row">
-      <h2>Heute weggemampft (bis 05:59:59)</h2>
-      <span class="muted" id="entryCount">0 Einträge</span>
-    </div>
-    <ul id="logList"></ul>
-  </section>
-
-  <section class="card">
-    <h2>Backup</h2>
-    <div class="grid-2">
-      <button type="button" class="primary" id="saveBackupBtn">Backup speichern</button>
-      <label class="btn-green" style="display:flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 8px;cursor:pointer;font-weight:700;font-size:0.9rem;">
-        Backup laden
-        <input type="file" id="loadBackupInput" accept=".json,application/json" style="display:none;" />
-      </label>
-    </div>
-    <div class="muted" id="backupStatus" style="margin-top:8px;"></div>
-  </section>
-
   <script>
-    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v11";
-    const DAILY_ANCHOR = 2000;
-    const RAW_MAIN = "https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/main/";
-    const RAW_MASTER = "https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/master/";
+    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v1";
+    const DAILY_GOAL = 2000;
 
-    const STAGES = [
-      { min: 1,  file: "level-01-neuling.jpg",     title: "Feld-Neuling",       gear: "Kurze Hose, Leih-Maske, erste Schritte",                       stamp: "Start-Markierer" },
-      { min: 11, file: "level-11-tippmann-a5.jpg", title: "Tippmann-A5-Phase",  gear: "0,8-l-Alu + Remote-Schlauch, Rollei-Cam",                      stamp: "Response Trigger & Apex-Drall" },
-      { min: 26, file: "level-26-etha-1.jpg",    title: "Etha-1- & Freak-Ära", gear: "Schwarz/Rot EMC, Falcon Crusade, Contour ROAM 3",              stamp: "Freak-Set & Effizienz-Bolt" },
-      { min: 46, file: "level-46-uebergang.jpg",   title: "Übergang & Tests",   gear: "Tiberius/TMC-Versuche, Dye i4/i5, GoPro-Phase",                stamp: "Konstanz-Serie" },
-      { min: 71, file: "level-71-multicam.jpg",  title: "MultiCam-Aufbau",    gear: "EMF 100 + HDR 50, saubere Routine",                            stamp: "Bessere Luftausbeute" },
-      { min: 91, file: "level-91-endstufe.jpg",  title: "Endstufe (Aktuell)", gear: "Delta Six MultiCam, JT Spectra 8 (Lüfter vorn, Osmo 5 hinten)", stamp: "Feld-Routine" }
+    const ITEMS = [
+      { label: "1x Mischbrot", kcal: 160, xp: 20, cls: "btn-green" },
+      { label: "1x Toastbrot", kcal: 130, xp: 15, cls: "btn-green" },
+      { label: "1x Brötchen", kcal: 190, xp: 20, cls: "btn-green" },
+      { label: "Putenbrust", kcal: 60, xp: 15, cls: "btn-green" },
+      { label: "Frischkäse", kcal: 85, xp: 15, cls: "btn-green" },
+      { label: "Schinken", kcal: 70, xp: 15, cls: "btn-green" },
+      { label: "Käse", kcal: 120, xp: 10, cls: "btn-amber" },
+      { label: "Salami", kcal: 165, xp: 5, cls: "btn-red" },
+      { label: "Fleischwurst", kcal: 150, xp: 5, cls: "btn-red" }
     ];
 
-    function buildStageUrls(file) {
-      return ["./" + file, RAW_MAIN + file, RAW_MASTER + file];
-    }
-
-    function getLogicalDayKey(date = new Date()) {
-      const shifted = new Date(date.getTime() - 6 * 60 * 60 * 1000);
-      return shifted.toISOString().slice(0, 10);
-    }
-
-    function xpRequiredForLevel(level) {
-      if (level === 1) return 120;
-      if (level < 25) return Math.round(120 + (level - 1) * 35);
-      return Math.round(960 + Math.pow(level - 24, 1.35) * 45);
-    }
-
-    function defaultState() {
-      return {
-        dayKey: getLogicalDayKey(),
-        level: 1,
-        xp: 0,
-        lastDelta: 0,
-        entries: [],
-        historyStack: [],
-        customButtons: { bread: [], warm: [], snack: [], dish: [] }
-      };
-    }
+    const STAGES = [
+      { min: 1, name: "Feld-Neuling", stamp: "Start-Markierer", color: "#4ade80" },
+      { min: 10, name: "Wald-Späher", stamp: "Lauf-Upgrade", color: "#38bdf8" },
+      { min: 25, name: "Deckungs-Profi", stamp: "MagFed-Basis", color: "#facc15" },
+      { min: 50, name: "Sektor-Veteran", stamp: "Optik-Stempel", color: "#fb923c" },
+      { min: 80, name: "Kommandeur", stamp: "Taktik-Siegel", color: "#f87171" }
+    ];
 
     let state = loadState();
-    let draftParts = [];
-    let activeStageFile = "";
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        return {
-          ...defaultState(),
-          ...parsed,
-          customButtons: { ...defaultState().customButtons, ...(parsed.customButtons || {}) }
-        };
-      } catch {
-        return defaultState();
-      }
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (raw && typeof raw.xp === "number") return raw;
+      } catch (_) {}
+      return {
+        xp: 0,
+        kcal: 0,
+        lastDeduct: 0,
+        history: []
+      };
     }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function settlePreviousDayIfNeeded() {
-      const currentKey = getLogicalDayKey();
-      if (state.dayKey === currentKey) return;
-      const totalKcal = getTotalKcal();
-      const diff = DAILY_ANCHOR - totalKcal;
-      let delta = 0;
-      if (state.entries.length > 0) {
-        delta = diff >= 0
-          ? Math.min(180, Math.round(diff * 0.14))
-          : -Math.min(140, Math.round(Math.abs(diff) * 0.1));
-      }
-      applyXpDelta(delta);
-      state.lastDelta = delta;
-      state.entries = [];
-      state.historyStack = [];
-      state.dayKey = currentKey;
-      saveState();
-    }
-
-    function applyXpDelta(delta) {
-      state.xp += delta;
-      while (state.level < 100 && state.xp >= xpRequiredForLevel(state.level)) {
-        state.xp -= xpRequiredForLevel(state.level);
-        state.level += 1;
-      }
-      while (state.level > 1 && state.xp < 0) {
-        state.level -= 1;
-        state.xp += xpRequiredForLevel(state.level);
-      }
-      if (state.level === 1 && state.xp < 0) state.xp = 0;
-    }
-
-    function getTotalKcal() {
-      return state.entries.reduce((sum, e) => sum + (e.kcal * (e.count || 1)), 0);
-    }
-
-    function pushEntry(entry) {
-      settlePreviousDayIfNeeded();
-      state.historyStack.push({
-        level: state.level,
-        xp: state.xp,
-        lastDelta: state.lastDelta,
-        entries: JSON.parse(JSON.stringify(state.entries))
-      });
-      if (state.historyStack.length > 25) state.historyStack.shift();
-
-      const existing = state.entries.find(e => e.label === entry.label && e.color === entry.color);
-      if (existing) {
-        existing.count = (existing.count || 1) + 1;
-      } else {
-        state.entries.unshift({
-          label: entry.label,
-          kcal: entry.kcal,
-          xp: entry.xp,
-          color: entry.color,
-          count: 1
-        });
-      }
-
-      applyXpDelta(entry.xp);
-      state.lastDelta = entry.xp;
-      saveState();
-      render();
-    }
-
-    function undoLast() {
-      settlePreviousDayIfNeeded();
-      const prev = state.historyStack.pop();
-      if (!prev) return;
-      state.level = prev.level;
-      state.xp = prev.xp;
-      state.lastDelta = prev.lastDelta;
-      state.entries = prev.entries;
-      saveState();
-      render();
+    function getLevelInfo(xp) {
+      const level = Math.min(100, Math.floor(xp / 120) + 1);
+      const intoLevel = xp % 120;
+      const toNext = level >= 100 ? 0 : 120 - intoLevel;
+      return { level, toNext };
     }
 
     function getStage(level) {
@@ -626,257 +364,99 @@
       return current;
     }
 
-    function updateCountdown() {
+    function addItem(item) {
+      state.history.push({
+        label: item.label,
+        kcal: item.kcal,
+        xp: item.xp
+      });
+      state.kcal += item.kcal;
+      state.xp += item.xp;
+      state.lastDeduct = 0;
+      saveState();
+      render();
+    }
+
+    function undoLast() {
+      const last = state.history.pop();
+      if (!last) return;
+      state.kcal = Math.max(0, state.kcal - last.kcal);
+      state.xp = Math.max(0, state.xp - last.xp);
+      state.lastDeduct = last.xp;
+      saveState();
+      render();
+    }
+
+    function resetDay() {
+      state.kcal = 0;
+      state.history = [];
+      saveState();
+      render();
+    }
+
+    function renderButtons() {
+      const box = document.getElementById("foodButtons");
+      box.innerHTML = "";
+      ITEMS.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.className = item.cls;
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => addItem(item));
+        box.appendChild(btn);
+      });
+    }
+
+    function renderCountdown() {
       const now = new Date();
-      const nextReset = new Date(now);
-      nextReset.setHours(6, 0, 0, 0);
-      if (now >= nextReset) nextReset.setDate(nextReset.getDate() + 1);
-      const diffMs = nextReset - now;
-      const h = String(Math.floor(diffMs / 3600000)).padStart(2, "0");
-      const m = String(Math.floor((diffMs % 3600000) / 60000)).padStart(2, "0");
+      const target = new Date(now);
+      target.setHours(6, 0, 0, 0);
+      if (now >= target) target.setDate(target.getDate() + 1);
+      const diffMin = Math.max(0, Math.round((target - now) / 60000));
+      const h = String(Math.floor(diffMin / 60)).padStart(2, "0");
+      const m = String(diffMin % 60).padStart(2, "0");
       document.getElementById("resetCountdown").textContent = `Reset 06:00 Uhr: ${h}:${m} h`;
     }
 
-    function strictColorFromParts(parts) {
-      if (parts.some(p => p.color === "red")) return "red";
-      const yellows = parts.filter(p => p.color === "yellow").length;
-      if (yellows >= 2) return "red";
-      if (yellows === 1) return "yellow";
-      return "green";
-    }
-
-    function renderPartsDraft() {
-      const list = document.getElementById("partsList");
-      list.innerHTML = "";
-      let kcal = 0;
-      let xp = 0;
-      draftParts.forEach((p, idx) => {
-        kcal += p.kcal;
-        xp += p.xp;
-        const div = document.createElement("div");
-        div.className = "part-chip";
-        const cls = p.color === "green" ? "c-green" : p.color === "yellow" ? "c-yellow" : "c-red";
-        div.innerHTML = `<span><span class="pill ${cls}">${p.color.toUpperCase()}</span> ${p.name} (${p.kcal} kcal, ${p.xp} XP)</span><button type="button" data-del="${idx}">✕</button>`;
-        list.appendChild(div);
-      });
-      list.querySelectorAll("[data-del]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          draftParts.splice(Number(btn.dataset.del), 1);
-          renderPartsDraft();
-        });
-      });
-      const color = strictColorFromParts(draftParts);
-      const label = color === "red" ? "Rot (streng)" : color === "yellow" ? "Gelb" : "Grün";
-      document.getElementById("dishPreview").textContent = `Gesamt: ${kcal} kcal · ${xp} XP · Ampel: ${label}`;
-    }
-
-    function renderCustomSections() {
-      ["bread", "warm", "snack", "dish"].forEach(sec => {
-        const wrap = document.getElementById(`custom-${sec}`);
-        wrap.innerHTML = "";
-        for (const item of state.customButtons[sec]) {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.textContent = `${item.label} (${item.kcal} kcal)`;
-          b.className = item.color === "green" ? "btn-green" : item.color === "yellow" ? "btn-yellow" : "btn-red";
-          b.addEventListener("click", () => pushEntry(item));
-          wrap.appendChild(b);
-        }
-      });
-    }
-
-    function applyStageImage(stage) {
-      if (activeStageFile === stage.file) return;
-      activeStageFile = stage.file;
-      const media = document.getElementById("stageMedia");
-      const img = document.getElementById("stageImg");
-      const fallback = document.getElementById("stageFallback");
-      const urls = buildStageUrls(stage.file);
-      let idx = 0;
-
-      fallback.textContent = `${stage.file} (im Repo mahlzeiten-xp-tracker vorhanden)`;
-      media.classList.remove("is-fallback");
-      img.onload = () => { media.classList.remove("is-fallback"); };
-      img.onerror = () => {
-        idx += 1;
-        if (idx < urls.length) {
-          img.src = urls[idx];
-        } else {
-          media.classList.add("is-fallback");
-        }
-      };
-      img.src = urls[0];
-    }
-
     function render() {
-      settlePreviousDayIfNeeded();
-      const need = xpRequiredForLevel(state.level);
-      const pct = Math.max(0, Math.min(100, (state.xp / need) * 100));
-      const stage = getStage(state.level);
+      const { level, toNext } = getLevelInfo(state.xp);
+      const stage = getStage(level);
 
-      document.getElementById("levelLabel").textContent = `Level ${state.level} / 100`;
-      document.getElementById("xpToNext").textContent = `Noch ${Math.max(0, need - state.xp)} XP bis Level ${Math.min(100, state.level + 1)}`;
-      document.getElementById("levelBar").style.width = `${pct}%`;
+      document.getElementById("levelText").textContent = `Level ${level} / 100`;
+      document.getElementById("xpNextText").textContent =
+        level >= 100 ? "Maximalstufe erreicht" : `Noch ${toNext} XP bis Level ${level + 1}`;
+      document.getElementById("lastDeductText").textContent = `Letzter Abzug: ${state.lastDeduct} XP`;
 
-      applyStageImage(stage);
+      document.getElementById("stageName").textContent = `Stufe: ${stage.name}`;
+      document.getElementById("stampLine").textContent = `Tuning-Stempel: ${stage.stamp}`;
+      document.getElementById("stampTitle").textContent = `LEVEL ${level}: ${stage.name.toUpperCase()}`;
+      document.getElementById("stampSub").textContent = `${stage.stamp.toUpperCase()} · STUFE ${level}`;
 
-      document.getElementById("stageTitle").textContent = `Stufe: ${stage.title}`;
-      document.getElementById("stageGear").textContent = stage.gear;
-      document.getElementById("tuningStamp").textContent = `Tuning-Stempel: ${stage.stamp}`;
+      const pct = Math.min(100, (state.kcal / DAILY_GOAL) * 100);
+      const bar = document.getElementById("kcalBar");
+      bar.style.width = `${pct}%`;
+      bar.style.background = state.kcal > DAILY_GOAL ? "var(--danger)" : "var(--accent)";
 
-      const deltaEl = document.getElementById("lastDelta");
-      const sign = state.lastDelta > 0 ? "+" : "";
-      deltaEl.textContent = `Letzter Abzug: ${sign}${state.lastDelta} XP`;
-      deltaEl.className = "pill " + (state.lastDelta >= 0 ? "c-green" : state.lastDelta >= -45 ? "c-yellow" : "c-red");
+      document.getElementById("kcalText").textContent = `${state.kcal} / ${DAILY_GOAL} kcal`;
+      const free = DAILY_GOAL - state.kcal;
+      document.getElementById("trendText").textContent =
+        free >= 0
+          ? `Tages-Tendenz: Bonus-Puffer (${free} kcal frei)`
+          : `Tages-Tendenz: Über Puffer (${Math.abs(free)} kcal drüber)`;
 
-      const totalKcal = getTotalKcal();
-      document.getElementById("kcalSummary").textContent = `${totalKcal} / ${DAILY_ANCHOR} kcal`;
-      document.getElementById("bufferBar").style.width = `${Math.min(100, (totalKcal / DAILY_ANCHOR) * 100)}%`;
+      const last = state.history[state.history.length - 1];
+      document.getElementById("lastEntry").textContent = last
+        ? `Letzter Klick: ${last.label} (+${last.kcal} kcal, +${last.xp} XP)`
+        : "Noch kein Eintrag heute.";
 
-      document.getElementById("dayProjection").textContent = totalKcal <= DAILY_ANCHOR
-        ? `Tages-Tendenz: Bonus-Puffer (${DAILY_ANCHOR - totalKcal} kcal frei)`
-        : `Tages-Tendenz: Über 2.000 kcal (+${totalKcal - DAILY_ANCHOR} kcal)`;
-
-      const list = document.getElementById("logList");
-      list.innerHTML = "";
-      let totalCount = 0;
-      for (const e of state.entries) {
-        const count = e.count || 1;
-        totalCount += count;
-        const totalXp = e.xp * count;
-        const totalItemKcal = e.kcal * count;
-        const countSuffix = count > 1 ? ` (${count})` : "";
-        const li = document.createElement("li");
-        const colorClass = e.color === "green" ? "c-green" : e.color === "yellow" ? "c-yellow" : "c-red";
-        li.innerHTML = `<span><strong>${e.label}${countSuffix}</strong> <span class="muted">· ${totalItemKcal} kcal</span></span><span class="pill ${colorClass}">${totalXp} XP</span>`;
-        list.appendChild(li);
-      }
-      document.getElementById("entryCount").textContent = `${totalCount} Einträge`;
-      document.getElementById("undoBtn").disabled = state.historyStack.length === 0;
-      renderCustomSections();
+      renderCountdown();
     }
-
-    document.querySelectorAll(".quick-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        pushEntry({
-          label: btn.dataset.label,
-          kcal: Number(btn.dataset.kcal),
-          xp: Number(btn.dataset.xp),
-          color: btn.dataset.color
-        });
-      });
-    });
-
-    document.querySelectorAll(".add-custom-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const sec = btn.dataset.section;
-        const label = document.querySelector(`[data-cname="${sec}"]`).value.trim();
-        const kcal = Number(document.querySelector(`[data-ckcal="${sec}"]`).value) || 0;
-        const xp = Number(document.querySelector(`[data-cxp="${sec}"]`).value) || 0;
-        const color = document.querySelector(`[data-ccolor="${sec}"]`).value;
-        if (!label) return;
-        state.customButtons[sec].push({ label, kcal, xp, color });
-        saveState();
-        document.querySelector(`[data-cname="${sec}"]`).value = "";
-        document.querySelector(`[data-ckcal="${sec}"]`).value = "";
-        document.querySelector(`[data-cxp="${sec}"]`).value = "";
-        renderCustomSections();
-      });
-    });
-
-    document.getElementById("addPartBtn").addEventListener("click", () => {
-      const name = document.getElementById("partName").value.trim();
-      const kcal = Number(document.getElementById("partKcal").value) || 0;
-      const xp = Number(document.getElementById("partXp").value) || 0;
-      const color = document.getElementById("partColor").value;
-      if (!name) return;
-      draftParts.push({ name, kcal, xp, color });
-      document.getElementById("partName").value = "";
-      document.getElementById("partKcal").value = "";
-      document.getElementById("partXp").value = "";
-      renderPartsDraft();
-    });
-
-    document.getElementById("saveDishBtn").addEventListener("click", () => {
-      if (draftParts.length === 0) return;
-      const title = document.getElementById("dishTitle").value.trim() || "Eigenes Gericht";
-      const kcal = draftParts.reduce((s, p) => s + p.kcal, 0);
-      const xp = draftParts.reduce((s, p) => s + p.xp, 0);
-      const color = strictColorFromParts(draftParts);
-      state.customButtons.dish.push({
-        label: `Gericht: ${title}`,
-        kcal,
-        xp,
-        color
-      });
-      saveState();
-      draftParts = [];
-      document.getElementById("dishTitle").value = "";
-      renderPartsDraft();
-      renderCustomSections();
-    });
-
-    document.getElementById("saveBackupBtn").addEventListener("click", () => {
-      const now = new Date();
-      const stampLocale = now.toLocaleString("de-DE", {
-        day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
-      });
-      const payload = {
-        app: "zerwas-mahlzeiten-xp-tracker",
-        version: 11,
-        savedAtIso: now.toISOString(),
-        savedAtLocale: stampLocale,
-        state
-      };
-      const slug = now.toISOString().replace(/[:.]/g, "-").slice(0, 19);
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `mahlzeiten-backup-${slug}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      document.getElementById("backupStatus").textContent = `Gespeichert: ${stampLocale}`;
-    });
-
-    document.getElementById("loadBackupInput").addEventListener("change", (ev) => {
-      const file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || ""));
-          const imported = parsed && parsed.state ? parsed.state : parsed;
-          if (!imported || typeof imported.level !== "number") {
-            document.getElementById("backupStatus").textContent = "Ungültige Backup-Datei.";
-            return;
-          }
-          state = {
-            ...defaultState(),
-            ...imported,
-            customButtons: { ...defaultState().customButtons, ...(imported.customButtons || {}) }
-          };
-          saveState();
-          render();
-          document.getElementById("backupStatus").textContent = `Geladen${parsed.savedAtLocale ? ` (${parsed.savedAtLocale})` : ""}.`;
-        } catch {
-          document.getElementById("backupStatus").textContent = "Datei konnte nicht gelesen werden.";
-        }
-      };
-      reader.readAsText(file);
-    });
 
     document.getElementById("undoBtn").addEventListener("click", undoLast);
+    document.getElementById("resetDayBtn").addEventListener("click", resetDay);
 
-    renderPartsDraft();
-    updateCountdown();
+    renderButtons();
     render();
-    setInterval(() => {
-      updateCountdown();
-      settlePreviousDayIfNeeded();
-      render();
-    }, 30000);
+    setInterval(renderCountdown, 30000);
   </script>
 </body>
 </html>
