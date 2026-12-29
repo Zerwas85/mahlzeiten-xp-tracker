@@ -29,7 +29,7 @@
     }
 
     .wrap {
-      max-width: 540px;
+      max-width: 580px;
       margin: 0 auto;
       display: grid;
       gap: 14px;
@@ -145,6 +145,12 @@
       gap: 8px;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
     button {
       border: 1px solid var(--border);
       background: var(--panel-2);
@@ -180,6 +186,80 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .day-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .day-col {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.84rem;
+    }
+
+    .day-col strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.84rem;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      margin-top: 8px;
+      background: #08110c;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
   </style>
 </head>
 <body>
@@ -199,8 +279,8 @@
         <svg id="levelStamp" viewBox="0 0 600 420" role="img">
           <defs>
             <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#1f3526" />
-              <stop offset="100%" stop-color="#101d14" />
+              <stop id="skyTop" offset="0%" stop-color="#1f3526" />
+              <stop id="skyBot" offset="100%" stop-color="#101d14" />
             </linearGradient>
             <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#2c2419" />
@@ -208,7 +288,6 @@
             </linearGradient>
           </defs>
 
-          <!-- Wald-Hintergrund -->
           <rect x="0" y="0" width="600" height="420" fill="url(#skyGrad)" />
           <g fill="#17291d" opacity="0.9">
             <rect x="42" y="18" width="24" height="270" rx="6" />
@@ -218,11 +297,9 @@
             <rect x="552" y="25" width="26" height="265" rx="6" />
           </g>
 
-          <!-- Boden -->
           <rect x="0" y="268" width="600" height="152" fill="url(#groundGrad)" />
           <path d="M0 278 Q160 264 310 280 T600 274 L600 420 L0 420 Z" fill="#231c13" />
 
-          <!-- Reifenstapel links -->
           <g fill="#1b1f1d" stroke="#39423d" stroke-width="2">
             <ellipse cx="132" cy="245" rx="28" ry="11" />
             <ellipse cx="132" cy="233" rx="28" ry="11" />
@@ -230,7 +307,6 @@
             <ellipse cx="82" cy="264" rx="34" ry="14" />
           </g>
 
-          <!-- Holzbarrikade in der Mitte -->
           <g stroke="#2a1b10" stroke-width="2.5">
             <polygon points="188,334 218,225 234,228 205,334" fill="#5b3d24" />
             <rect x="214" y="148" width="176" height="28" rx="3" fill="#7a5230" />
@@ -240,39 +316,43 @@
             <rect x="214" y="276" width="176" height="28" rx="3" fill="#734c2c" />
           </g>
 
-          <!-- Treffer-Spuren auf den Brettern -->
-          <g fill="#4d2c14" opacity="0.85">
+          <g id="splatterGroup" fill="#4d2c14" opacity="0.88">
             <circle cx="294" cy="214" r="14" />
             <circle cx="308" cy="226" r="7" />
             <circle cx="282" cy="232" r="6" />
             <circle cx="332" cy="252" r="11" />
           </g>
 
-          <!-- Spieler-Silhouette mit Maske & Markierer -->
           <g stroke="#101812" stroke-width="3" stroke-linejoin="round">
-            <!-- Beine -->
-            <path d="M412 268 L392 346 L422 348 L442 294 L468 348 L498 344 L474 265 Z" fill="#3a332a" />
-            <!-- Oberkörper -->
-            <path d="M398 176 L496 176 L508 272 L392 272 Z" fill="#465836" />
-            <!-- Plate Carrier -->
-            <rect x="416" y="184" width="72" height="76" rx="8" fill="#2c3329" />
-            <!-- Maske & Kopf -->
+            <path id="gearLegs" d="M412 268 L392 346 L422 348 L442 294 L468 348 L498 344 L474 265 Z" fill="#3a332a" />
+            <path id="gearTorso" d="M398 176 L496 176 L508 272 L392 272 Z" fill="#465836" />
+            <rect id="gearCarrier" x="416" y="184" width="72" height="76" rx="8" fill="#2c3329" />
             <ellipse cx="458" cy="144" rx="34" ry="38" fill="#1e2320" />
             <rect x="434" y="132" width="44" height="17" rx="6" fill="#93c5fd" opacity="0.7" />
+            <!-- Cam auf Maske ab Level 11 -->
+            <rect id="maskCam" x="444" y="96" width="26" height="12" rx="3" fill="#334155" opacity="0" />
             <!-- Markierer -->
-            <rect x="348" y="194" width="142" height="18" rx="4" fill="#1c211e" />
-            <rect x="434" y="172" width="24" height="22" rx="4" fill="#111613" />
-            <ellipse cx="446" cy="171" rx="18" ry="8" fill="#252c27" />
+            <rect id="markerBody" x="348" y="194" width="142" height="18" rx="4" fill="#1c211e" />
+            <!-- Hopper (Level 1 & 11 & 26) -->
+            <g id="hopperGroup">
+              <rect x="434" y="172" width="24" height="22" rx="4" fill="#111613" />
+              <ellipse cx="446" cy="171" rx="18" ry="8" fill="#252c27" />
+            </g>
+            <!-- MagFed-Magazin (ab Level 46) -->
+            <rect id="magFedMag" x="424" y="212" width="22" height="40" rx="3" fill="#1f2937" opacity="0" />
+            <!-- Optik (ab Level 71) -->
+            <rect id="opticScope" x="426" y="181" width="38" height="11" rx="2" fill="#0f172a" opacity="0" />
+            <!-- Seitenwaffe/Holster (ab Level 71) -->
+            <rect id="sideHolster" x="498" y="246" width="18" height="26" rx="3" fill="#292524" opacity="0" />
             <!-- HPA-Tank -->
-            <rect x="488" y="218" width="68" height="16" rx="7" fill="#374151" />
+            <rect id="hpaTank" x="488" y="218" width="68" height="16" rx="7" fill="#374151" />
           </g>
 
-          <!-- Stempel-Banner unten rechts -->
-          <rect x="322" y="346" width="262" height="54" rx="8" fill="#09110c" stroke="#4ade80" stroke-width="2" />
-          <text id="stampTitle" x="453" y="372" text-anchor="middle" fill="#facc15" font-size="18" font-weight="800" font-family="system-ui, sans-serif">
+          <rect id="stampFrame" x="280" y="346" width="304" height="54" rx="8" fill="#09110c" stroke="#4ade80" stroke-width="2" />
+          <text id="stampTitle" x="432" y="372" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800" font-family="system-ui, sans-serif">
             LEVEL 1: FELD-NEULING
           </text>
-          <text id="stampSub" x="453" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">
+          <text id="stampSub" x="432" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">
             START-MARKIERER · STUFE 1
           </text>
         </svg>
@@ -283,7 +363,7 @@
           <strong id="stageName">Stufe: Feld-Neuling</strong>
           <span class="sub" id="resetCountdown">Reset 06:00 Uhr</span>
         </div>
-        <div class="sub">Kurze Hose, Leih-Maske, erste Schritte</div>
+        <div class="sub" id="flavorLine">Kurze Hose, Leih-Maske, erste Schritte</div>
         <div class="sub" id="stampLine">Tuning-Stempel: Start-Markierer</div>
       </div>
     </section>
@@ -304,6 +384,46 @@
       <div class="grid-3" id="foodButtons"></div>
       <div class="log" id="lastEntry">Noch kein Eintrag heute.</div>
     </section>
+
+    <section class="card">
+      <h2 class="section-title">XP-Übersicht</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Wochen-XP</div>
+          <div class="stat-val" id="weekXp">0 XP</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Monats-XP</div>
+          <div class="stat-val" id="monthXp">0 XP</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Gesamt-XP</div>
+          <div class="stat-val" id="totalXp">0 XP</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">3-Tage-Spalten</h2>
+      <div class="day-columns" id="dayColumns"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Verlauf</h2>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Backup, Export &amp; Reset</h2>
+      <div class="grid-2">
+        <button id="exportCsvBtn">CSV exportieren</button>
+        <button id="exportJsonBtn">Backup kopieren</button>
+        <button id="importJsonBtn">Backup laden</button>
+        <button class="btn-red" id="resetAllBtn">Alles zurücksetzen</button>
+      </div>
+      <textarea id="backupBox" placeholder="Hier erscheint das JSON-Backup oder du fügst eines zum Laden ein..."></textarea>
+      <div class="log" id="backupStatus">Bereit.</div>
+    </section>
   </div>
 
   <script>
@@ -323,27 +443,153 @@
     ];
 
     const STAGES = [
-      { min: 1, name: "Feld-Neuling", stamp: "Start-Markierer", color: "#4ade80" },
-      { min: 10, name: "Wald-Späher", stamp: "Lauf-Upgrade", color: "#38bdf8" },
-      { min: 25, name: "Deckungs-Profi", stamp: "MagFed-Basis", color: "#facc15" },
-      { min: 50, name: "Sektor-Veteran", stamp: "Optik-Stempel", color: "#fb923c" },
-      { min: 80, name: "Kommandeur", stamp: "Taktik-Siegel", color: "#f87171" }
+      {
+        min: 1,
+        name: "Feld-Neuling",
+        stamp: "Start-Markierer",
+        flavor: "Kurze Hose, Leih-Maske, erste Schritte",
+        skyTop: "#1f3526",
+        skyBot: "#101d14",
+        torso: "#465836",
+        legs: "#3a332a",
+        carrier: "#2c3329",
+        marker: "#1c211e",
+        splatter: "#4d2c14",
+        border: "#4ade80",
+        cam: 0,
+        hopper: 1,
+        mag: 0,
+        optic: 0,
+        holster: 0,
+        tank: 1
+      },
+      {
+        min: 11,
+        name: "Tippmann A5",
+        stamp: "Hopper- & Cam-Stempel",
+        flavor: "Solider Feld-Einstieg mit Cam auf der Maske",
+        skyTop: "#223b28",
+        skyBot: "#112015",
+        torso: "#4d6336",
+        legs: "#383529",
+        carrier: "#2f3b28",
+        marker: "#1e2420",
+        splatter: "#5c3718",
+        border: "#86efac",
+        cam: 1,
+        hopper: 1,
+        mag: 0,
+        optic: 0,
+        holster: 0,
+        tank: 1
+      },
+      {
+        min: 26,
+        name: "Etha 1 & Fre…",
+        stamp: "Rot-Akzent-Stempel",
+        flavor: "Tempo an der Deckung mit rotem Setup",
+        skyTop: "#2c1b1c",
+        skyBot: "#140d0e",
+        torso: "#27272a",
+        legs: "#18181b",
+        carrier: "#7f1d1d",
+        marker: "#991b1b",
+        splatter: "#dc2626",
+        border: "#f87171",
+        cam: 1,
+        hopper: 1,
+        mag: 0,
+        optic: 0,
+        holster: 0,
+        tank: 1
+      },
+      {
+        min: 46,
+        name: "MagFed & Üb…",
+        stamp: "Magazin-Wechsel",
+        flavor: "Umstieg auf MagFed-Disziplin im Wald",
+        skyTop: "#243429",
+        skyBot: "#111914",
+        torso: "#5c6642",
+        legs: "#464d36",
+        carrier: "#363d2b",
+        marker: "#1f2421",
+        splatter: "#57391c",
+        border: "#facc15",
+        cam: 1,
+        hopper: 0,
+        mag: 1,
+        optic: 0,
+        holster: 0,
+        tank: 0.4
+      },
+      {
+        min: 71,
+        name: "MultiCam & …",
+        stamp: "Optik- & Holster-Stempel",
+        flavor: "MultiCam-Linie mit Optik und Seitenwaffe",
+        skyTop: "#2a3524",
+        skyBot: "#141a11",
+        torso: "#787153",
+        legs: "#5c5742",
+        carrier: "#444030",
+        marker: "#27272a",
+        splatter: "#6b4423",
+        border: "#38bdf8",
+        cam: 1,
+        hopper: 0,
+        mag: 1,
+        optic: 1,
+        holster: 1,
+        tank: 0.35
+      },
+      {
+        min: 91,
+        name: "Endstufe (91–100)",
+        stamp: "Taktik-Siegel",
+        flavor: "Volles MultiCam-Finale auf dem Feld",
+        skyTop: "#332c19",
+        skyBot: "#14120b",
+        torso: "#857a55",
+        legs: "#59523b",
+        carrier: "#3f3a29",
+        marker: "#1c1917",
+        splatter: "#eab308",
+        border: "#facc15",
+        cam: 1,
+        hopper: 0,
+        mag: 1,
+        optic: 1,
+        holster: 1,
+        tank: 0.35
+      }
     ];
 
-    let state = loadState();
+    function dayKey(date = new Date()) {
+      const d = new Date(date);
+      if (d.getHours() < 6) d.setDate(d.getDate() - 1);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
 
     function loadState() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (raw && typeof raw.xp === "number") return raw;
+        if (raw && typeof raw.xp === "number") {
+          return {
+            xp: raw.xp || 0,
+            kcalByDay: raw.kcalByDay || {},
+            lastDeduct: raw.lastDeduct || 0,
+            history: Array.isArray(raw.history) ? raw.history : []
+          };
+        }
       } catch (_) {}
-      return {
-        xp: 0,
-        kcal: 0,
-        lastDeduct: 0,
-        history: []
-      };
+      return { xp: 0, kcalByDay: {}, lastDeduct: 0, history: [] };
     }
+
+    let state = loadState();
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -351,8 +597,7 @@
 
     function getLevelInfo(xp) {
       const level = Math.min(100, Math.floor(xp / 120) + 1);
-      const intoLevel = xp % 120;
-      const toNext = level >= 100 ? 0 : 120 - intoLevel;
+      const toNext = level >= 100 ? 0 : 120 - (xp % 120);
       return { level, toNext };
     }
 
@@ -364,13 +609,38 @@
       return current;
     }
 
+    function applyStampVisuals(level, stage) {
+      document.getElementById("skyTop").setAttribute("stop-color", stage.skyTop);
+      document.getElementById("skyBot").setAttribute("stop-color", stage.skyBot);
+      document.getElementById("gearTorso").setAttribute("fill", stage.torso);
+      document.getElementById("gearLegs").setAttribute("fill", stage.legs);
+      document.getElementById("gearCarrier").setAttribute("fill", stage.carrier);
+      document.getElementById("markerBody").setAttribute("fill", stage.marker);
+      document.getElementById("splatterGroup").setAttribute("fill", stage.splatter);
+      document.getElementById("stampFrame").setAttribute("stroke", stage.border);
+
+      document.getElementById("maskCam").setAttribute("opacity", String(stage.cam));
+      document.getElementById("hopperGroup").setAttribute("opacity", String(stage.hopper));
+      document.getElementById("magFedMag").setAttribute("opacity", String(stage.mag));
+      document.getElementById("opticScope").setAttribute("opacity", String(stage.optic));
+      document.getElementById("sideHolster").setAttribute("opacity", String(stage.holster));
+      document.getElementById("hpaTank").setAttribute("opacity", String(stage.tank));
+
+      document.getElementById("stampTitle").textContent = `LEVEL ${level}: ${stage.name.toUpperCase()}`;
+      document.getElementById("stampSub").textContent = `${stage.stamp.toUpperCase()} · STUFE ${level}`;
+    }
+
     function addItem(item) {
-      state.history.push({
+      const key = dayKey();
+      const entry = {
+        time: new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }),
+        day: key,
         label: item.label,
         kcal: item.kcal,
         xp: item.xp
-      });
-      state.kcal += item.kcal;
+      };
+      state.history.unshift(entry);
+      state.kcalByDay[key] = (state.kcalByDay[key] || 0) + item.kcal;
       state.xp += item.xp;
       state.lastDeduct = 0;
       saveState();
@@ -378,9 +648,9 @@
     }
 
     function undoLast() {
-      const last = state.history.pop();
+      const last = state.history.shift();
       if (!last) return;
-      state.kcal = Math.max(0, state.kcal - last.kcal);
+      state.kcalByDay[last.day] = Math.max(0, (state.kcalByDay[last.day] || 0) - last.kcal);
       state.xp = Math.max(0, state.xp - last.xp);
       state.lastDeduct = last.xp;
       saveState();
@@ -388,10 +658,18 @@
     }
 
     function resetDay() {
-      state.kcal = 0;
-      state.history = [];
+      const key = dayKey();
+      state.kcalByDay[key] = 0;
+      state.history = state.history.filter((h) => h.day !== key);
       saveState();
       render();
+    }
+
+    function resetAll() {
+      state = { xp: 0, kcalByDay: {}, lastDeduct: 0, history: [] };
+      saveState();
+      render();
+      document.getElementById("backupStatus").textContent = "Alles zurückgesetzt.";
     }
 
     function renderButtons() {
@@ -417,7 +695,59 @@
       document.getElementById("resetCountdown").textContent = `Reset 06:00 Uhr: ${h}:${m} h`;
     }
 
+    function renderStats() {
+      const now = new Date();
+      const weekAgo = new Date(now.getTime() - 7 * 86400000);
+      const monthPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+
+      let weekXp = 0;
+      let monthXp = 0;
+      for (const h of state.history) {
+        if (h.day && h.day.startsWith(monthPrefix)) monthXp += h.xp || 0;
+        if (h.day && new Date(h.day + "T06:00:00") >= weekAgo) weekXp += h.xp || 0;
+      }
+
+      document.getElementById("weekXp").textContent = `${weekXp} XP`;
+      document.getElementById("monthXp").textContent = `${monthXp} XP`;
+      document.getElementById("totalXp").textContent = `${state.xp} XP`;
+    }
+
+    function renderThreeDays() {
+      const box = document.getElementById("dayColumns");
+      box.innerHTML = "";
+      for (let i = 0; i < 3; i++) {
+        const d = new Date();
+        if (d.getHours() < 6) d.setDate(d.getDate() - 1);
+        d.setDate(d.getDate() - i);
+        const key = dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0));
+        const kcal = state.kcalByDay[key] || 0;
+        const xp = state.history.filter((h) => h.day === key).reduce((sum, h) => sum + (h.xp || 0), 0);
+
+        const col = document.createElement("div");
+        col.className = "day-col";
+        col.innerHTML = `<strong>${i === 0 ? "Heute" : key.slice(5)}</strong><div>${kcal} kcal</div><div class="sub">${xp} XP</div>`;
+        box.appendChild(col);
+      }
+    }
+
+    function renderHistory() {
+      const box = document.getElementById("historyList");
+      box.innerHTML = "";
+      if (!state.history.length) {
+        box.innerHTML = '<div class="sub">Noch keine Einträge vorhanden.</div>';
+        return;
+      }
+      state.history.slice(0, 25).forEach((h) => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+        row.innerHTML = `<span>${h.time || ""} · ${h.label}</span><span>+${h.kcal} kcal · +${h.xp} XP</span>`;
+        box.appendChild(row);
+      });
+    }
+
     function render() {
+      const todayKey = dayKey();
+      const todayKcal = state.kcalByDay[todayKey] || 0;
       const { level, toNext } = getLevelInfo(state.xp);
       const stage = getStage(level);
 
@@ -427,32 +757,73 @@
       document.getElementById("lastDeductText").textContent = `Letzter Abzug: ${state.lastDeduct} XP`;
 
       document.getElementById("stageName").textContent = `Stufe: ${stage.name}`;
+      document.getElementById("flavorLine").textContent = stage.flavor;
       document.getElementById("stampLine").textContent = `Tuning-Stempel: ${stage.stamp}`;
-      document.getElementById("stampTitle").textContent = `LEVEL ${level}: ${stage.name.toUpperCase()}`;
-      document.getElementById("stampSub").textContent = `${stage.stamp.toUpperCase()} · STUFE ${level}`;
+      applyStampVisuals(level, stage);
 
-      const pct = Math.min(100, (state.kcal / DAILY_GOAL) * 100);
+      const pct = Math.min(100, (todayKcal / DAILY_GOAL) * 100);
       const bar = document.getElementById("kcalBar");
       bar.style.width = `${pct}%`;
-      bar.style.background = state.kcal > DAILY_GOAL ? "var(--danger)" : "var(--accent)";
+      bar.style.background = todayKcal > DAILY_GOAL ? "var(--danger)" : "var(--accent)";
 
-      document.getElementById("kcalText").textContent = `${state.kcal} / ${DAILY_GOAL} kcal`;
-      const free = DAILY_GOAL - state.kcal;
+      document.getElementById("kcalText").textContent = `${todayKcal} / ${DAILY_GOAL} kcal`;
+      const free = DAILY_GOAL - todayKcal;
       document.getElementById("trendText").textContent =
         free >= 0
           ? `Tages-Tendenz: Bonus-Puffer (${free} kcal frei)`
           : `Tages-Tendenz: Über Puffer (${Math.abs(free)} kcal drüber)`;
 
-      const last = state.history[state.history.length - 1];
+      const last = state.history[0];
       document.getElementById("lastEntry").textContent = last
         ? `Letzter Klick: ${last.label} (+${last.kcal} kcal, +${last.xp} XP)`
         : "Noch kein Eintrag heute.";
 
+      renderStats();
+      renderThreeDays();
+      renderHistory();
       renderCountdown();
     }
 
     document.getElementById("undoBtn").addEventListener("click", undoLast);
     document.getElementById("resetDayBtn").addEventListener("click", resetDay);
+    document.getElementById("resetAllBtn").addEventListener("click", resetAll);
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const lines = ["Tag,Uhrzeit,Eintrag,kcal,XP"];
+      state.history.forEach((h) => lines.push(`${h.day},${h.time || ""},${h.label},${h.kcal},${h.xp}`));
+      document.getElementById("backupBox").value = lines.join("\n");
+      document.getElementById("backupStatus").textContent = "CSV ins Feld geschrieben.";
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", async () => {
+      const json = JSON.stringify(state);
+      document.getElementById("backupBox").value = json;
+      try {
+        await navigator.clipboard.writeText(json);
+        document.getElementById("backupStatus").textContent = "Backup kopiert.";
+      } catch (_) {
+        document.getElementById("backupStatus").textContent = "Backup im Feld angezeigt.";
+      }
+    });
+
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("backupBox").value);
+        if (parsed && typeof parsed.xp === "number") {
+          state = {
+            xp: parsed.xp || 0,
+            kcalByDay: parsed.kcalByDay || {},
+            lastDeduct: parsed.lastDeduct || 0,
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+          saveState();
+          render();
+          document.getElementById("backupStatus").textContent = "Backup geladen.";
+        }
+      } catch (_) {
+        document.getElementById("backupStatus").textContent = "Ungültiges Backup-Format.";
+      }
+    });
 
     renderButtons();
     render();
