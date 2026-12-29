@@ -39,7 +39,6 @@
     h1 {
       margin: 0;
       font-size: 1.5rem;
-      letter-spacing: 0.01em;
       color: var(--accent-bright);
     }
 
@@ -51,9 +50,7 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .card-accent {
-      border-color: rgba(74, 222, 128, 0.6);
-    }
+    .card-accent { border-color: rgba(74, 222, 128, 0.6); }
 
     .top-row {
       display: flex;
@@ -63,17 +60,8 @@
       margin-bottom: 12px;
     }
 
-    .level-title {
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .sub {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 2px;
-    }
+    .level-title { font-size: 1.18rem; font-weight: 800; color: #fff; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
 
     .pill {
       background: var(--accent-soft);
@@ -93,25 +81,10 @@
       background: #09140d;
     }
 
-    .stamp-box svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
+    .stamp-box svg { display: block; width: 100%; height: auto; }
 
-    .meta {
-      margin-top: 10px;
-      display: grid;
-      gap: 4px;
-      font-size: 0.92rem;
-    }
-
-    .meta-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .meta { margin-top: 10px; display: grid; gap: 4px; font-size: 0.92rem; }
+    .meta-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
     .section-title {
       margin: 0 0 10px;
@@ -136,24 +109,9 @@
       transition: width 0.2s ease, background 0.2s ease;
     }
 
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
     button {
       border: 1px solid var(--border);
@@ -166,75 +124,52 @@
       cursor: pointer;
     }
 
-    button:active {
-      transform: scale(0.98);
-    }
+    button:active { transform: scale(0.98); }
+    .btn-green { background: rgba(21, 128, 61, 0.52); border-color: rgba(74, 222, 128, 0.6); }
+    .btn-warm { background: rgba(194, 65, 12, 0.5); border-color: rgba(251, 146, 60, 0.65); }
+    .btn-amber { background: rgba(161, 98, 7, 0.5); border-color: rgba(250, 204, 21, 0.65); }
+    .btn-red { background: rgba(185, 28, 28, 0.5); border-color: rgba(248, 113, 113, 0.65); }
 
-    .btn-green {
-      background: rgba(21, 128, 61, 0.52);
-      border-color: rgba(74, 222, 128, 0.6);
-    }
-
-    .btn-warm {
-      background: rgba(194, 65, 12, 0.5);
-      border-color: rgba(251, 146, 60, 0.65);
-    }
-
-    .btn-amber {
-      background: rgba(161, 98, 7, 0.5);
-      border-color: rgba(250, 204, 21, 0.65);
-    }
-
-    .btn-red {
-      background: rgba(185, 28, 28, 0.5);
-      border-color: rgba(248, 113, 113, 0.65);
-    }
-
-    .log {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .stats-grid, .day-columns {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .stat-box, .day-col {
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
       background: var(--panel-2);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-bright);
+      color: #fff;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+    input, textarea {
+      width: 100%;
+      background: #06100a;
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
+      padding: 9px 10px;
+      font-size: 0.88rem;
     }
 
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    textarea { min-height: 74px; margin-top: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .log { margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
 
-    .stat-val {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-top: 3px;
-      color: #ffffff;
-    }
+    .stats-grid, .day-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box, .day-col { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-val { font-size: 1.05rem; font-weight: 800; margin-top: 3px; color: #fff; }
+    .day-col strong { display: block; margin-bottom: 4px; color: var(--accent-bright); }
 
-    .day-col strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--accent-bright);
-    }
-
-    .history-list {
-      display: grid;
-      gap: 6px;
-      max-height: 220px;
-      overflow-y: auto;
-      font-size: 0.84rem;
-    }
-
+    .history-list { display: grid; gap: 6px; max-height: 220px; overflow-y: auto; font-size: 0.84rem; }
     .history-item {
       display: flex;
       justify-content: space-between;
@@ -243,19 +178,6 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 10px;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 74px;
-      margin-top: 8px;
-      background: #06100a;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      font-size: 0.8rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
   </style>
 </head>
@@ -284,7 +206,6 @@
               <stop offset="100%" stop-color="#14100b" />
             </linearGradient>
           </defs>
-
           <rect x="0" y="0" width="600" height="420" fill="url(#skyGrad)" />
           <g fill="#162d1e" opacity="0.9">
             <rect x="42" y="18" width="24" height="270" rx="6" />
@@ -293,17 +214,14 @@
             <rect x="492" y="5" width="22" height="275" rx="5" />
             <rect x="552" y="25" width="26" height="265" rx="6" />
           </g>
-
           <rect x="0" y="268" width="600" height="152" fill="url(#groundGrad)" />
           <path d="M0 278 Q160 264 310 280 T600 274 L600 420 L0 420 Z" fill="#241c13" />
-
           <g fill="#1b1f1d" stroke="#39423d" stroke-width="2">
             <ellipse cx="132" cy="245" rx="28" ry="11" />
             <ellipse cx="132" cy="233" rx="28" ry="11" />
             <ellipse cx="132" cy="221" rx="28" ry="11" />
             <ellipse cx="82" cy="264" rx="34" ry="14" />
           </g>
-
           <g stroke="#2a1b10" stroke-width="2.5">
             <polygon points="188,334 218,225 234,228 205,334" fill="#5b3d24" />
             <rect x="214" y="148" width="176" height="28" rx="3" fill="#7a5230" />
@@ -312,14 +230,12 @@
             <rect x="214" y="244" width="176" height="28" rx="3" fill="#664326" />
             <rect x="214" y="276" width="176" height="28" rx="3" fill="#734c2c" />
           </g>
-
           <g id="splatterGroup" fill="#4d2c14" opacity="0.9">
             <circle cx="294" cy="214" r="14" />
             <circle cx="308" cy="226" r="7" />
             <circle cx="282" cy="232" r="6" />
             <circle cx="332" cy="252" r="11" />
           </g>
-
           <g stroke="#101812" stroke-width="3" stroke-linejoin="round">
             <path id="gearLegs" d="M412 268 L392 346 L422 348 L442 294 L468 348 L498 344 L474 265 Z" fill="#3a332a" />
             <path id="gearTorso" d="M398 176 L496 176 L508 272 L392 272 Z" fill="#465836" />
@@ -337,14 +253,9 @@
             <rect id="sideHolster" x="498" y="246" width="18" height="26" rx="3" fill="#292524" opacity="0" />
             <rect id="hpaTank" x="488" y="218" width="68" height="16" rx="7" fill="#374151" />
           </g>
-
           <rect id="stampFrame" x="280" y="346" width="304" height="54" rx="8" fill="#09110c" stroke="#4ade80" stroke-width="2" />
-          <text id="stampTitle" x="432" y="372" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800" font-family="system-ui, sans-serif">
-            LEVEL 1: FELD-NEULING
-          </text>
-          <text id="stampSub" x="432" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">
-            START-MARKIERER · STUFE 1
-          </text>
+          <text id="stampTitle" x="432" y="372" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800" font-family="system-ui, sans-serif">LEVEL 1: FELD-NEULING</text>
+          <text id="stampSub" x="432" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">START-MARKIERER · STUFE 1</text>
         </svg>
       </div>
 
@@ -381,20 +292,32 @@
     </section>
 
     <section class="card">
+      <h2 class="section-title">Eigene Menüs &amp; Beilagen</h2>
+      <div class="sub">Beilagen antippen und dann ein eigenes Menü buchen:</div>
+      <div class="chips" id="sideChips"></div>
+      <div class="grid-3" id="customMenuButtons"></div>
+
+      <div class="btn-row">
+        <input id="newMenuName" placeholder="Neues Menü (z. B. Schnitzel)" />
+        <input id="newMenuKcal" type="number" placeholder="kcal" />
+        <input id="newMenuXp" type="number" placeholder="XP (z. B. 30)" />
+        <button class="btn-green" id="addMenuBtn">+ Menü speichern</button>
+      </div>
+
+      <div class="btn-row">
+        <input id="newSideName" placeholder="Neue Beilage (z. B. Pommes)" />
+        <input id="newSideKcal" type="number" placeholder="kcal" />
+        <input id="newSideXp" type="number" placeholder="XP" />
+        <button id="addSideBtn">+ Beilage</button>
+      </div>
+    </section>
+
+    <section class="card">
       <h2 class="section-title">XP-Übersicht</h2>
       <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">Wochen-XP</div>
-          <div class="stat-val" id="weekXp">0 XP</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Monats-XP</div>
-          <div class="stat-val" id="monthXp">0 XP</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Gesamt-XP</div>
-          <div class="stat-val" id="totalXp">0 XP</div>
-        </div>
+        <div class="stat-box"><div class="stat-label">Wochen-XP</div><div class="stat-val" id="weekXp">0 XP</div></div>
+        <div class="stat-box"><div class="stat-label">Monats-XP</div><div class="stat-val" id="monthXp">0 XP</div></div>
+        <div class="stat-box"><div class="stat-label">Gesamt-XP</div><div class="stat-val" id="totalXp">0 XP</div></div>
       </div>
     </section>
 
@@ -445,57 +368,20 @@
     ];
 
     const STAGES = [
-      {
-        min: 1, name: "Feld-Neuling", stamp: "Start-Markierer",
-        flavor: "Kurze Hose, Leih-Maske, erste Schritte",
-        skyTop: "#22422b", skyBot: "#0f1f14", torso: "#465836", legs: "#3a332a",
-        carrier: "#2c3329", marker: "#1c211e", splatter: "#4d2c14", border: "#4ade80",
-        cam: 0, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1
-      },
-      {
-        min: 11, name: "Tippmann A5", stamp: "Hopper- & Cam-Stempel",
-        flavor: "Solider Feld-Einstieg mit Cam auf der Maske",
-        skyTop: "#26472e", skyBot: "#112416", torso: "#4d6336", legs: "#383529",
-        carrier: "#2f3b28", marker: "#1e2420", splatter: "#5c3718", border: "#86efac",
-        cam: 1, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1
-      },
-      {
-        min: 26, name: "Etha 1 & Fre…", stamp: "Rot-Akzent-Stempel",
-        flavor: "Tempo an der Deckung mit rotem Setup",
-        skyTop: "#331c1e", skyBot: "#140c0d", torso: "#27272a", legs: "#18181b",
-        carrier: "#7f1d1d", marker: "#991b1b", splatter: "#dc2626", border: "#f87171",
-        cam: 1, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1
-      },
-      {
-        min: 46, name: "MagFed & Üb…", stamp: "Magazin-Wechsel",
-        flavor: "Umstieg auf MagFed-Disziplin im Wald",
-        skyTop: "#263d2d", skyBot: "#101a13", torso: "#5c6642", legs: "#464d36",
-        carrier: "#363d2b", marker: "#1f2421", splatter: "#57391c", border: "#facc15",
-        cam: 1, hopper: 0, mag: 1, optic: 0, holster: 0, tank: 0.4
-      },
-      {
-        min: 71, name: "MultiCam & …", stamp: "Optik- & Holster-Stempel",
-        flavor: "MultiCam-Linie mit Optik und Seitenwaffe",
-        skyTop: "#2c3d28", skyBot: "#131b11", torso: "#787153", legs: "#5c5742",
-        carrier: "#444030", marker: "#27272a", splatter: "#6b4423", border: "#38bdf8",
-        cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35
-      },
-      {
-        min: 91, name: "Endstufe (91–100)", stamp: "Taktik-Siegel",
-        flavor: "Volles MultiCam-Finale auf dem Feld",
-        skyTop: "#3b321b", skyBot: "#14110a", torso: "#857a55", legs: "#59523b",
-        carrier: "#3f3a29", marker: "#1c1917", splatter: "#eab308", border: "#facc15",
-        cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35
-      }
+      { min: 1, name: "Feld-Neuling", stamp: "Start-Markierer", flavor: "Kurze Hose, Leih-Maske, erste Schritte", skyTop: "#22422b", skyBot: "#0f1f14", torso: "#465836", legs: "#3a332a", carrier: "#2c3329", marker: "#1c211e", splatter: "#4d2c14", border: "#4ade80", cam: 0, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1 },
+      { min: 11, name: "Tippmann A5", stamp: "Hopper- & Cam-Stempel", flavor: "Solider Feld-Einstieg mit Cam auf der Maske", skyTop: "#26472e", skyBot: "#112416", torso: "#4d6336", legs: "#383529", carrier: "#2f3b28", marker: "#1e2420", splatter: "#5c3718", border: "#86efac", cam: 1, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1 },
+      { min: 26, name: "Etha 1 & Fre…", stamp: "Rot-Akzent-Stempel", flavor: "Tempo an der Deckung mit rotem Setup", skyTop: "#331c1e", skyBot: "#140c0d", torso: "#27272a", legs: "#18181b", carrier: "#7f1d1d", marker: "#991b1b", splatter: "#dc2626", border: "#f87171", cam: 1, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1 },
+      { min: 46, name: "MagFed & Üb…", stamp: "Magazin-Wechsel", flavor: "Umstieg auf MagFed-Disziplin im Wald", skyTop: "#263d2d", skyBot: "#101a13", torso: "#5c6642", legs: "#464d36", carrier: "#363d2b", marker: "#1f2421", splatter: "#57391c", border: "#facc15", cam: 1, hopper: 0, mag: 1, optic: 0, holster: 0, tank: 0.4 },
+      { min: 71, name: "MultiCam & …", stamp: "Optik- & Holster-Stempel", flavor: "MultiCam-Linie mit Optik und Seitenwaffe", skyTop: "#2c3d28", skyBot: "#131b11", torso: "#787153", legs: "#5c5742", carrier: "#444030", marker: "#27272a", splatter: "#6b4423", border: "#38bdf8", cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35 },
+      { min: 91, name: "Endstufe (91–100)", stamp: "Taktik-Siegel", flavor: "Volles MultiCam-Finale auf dem Feld", skyTop: "#3b321b", skyBot: "#14110a", torso: "#857a55", legs: "#59523b", carrier: "#3f3a29", marker: "#1c1917", splatter: "#eab308", border: "#facc15", cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35 }
     ];
+
+    let selectedSides = new Set();
 
     function dayKey(date = new Date()) {
       const d = new Date(date);
       if (d.getHours() < 6) d.setDate(d.getDate() - 1);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function loadState() {
@@ -506,30 +392,37 @@
             xp: raw.xp || 0,
             kcalByDay: raw.kcalByDay || {},
             lastDeduct: raw.lastDeduct || 0,
-            history: Array.isArray(raw.history) ? raw.history : []
+            history: Array.isArray(raw.history) ? raw.history : [],
+            customMenus: Array.isArray(raw.customMenus) ? raw.customMenus : [{ label: "Haus-Menü", kcal: 550, xp: 30 }],
+            customSides: Array.isArray(raw.customSides) ? raw.customSides : [
+              { label: "Salat", kcal: 90, xp: 15 },
+              { label: "Reis", kcal: 180, xp: 10 }
+            ]
           };
         }
       } catch (_) {}
-      return { xp: 0, kcalByDay: {}, lastDeduct: 0, history: [] };
+      return {
+        xp: 0,
+        kcalByDay: {},
+        lastDeduct: 0,
+        history: [],
+        customMenus: [{ label: "Haus-Menü", kcal: 550, xp: 30 }],
+        customSides: [
+          { label: "Salat", kcal: 90, xp: 15 },
+          { label: "Reis", kcal: 180, xp: 10 }
+        ]
+      };
     }
 
     let state = loadState();
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     function getLevelInfo(xp) {
       const level = Math.min(100, Math.floor(xp / 120) + 1);
-      const toNext = level >= 100 ? 0 : 120 - (xp % 120);
-      return { level, toNext };
+      return { level, toNext: level >= 100 ? 0 : 120 - (xp % 120) };
     }
-
     function getStage(level) {
       let current = STAGES[0];
-      for (const s of STAGES) {
-        if (level >= s.min) current = s;
-      }
+      for (const s of STAGES) if (level >= s.min) current = s;
       return current;
     }
 
@@ -542,29 +435,41 @@
       document.getElementById("markerBody").setAttribute("fill", stage.marker);
       document.getElementById("splatterGroup").setAttribute("fill", stage.splatter);
       document.getElementById("stampFrame").setAttribute("stroke", stage.border);
-
       document.getElementById("maskCam").setAttribute("opacity", String(stage.cam));
       document.getElementById("hopperGroup").setAttribute("opacity", String(stage.hopper));
       document.getElementById("magFedMag").setAttribute("opacity", String(stage.mag));
       document.getElementById("opticScope").setAttribute("opacity", String(stage.optic));
       document.getElementById("sideHolster").setAttribute("opacity", String(stage.holster));
       document.getElementById("hpaTank").setAttribute("opacity", String(stage.tank));
-
       document.getElementById("stampTitle").textContent = `LEVEL ${level}: ${stage.name.toUpperCase()}`;
       document.getElementById("stampSub").textContent = `${stage.stamp.toUpperCase()} · STUFE ${level}`;
     }
 
-    function addItem(item) {
+    function addItem(item, withSides = false) {
       const key = dayKey();
+      let totalKcal = item.kcal;
+      let totalXp = item.xp;
+      let title = item.label;
+
+      if (withSides && selectedSides.size > 0) {
+        const sides = [...selectedSides].map((i) => state.customSides[i]).filter(Boolean);
+        if (sides.length) {
+          totalKcal += sides.reduce((a, b) => a + b.kcal, 0);
+          totalXp += sides.reduce((a, b) => a + b.xp, 0);
+          title += " + " + sides.map((s) => s.label).join(", ");
+        }
+        selectedSides.clear();
+      }
+
       state.history.unshift({
         time: new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }),
         day: key,
-        label: item.label,
-        kcal: item.kcal,
-        xp: item.xp
+        label: title,
+        kcal: totalKcal,
+        xp: totalXp
       });
-      state.kcalByDay[key] = (state.kcalByDay[key] || 0) + item.kcal;
-      state.xp += item.xp;
+      state.kcalByDay[key] = (state.kcalByDay[key] || 0) + totalKcal;
+      state.xp += totalXp;
       state.lastDeduct = 0;
       saveState();
       render();
@@ -588,16 +493,33 @@
       render();
     }
 
-    function renderButtonGroup(targetId, items) {
+    function renderButtonGroup(targetId, items, withSides = false) {
       const box = document.getElementById(targetId);
       box.innerHTML = "";
       items.forEach((item) => {
         const btn = document.createElement("button");
-        btn.className = item.cls;
+        btn.className = item.cls || "btn-warm";
         btn.textContent = item.label;
-        btn.addEventListener("click", () => addItem(item));
+        btn.addEventListener("click", () => addItem(item, withSides));
         box.appendChild(btn);
       });
+    }
+
+    function renderSidesAndMenus() {
+      const chips = document.getElementById("sideChips");
+      chips.innerHTML = "";
+      state.customSides.forEach((s, i) => {
+        const el = document.createElement("div");
+        el.className = "chip" + (selectedSides.has(i) ? " active" : "");
+        el.textContent = `${s.label} (+${s.kcal})`;
+        el.addEventListener("click", () => {
+          if (selectedSides.has(i)) selectedSides.delete(i);
+          else selectedSides.add(i);
+          renderSidesAndMenus();
+        });
+        chips.appendChild(el);
+      });
+      renderButtonGroup("customMenuButtons", state.customMenus, true);
     }
 
     function renderCountdown() {
@@ -606,23 +528,19 @@
       target.setHours(6, 0, 0, 0);
       if (now >= target) target.setDate(target.getDate() + 1);
       const diffMin = Math.max(0, Math.round((target - now) / 60000));
-      const h = String(Math.floor(diffMin / 60)).padStart(2, "0");
-      const m = String(diffMin % 60).padStart(2, "0");
-      document.getElementById("resetCountdown").textContent = `Reset 06:00 Uhr: ${h}:${m} h`;
+      document.getElementById("resetCountdown").textContent =
+        `Reset 06:00 Uhr: ${String(Math.floor(diffMin / 60)).padStart(2, "0")}:${String(diffMin % 60).padStart(2, "0")} h`;
     }
 
     function renderStats() {
       const now = new Date();
       const weekAgo = new Date(now.getTime() - 7 * 86400000);
       const monthPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-
-      let weekXp = 0;
-      let monthXp = 0;
+      let weekXp = 0, monthXp = 0;
       for (const h of state.history) {
         if (h.day && h.day.startsWith(monthPrefix)) monthXp += h.xp || 0;
         if (h.day && new Date(h.day + "T06:00:00") >= weekAgo) weekXp += h.xp || 0;
       }
-
       document.getElementById("weekXp").textContent = `${weekXp} XP`;
       document.getElementById("monthXp").textContent = `${monthXp} XP`;
       document.getElementById("totalXp").textContent = `${state.xp} XP`;
@@ -637,8 +555,7 @@
         d.setDate(d.getDate() - i);
         const key = dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0));
         const kcal = state.kcalByDay[key] || 0;
-        const xp = state.history.filter((h) => h.day === key).reduce((sum, h) => sum + (h.xp || 0), 0);
-
+        const xp = state.history.filter((h) => h.day === key).reduce((s, h) => s + (h.xp || 0), 0);
         const col = document.createElement("div");
         col.className = "day-col";
         col.innerHTML = `<strong>${i === 0 ? "Heute" : key.slice(5)}</strong><div>${kcal} kcal</div><div class="sub">${xp} XP</div>`;
@@ -671,7 +588,6 @@
       document.getElementById("xpNextText").textContent =
         level >= 100 ? "Maximalstufe erreicht" : `Noch ${toNext} XP bis Level ${level + 1}`;
       document.getElementById("lastDeductText").textContent = `Letzter Abzug: ${state.lastDeduct} XP`;
-
       document.getElementById("stageName").textContent = `Stufe: ${stage.name}`;
       document.getElementById("flavorLine").textContent = stage.flavor;
       document.getElementById("stampLine").textContent = `Tuning-Stempel: ${stage.stamp}`;
@@ -685,20 +601,45 @@
       document.getElementById("kcalText").textContent = `${todayKcal} / ${DAILY_GOAL} kcal`;
       const free = DAILY_GOAL - todayKcal;
       document.getElementById("trendText").textContent =
-        free >= 0
-          ? `Tages-Tendenz: Bonus-Puffer (${free} kcal frei)`
-          : `Tages-Tendenz: Über Puffer (${Math.abs(free)} kcal drüber)`;
+        free >= 0 ? `Tages-Tendenz: Bonus-Puffer (${free} kcal frei)` : `Tages-Tendenz: Über Puffer (${Math.abs(free)} kcal drüber)`;
 
       const last = state.history[0];
       document.getElementById("lastEntry").textContent = last
         ? `Letzter Klick: ${last.label} (+${last.kcal} kcal, +${last.xp} XP)`
         : "Noch kein Eintrag heute.";
 
+      renderSidesAndMenus();
       renderStats();
       renderThreeDays();
       renderHistory();
       renderCountdown();
     }
+
+    document.getElementById("addMenuBtn").addEventListener("click", () => {
+      const label = document.getElementById("newMenuName").value.trim();
+      const kcal = Number(document.getElementById("newMenuKcal").value) || 0;
+      const xp = Number(document.getElementById("newMenuXp").value) || 20;
+      if (!label) return;
+      state.customMenus.push({ label, kcal, xp, cls: "btn-warm" });
+      document.getElementById("newMenuName").value = "";
+      document.getElementById("newMenuKcal").value = "";
+      document.getElementById("newMenuXp").value = "";
+      saveState();
+      render();
+    });
+
+    document.getElementById("addSideBtn").addEventListener("click", () => {
+      const label = document.getElementById("newSideName").value.trim();
+      const kcal = Number(document.getElementById("newSideKcal").value) || 0;
+      const xp = Number(document.getElementById("newSideXp").value) || 10;
+      if (!label) return;
+      state.customSides.push({ label, kcal, xp });
+      document.getElementById("newSideName").value = "";
+      document.getElementById("newSideKcal").value = "";
+      document.getElementById("newSideXp").value = "";
+      saveState();
+      render();
+    });
 
     document.getElementById("undoBtn").addEventListener("click", undoLast);
     document.getElementById("resetDayBtn").addEventListener("click", resetDay);
@@ -722,7 +663,9 @@
             xp: parsed.xp || 0,
             kcalByDay: parsed.kcalByDay || {},
             lastDeduct: parsed.lastDeduct || 0,
-            history: Array.isArray(parsed.history) ? parsed.history : []
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            customMenus: Array.isArray(parsed.customMenus) ? parsed.customMenus : state.customMenus,
+            customSides: Array.isArray(parsed.customSides) ? parsed.customSides : state.customSides
           };
           saveState();
           render();
@@ -733,11 +676,10 @@
       }
     });
 
-    renderButtonGroup("coldButtons", COLD_ITEMS);
-    renderButtonGroup("warmButtons", WARM_ITEMS);
+    renderButtonGroup("coldButtons", COLD_ITEMS, false);
+    renderButtonGroup("warmButtons", WARM_ITEMS, false);
     render();
     setInterval(renderCountdown, 30000);
   </script>
 </body>
 </html>
-
