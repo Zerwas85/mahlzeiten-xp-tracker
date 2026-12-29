@@ -12,7 +12,6 @@
       --border: #2c3856;
       --green: #22c55e;
       --yellow: #facc15;
-      --orange: #fb923c;
       --red: #ef4444;
       --cyan: #22d3ee;
       --text: #f8fafc;
@@ -54,10 +53,7 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
-    .card-glow {
-      border: 2px solid #22d3ee;
-      animation: borderGlow 6s linear infinite;
-    }
+    .card-glow { border: 2px solid #22d3ee; animation: borderGlow 6s linear infinite; }
 
     .top-row {
       display: flex;
@@ -68,7 +64,7 @@
       flex-wrap: wrap;
     }
 
-    .level-title { font-size: 1.18rem; font-weight: 800; color: #ffffff; }
+    .level-title { font-size: 1.18rem; font-weight: 800; color: #fff; }
     .sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
 
     .rank-badge {
@@ -90,7 +86,6 @@
 
     .stamp-box svg { display: block; width: 100%; height: auto; }
 
-    /* 2000 kcal Balken */
     .kcal-head {
       display: flex;
       justify-content: space-between;
@@ -124,9 +119,7 @@
       align-items: start;
     }
 
-    @media (max-width: 740px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 740px) { .main-grid { grid-template-columns: 1fr; } }
 
     details.acc {
       background: var(--panel);
@@ -165,10 +158,8 @@
     }
 
     button:active { transform: scale(0.98); }
-    .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #16a34a);
-      border-color: #38bdf8;
-    }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #16a34a); border-color: #38bdf8; }
+    .btn-accent { background: #1e2a47; border-color: #38bdf8; }
 
     .chip {
       position: relative;
@@ -222,12 +213,29 @@
     input[type="text"] { flex: 1; min-width: 140px; }
     textarea { width: 100%; min-height: 76px; margin-top: 8px; font-family: ui-monospace, monospace; }
 
-    .summary-box {
-      position: sticky;
-      top: 12px;
+    .builder-box {
+      background: #0b101d;
+      border: 1px dashed #38bdf8;
+      border-radius: 12px;
+      padding: 12px;
       display: grid;
-      gap: 10px;
+      gap: 8px;
     }
+
+    .menu-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel-2);
+      border: 1px solid #3b4b70;
+      border-radius: 10px;
+      padding: 9px 11px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-box { position: sticky; top: 12px; display: grid; gap: 10px; }
 
     .pill-line {
       display: flex;
@@ -354,7 +362,7 @@
       </div>
       <div class="row" style="justify-content:space-between;margin-top:10px">
         <div class="sub" id="lastDeductText">Letzter Abzug: 0 kcal</div>
-        <button id="resetDayBtn">Tages-Reset (2000 kcal)</button>
+        <div class="sub">Automatischer Reset: täglich 06:00 Uhr</div>
       </div>
     </section>
 
@@ -364,10 +372,6 @@
           <summary><span>Brot &amp; Co.</span><span class="sub" style="margin:0">3s halten = löschen</span></summary>
           <div class="acc-body">
             <div id="breadChips" class="row"></div>
-            <div class="avg-badge" id="breadAvgBadge">
-              <span class="dot dot-green" id="breadAvgDot"></span>
-              <span id="breadAvgText">Mischkalkulation: –</span>
-            </div>
             <div class="row">
               <button class="btn-primary" id="bookBreadBtn">Brot-Runde abziehen</button>
               <button id="clearBreadBtn">Auswahl leeren</button>
@@ -389,20 +393,29 @@
           <div class="acc-body">
             <div id="warmChips" class="row"></div>
             <div class="row">
+              <button class="btn-accent" id="toggleBuilderBtn">Menü zusammenstellen</button>
               <select id="warmSize">
                 <option value="0.75">Wenig (≤ 100 g)</option>
                 <option value="1" selected>Mittel (≤ 200 g)</option>
                 <option value="1.4">Viel (&gt; 200 g)</option>
               </select>
-              <div class="avg-badge" id="warmAvgBadge">
-                <span class="dot dot-green" id="warmAvgDot"></span>
-                <span id="warmAvgText">Mischkalkulation: –</span>
+            </div>
+
+            <div class="builder-box" id="builderBox" style="display:none">
+              <div class="sub" id="builderSelectedText">Zutaten aus der Liste oben antippen…</div>
+              <div class="avg-badge">
+                <span class="dot dot-green" id="builderColorDot"></span>
+                <span id="builderColorText">Berechnete Farbe: –</span>
+              </div>
+              <div class="row">
+                <input id="menuNameInput" type="text" placeholder="Menü-Name (z. B. Kassler mit Kartoffeln)" />
+                <button class="btn-primary" id="saveMenuBtn">Menü speichern</button>
+                <button id="cancelEditMenuBtn" style="display:none">Abbrechen</button>
               </div>
             </div>
-            <div class="row">
-              <button class="btn-primary" id="bookWarmBtn">Warmes Essen abziehen</button>
-              <button id="clearWarmBtn">Auswahl leeren</button>
-            </div>
+
+            <div id="savedMenusList" style="display:grid;gap:6px"></div>
+
             <div class="row">
               <input id="newWarmName" type="text" placeholder="Neue Zutat (z. B. Kartoffeln, Kassler)" />
               <select id="newWarmColor">
@@ -410,7 +423,7 @@
                 <option value="yellow">Gelb</option>
                 <option value="red">Rot</option>
               </select>
-              <button id="addWarmBtn">+ Hinzufügen</button>
+              <button id="addWarmBtn">+ Zutat</button>
             </div>
           </div>
         </details>
@@ -421,7 +434,7 @@
           Zusammenfassung
         </h2>
         <div id="summaryList" style="display:grid;gap:6px"></div>
-        <div class="sub">Tipp: Einträge 3 Sek. gedrückt halten zum Löschen.</div>
+        <div class="sub">Tipp: Einträge &amp; Menüs 3 Sek. gedrückt halten zum Löschen.</div>
       </aside>
     </div>
 
@@ -437,12 +450,11 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v5";
+    const KEY = "zerwas_tracker_v6";
     const DAILY_LIMIT = 2000;
     const COLOR_SCORE = { green: 1, yellow: 2, red: 3 };
     const BREAD_DEDUCT = { green: 150, yellow: 260, red: 380 };
     const WARM_DEDUCT = { green: 350, yellow: 550, red: 800 };
-    const COLOR_NAME = { green: "Grün", yellow: "Gelb", red: "Rot" };
 
     const STAGES = [
       { min: 1, name: "Feld-Neuling", stamp: "Start-Markierer", rank: "Gefreiter", chevrons: 1, skyTop: "#22422b", skyBot: "#0f1f14", torso: "#465836", legs: "#3a332a", carrier: "#2c3329", marker: "#1c211e", splatter: "#4d2c14", border: "#4ade80", cam: 0, hopper: 1, mag: 0, optic: 0, holster: 0, tank: 1 },
@@ -453,8 +465,15 @@
       { min: 91, name: "Endstufe", stamp: "Taktik-Siegel", rank: "Hauptfeldwebel", chevrons: 6, skyTop: "#3b321b", skyBot: "#14110a", torso: "#857a55", legs: "#59523b", carrier: "#3f3a29", marker: "#1c1917", splatter: "#eab308", border: "#facc15", cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35 }
     ];
 
+    function resetDayKey(now = new Date()) {
+      const d = new Date(now);
+      if (d.getHours() < 6) d.setDate(d.getDate() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
     function defaultState() {
       return {
+        lastResetDay: resetDayKey(),
         usedKcal: 0,
         lastDeduct: 0,
         totalLogged: 0,
@@ -469,6 +488,9 @@
           { name: "Rotkohl", color: "green" },
           { name: "Soße", color: "yellow" },
           { name: "Kassler", color: "red" }
+        ],
+        savedMenus: [
+          { name: "Kassler mit Kartoffeln", items: ["Kartoffeln", "Rotkohl", "Soße", "Kassler"], color: "yellow" }
         ],
         selectedBread: [],
         selectedWarm: [],
@@ -485,7 +507,21 @@
     }
 
     let state = loadState();
+    let builderOpen = false;
+    let editingMenuIndex = null;
+
     function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+    function checkAutoReset() {
+      const currentKey = resetDayKey();
+      if (state.lastResetDay !== currentKey) {
+        state.lastResetDay = currentKey;
+        state.usedKcal = 0;
+        state.lastDeduct = 0;
+        state.counts = {};
+        save();
+      }
+    }
 
     function attachLongPress(el, onTap, onLongPress) {
       let timer = null;
@@ -512,17 +548,15 @@
       el.addEventListener("pointercancel", cancel);
     }
 
-    function calcMix(items, deductMap) {
-      if (!items.length) return { color: "green", label: "–", deduct: 0 };
+    function calcColor(items) {
+      if (!items.length) return "green";
       const avg = items.reduce((s, x) => s + COLOR_SCORE[x.color], 0) / items.length;
-      const color = avg <= 1.6 ? "green" : avg <= 2.35 ? "yellow" : "red";
-      return { color, label: COLOR_NAME[color], deduct: deductMap[color] };
+      if (avg <= 1.6) return "green";
+      if (avg <= 2.35) return "yellow";
+      return "red";
     }
 
-    function getLevel(totalLogged) {
-      return Math.min(100, Math.floor(totalLogged / 2) + 1);
-    }
-
+    function getLevel(totalLogged) { return Math.min(100, Math.floor(totalLogged / 2) + 1); }
     function getStage(level) {
       let s = STAGES[0];
       for (const item of STAGES) if (level >= item.min) s = item;
@@ -545,16 +579,9 @@
       const pct = Math.max(0, Math.min(100, (remain / DAILY_LIMIT) * 100));
       const fill = document.getElementById("kcalBarFill");
       fill.style.width = `${pct}%`;
-
-      if (remain <= 0) {
-        fill.style.background = "linear-gradient(90deg, #dc2626, #ef4444)";
-      } else if (pct < 25) {
-        fill.style.background = "linear-gradient(90deg, #ea580c, #ef4444)";
-      } else if (pct < 55) {
-        fill.style.background = "linear-gradient(90deg, #eab308, #fb923c)";
-      } else {
-        fill.style.background = "linear-gradient(90deg, #16a34a, #4ade80)";
-      }
+      if (remain <= 0 || pct < 25) fill.style.background = "linear-gradient(90deg, #ea580c, #ef4444)";
+      else if (pct < 55) fill.style.background = "linear-gradient(90deg, #eab308, #fb923c)";
+      else fill.style.background = "linear-gradient(90deg, #16a34a, #4ade80)";
 
       document.getElementById("kcalRemainText").textContent =
         remain >= 0 ? `${remain} kcal übrig` : `${Math.abs(remain)} kcal über 2000`;
@@ -589,49 +616,134 @@
       document.getElementById("stampSub").textContent = `${stage.stamp.toUpperCase()} · ${stage.rank.toUpperCase()}`;
     }
 
-    function renderChips(boxId, items, selectedArr, mixDotId, mixTextId, isBread, deductMap) {
-      const box = document.getElementById(boxId);
+    function renderBreadChips() {
+      const box = document.getElementById("breadChips");
       box.innerHTML = "";
-      items.forEach((item, idx) => {
+      state.breadItems.forEach((item, idx) => {
         const chip = document.createElement("div");
-        chip.className = "chip" + (selectedArr.includes(idx) ? " active" : "");
+        chip.className = "chip" + (state.selectedBread.includes(idx) ? " active" : "");
         chip.innerHTML = `<span class="dot dot-${item.color}"></span>${item.name}`;
         attachLongPress(
           chip,
           () => {
-            if (selectedArr.includes(idx)) {
-              if (isBread) state.selectedBread = selectedArr.filter((i) => i !== idx);
-              else state.selectedWarm = selectedArr.filter((i) => i !== idx);
-            } else {
-              selectedArr.push(idx);
-            }
-            renderAll();
+            if (state.selectedBread.includes(idx)) state.selectedBread = state.selectedBread.filter((i) => i !== idx);
+            else state.selectedBread.push(idx);
+            renderBreadChips();
           },
           () => {
             if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
-              items.splice(idx, 1);
+              state.breadItems.splice(idx, 1);
               state.selectedBread = [];
-              state.selectedWarm = [];
               save();
-              renderAll();
+              renderBreadChips();
             }
           }
         );
         box.appendChild(chip);
       });
-
-      const chosen = selectedArr.map((i) => items[i]).filter(Boolean);
-      const mix = calcMix(chosen, deductMap);
-      document.getElementById(mixDotId).className = `dot dot-${mix.color}`;
-      document.getElementById(mixTextId).textContent =
-        chosen.length ? `Mischkalkulation: ${mix.label} (-${mix.deduct} kcal)` : "Mischkalkulation: –";
     }
 
-    function bumpCounts(labels) {
-      labels.forEach((lbl) => {
-        state.counts[lbl] = (state.counts[lbl] || 0) + 1;
+    function renderWarmChips() {
+      const box = document.getElementById("warmChips");
+      box.innerHTML = "";
+      state.warmItems.forEach((item, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "chip" + (state.selectedWarm.includes(idx) ? " active" : "");
+        chip.innerHTML = `<span class="dot dot-${item.color}"></span>${item.name}`;
+        attachLongPress(
+          chip,
+          () => {
+            if (state.selectedWarm.includes(idx)) state.selectedWarm = state.selectedWarm.filter((i) => i !== idx);
+            else state.selectedWarm.push(idx);
+            renderWarmChips();
+            renderBuilderPreview();
+          },
+          () => {
+            if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
+              state.warmItems.splice(idx, 1);
+              state.selectedWarm = [];
+              save();
+              renderWarmChips();
+              renderBuilderPreview();
+            }
+          }
+        );
+        box.appendChild(chip);
       });
     }
+
+    function renderBuilderPreview() {
+      document.getElementById("builderBox").style.display = builderOpen ? "grid" : "none";
+      const chosen = state.selectedWarm.map((i) => state.warmItems[i]).filter(Boolean);
+      document.getElementById("builderSelectedText").textContent =
+        chosen.length ? `Gewählt: ${chosen.map((x) => x.name).join(" + ")}` : "Zutaten aus der Liste oben antippen…";
+      const color = calcColor(chosen);
+      document.getElementById("builderColorDot").className = `dot dot-${color}`;
+      const label = color === "green" ? "Grün" : color === "yellow" ? "Gelb" : "Rot";
+      document.getElementById("builderColorText").textContent = chosen.length ? `Berechnete Farbe: ${label}` : "Berechnete Farbe: –";
+      document.getElementById("cancelEditMenuBtn").style.display = editingMenuIndex !== null ? "inline-block" : "none";
+    }
+
+    function renderSavedMenus() {
+      const box = document.getElementById("savedMenusList");
+      if (!state.savedMenus.length) {
+        box.innerHTML = '<div class="sub">Noch keine gespeicherten Menüs.</div>';
+        return;
+      }
+      box.innerHTML = "";
+      state.savedMenus.forEach((m, idx) => {
+        const row = document.createElement("div");
+        row.className = "menu-card hold-row";
+        row.innerHTML = `
+          <div>
+            <div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong></div>
+            <div class="sub">${m.items.join(" + ")}</div>
+          </div>
+          <div class="row" style="margin:0">
+            <button class="btn-primary" style="padding:7px 10px;font-size:0.82rem" onclick="bookSavedMenu(${idx})">Essen</button>
+            <button style="padding:7px 10px;font-size:0.82rem" onclick="editSavedMenu(${idx})">Ändern</button>
+          </div>`;
+        attachLongPress(
+          row,
+          () => {},
+          () => {
+            if (confirm(`Möchtest du das Menü „${m.name}“ löschen?`)) {
+              state.savedMenus.splice(idx, 1);
+              save();
+              renderSavedMenus();
+            }
+          }
+        );
+        box.appendChild(row);
+      });
+    }
+
+    window.editSavedMenu = (idx) => {
+      const m = state.savedMenus[idx];
+      if (!m) return;
+      builderOpen = true;
+      editingMenuIndex = idx;
+      document.getElementById("menuNameInput").value = m.name;
+      state.selectedWarm = m.items
+        .map((name) => state.warmItems.findIndex((w) => w.name === name))
+        .filter((i) => i >= 0);
+      renderWarmChips();
+      renderBuilderPreview();
+    };
+
+    window.bookSavedMenu = (idx) => {
+      const m = state.savedMenus[idx];
+      if (!m) return;
+      if (!confirm(`Hast du „${m.name}“ wirklich gegessen?`)) return;
+      const factor = Number(document.getElementById("warmSize").value) || 1;
+      const deduct = Math.round(WARM_DEDUCT[m.color] * factor);
+      state.usedKcal += deduct;
+      state.lastDeduct = deduct;
+      state.totalLogged += 1;
+      state.counts[m.name] = (state.counts[m.name] || 0) + 1;
+      save();
+      renderAll();
+    };
 
     function renderSummary() {
       const box = document.getElementById("summaryList");
@@ -661,12 +773,48 @@
     }
 
     function renderAll() {
+      checkAutoReset();
       renderBar();
       renderStage();
-      renderChips("breadChips", state.breadItems, state.selectedBread, "breadAvgDot", "breadAvgText", true, BREAD_DEDUCT);
-      renderChips("warmChips", state.warmItems, state.selectedWarm, "warmAvgDot", "warmAvgText", false, WARM_DEDUCT);
+      renderBreadChips();
+      renderWarmChips();
+      renderBuilderPreview();
+      renderSavedMenus();
       renderSummary();
     }
+
+    document.getElementById("toggleBuilderBtn").onclick = () => {
+      builderOpen = !builderOpen;
+      if (!builderOpen) editingMenuIndex = null;
+      renderBuilderPreview();
+    };
+
+    document.getElementById("cancelEditMenuBtn").onclick = () => {
+      editingMenuIndex = null;
+      document.getElementById("menuNameInput").value = "";
+      state.selectedWarm = [];
+      renderWarmChips();
+      renderBuilderPreview();
+    };
+
+    document.getElementById("saveMenuBtn").onclick = () => {
+      const chosen = state.selectedWarm.map((i) => state.warmItems[i]).filter(Boolean);
+      const name = document.getElementById("menuNameInput").value.trim() || chosen.map((x) => x.name).join(" + ");
+      if (!chosen.length || !name) return;
+      const menuObj = { name, items: chosen.map((x) => x.name), color: calcColor(chosen) };
+      if (editingMenuIndex !== null && state.savedMenus[editingMenuIndex]) {
+        state.savedMenus[editingMenuIndex] = menuObj;
+        editingMenuIndex = null;
+      } else {
+        state.savedMenus.push(menuObj);
+      }
+      document.getElementById("menuNameInput").value = "";
+      state.selectedWarm = [];
+      save();
+      renderWarmChips();
+      renderBuilderPreview();
+      renderSavedMenus();
+    };
 
     document.getElementById("addBreadBtn").onclick = () => {
       const name = document.getElementById("newBreadName").value.trim();
@@ -675,7 +823,7 @@
       state.breadItems.push({ name, color });
       document.getElementById("newBreadName").value = "";
       save();
-      renderAll();
+      renderBreadChips();
     };
 
     document.getElementById("addWarmBtn").onclick = () => {
@@ -685,47 +833,25 @@
       state.warmItems.push({ name, color });
       document.getElementById("newWarmName").value = "";
       save();
-      renderAll();
+      renderWarmChips();
     };
 
     document.getElementById("bookBreadBtn").onclick = () => {
       const chosen = state.selectedBread.map((i) => state.breadItems[i]).filter(Boolean);
       if (!chosen.length) return;
-      const mix = calcMix(chosen, BREAD_DEDUCT);
-      state.usedKcal += mix.deduct;
-      state.lastDeduct = mix.deduct;
+      const color = calcColor(chosen);
+      const deduct = BREAD_DEDUCT[color];
+      state.usedKcal += deduct;
+      state.lastDeduct = deduct;
       state.totalLogged += 1;
-      bumpCounts(chosen.map((x) => x.name));
+      chosen.forEach((x) => { state.counts[x.name] = (state.counts[x.name] || 0) + 1; });
       state.selectedBread = [];
       save();
       renderAll();
     };
 
-    document.getElementById("bookWarmBtn").onclick = () => {
-      const chosen = state.selectedWarm.map((i) => state.warmItems[i]).filter(Boolean);
-      if (!chosen.length) return;
-      const factor = Number(document.getElementById("warmSize").value) || 1;
-      const mix = calcMix(chosen, WARM_DEDUCT);
-      const deduct = Math.round(mix.deduct * factor);
-      state.usedKcal += deduct;
-      state.lastDeduct = deduct;
-      state.totalLogged += 1;
-      bumpCounts(["Warmes Essen"]);
-      state.selectedWarm = [];
-      save();
-      renderAll();
-    };
-
-    document.getElementById("resetDayBtn").onclick = () => {
-      state.usedKcal = 0;
-      state.lastDeduct = 0;
-      state.counts = {};
-      save();
-      renderAll();
-    };
-
-    document.getElementById("clearBreadBtn").onclick = () => { state.selectedBread = []; renderAll(); };
-    document.getElementById("clearWarmBtn").onclick = () => { state.selectedWarm = []; renderAll(); };
+    document.getElementById("clearBreadBtn").onclick = () => { state.selectedBread = []; renderBreadChips(); };
+    document.getElementById("clearWarmBtn").onclick = () => { state.selectedWarm = []; renderWarmChips(); renderBuilderPreview(); };
 
     document.getElementById("saveBackupBtn").onclick = async () => {
       const json = JSON.stringify(state);
@@ -749,6 +875,7 @@
     };
 
     renderAll();
+    setInterval(checkAutoReset, 60000);
   </script>
 </body>
 </html>
