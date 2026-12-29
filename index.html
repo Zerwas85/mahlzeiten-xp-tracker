@@ -192,7 +192,6 @@
 
     button:active { transform: scale(0.96); }
 
-    /* Kräftige Ampel-Buttons */
     .btn-green {
       background: linear-gradient(180deg, rgba(45, 255, 136, 0.26), rgba(18, 92, 52, 0.45));
       border-color: var(--neon-green);
@@ -226,11 +225,6 @@
       color: var(--gold);
       font-weight: 700;
       box-shadow: 0 0 12px rgba(255, 210, 63, 0.25);
-    }
-
-    button.active-pill {
-      outline: 3px solid var(--neon-cyan);
-      box-shadow: 0 0 16px rgba(44, 245, 255, 0.7);
     }
 
     .pill {
@@ -270,6 +264,19 @@
       animation: popIn 0.25s ease;
     }
 
+    .part-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #0d120f;
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+    }
+
     @keyframes popIn {
       from { opacity: 0; transform: translateY(-6px) scale(0.98); }
       to   { opacity: 1; transform: translateY(0) scale(1); }
@@ -296,7 +303,8 @@
         <img id="stageImg" src="level-01-neuling.jpg" alt="Stufen-Bild" />
         <div id="imgFallback" class="img-fallback" style="display:none;">
           Bild nicht gefunden: <strong id="missingFileName">level-01-neuling.jpg</strong><br />
-          <span class="muted">Prüfe im Repo, ob die Datei exakt so heißt (Kleinbuchstaben &amp; .jpg).</span>
+          <span class="muted">Prüfe im Repo, ob die Datei exakt so heißt (Kleinbuchstaben &amp; .jpg).</span><br />
+          <button type="button" id="retryImgBtn" style="margin-top:8px;">Bild neu laden</button>
         </div>
         <div class="milestone">
           <div class="row">
@@ -323,69 +331,128 @@
   </section>
 
   <section class="card">
-    <h2>Brot- &amp; Snack-Baukasten</h2>
-    <div class="grid-3" id="breadBaseRow" style="margin-bottom:8px;">
-      <button type="button" class="btn-green" data-bread="base" data-label="1 Scheibe Brot" data-kcal="120" data-xp="-10" data-color="green">1 Scheibe Brot</button>
-      <button type="button" class="btn-green" data-bread="base" data-label="2 Scheiben Brot" data-kcal="240" data-xp="-20" data-color="green">2 Scheiben Brot</button>
-      <button type="button" class="btn-yellow" data-bread="base" data-label="Brötchen" data-kcal="190" data-xp="-18" data-color="yellow">Brötchen</button>
+    <h2>Brot, Toast &amp; Belag (1-Klick einzeln)</h2>
+    <div class="grid-3" style="margin-bottom:8px;">
+      <button type="button" class="quick-btn btn-green" data-section="bread" data-label="1x Mischbrot" data-kcal="120" data-xp="-10" data-color="green">1x Mischbrot</button>
+      <button type="button" class="quick-btn btn-green" data-section="bread" data-label="1x Toastbrot" data-kcal="95" data-xp="-9" data-color="green">1x Toastbrot</button>
+      <button type="button" class="quick-btn btn-yellow" data-section="bread" data-label="1x Brötchen" data-kcal="190" data-xp="-20" data-color="yellow">1x Brötchen</button>
     </div>
-    <div class="grid-3" id="toppingRow" style="margin-bottom:8px;">
-      <button type="button" class="btn-green" data-topping="Putenbrust" data-kcal="45" data-xp="-5" data-color="green">Putenbrust</button>
-      <button type="button" class="btn-green" data-topping="Frischkäse" data-kcal="60" data-xp="-8" data-color="green">Frischkäse</button>
-      <button type="button" class="btn-yellow" data-topping="Käse" data-kcal="110" data-xp="-18" data-color="yellow">Käse</button>
-      <button type="button" class="btn-yellow" data-topping="Fleischwurst" data-kcal="120" data-xp="-22" data-color="yellow">Fleischwurst</button>
-      <button type="button" class="btn-red" data-topping="Fleischsalat" data-kcal="210" data-xp="-38" data-color="red">Fleischsalat</button>
-      <button type="button" class="btn-red" data-topping="Eiersalat" data-kcal="195" data-xp="-35" data-color="red">Eiersalat</button>
+    <div class="grid-3" style="margin-bottom:8px;">
+      <button type="button" class="quick-btn btn-green" data-section="bread" data-label="Putenbrust" data-kcal="45" data-xp="-6" data-color="green">Putenbrust</button>
+      <button type="button" class="quick-btn btn-green" data-section="bread" data-label="Frischkäse" data-kcal="60" data-xp="-9" data-color="green">Frischkäse</button>
+      <button type="button" class="quick-btn btn-yellow" data-section="bread" data-label="Schinken" data-kcal="55" data-xp="-10" data-color="yellow">Schinken</button>
+      <button type="button" class="quick-btn btn-yellow" data-section="bread" data-label="Käse (Scheibe/Stück)" data-kcal="115" data-xp="-22" data-color="yellow">Käse</button>
+      <button type="button" class="quick-btn btn-red" data-section="bread" data-label="Salami (große Scheiben)" data-kcal="165" data-xp="-34" data-color="red">Salami</button>
+      <button type="button" class="quick-btn btn-red" data-section="bread" data-label="Fleischwurst" data-kcal="125" data-xp="-26" data-color="red">Fleischwurst</button>
+      <button type="button" class="quick-btn btn-red" data-section="bread" data-label="Fleischsalat" data-kcal="210" data-xp="-42" data-color="red">Fleischsalat</button>
+      <button type="button" class="quick-btn btn-red" data-section="bread" data-label="Eiersalat" data-kcal="195" data-xp="-38" data-color="red">Eiersalat</button>
+      <button type="button" class="quick-btn btn-yellow" data-section="bread" data-label="1x Ei" data-kcal="75" data-xp="-12" data-color="yellow">1x Ei</button>
     </div>
-    <div id="customButtonsRow" class="grid-2" style="margin-bottom:8px;"></div>
-    <button class="primary" id="addBreadBtn" type="button" style="width:100%;">Kombi übernehmen</button>
-
-    <details style="margin-top:10px;">
-      <summary>+ Eigenes Essen / Belag speichern</summary>
+    <div id="custom-bread" class="grid-2" style="margin-bottom:8px;"></div>
+    <details>
+      <summary>+ Eigenen Brot-/Belag-Button anlegen</summary>
       <div class="grid-2" style="margin-top:8px;">
-        <input id="customName" type="text" placeholder="z. B. Eiweiß-Shake oder Döner" />
-        <input id="customKcal" type="number" placeholder="kcal (z. B. 350)" />
-        <input id="customXp" type="number" placeholder="XP (z. B. -45)" />
-        <select id="customColor">
+        <input type="text" data-cname="bread" placeholder="Name (z. B. Butterkäse)" />
+        <input type="number" data-ckcal="bread" placeholder="kcal (z. B. 95)" />
+        <input type="number" data-cxp="bread" placeholder="XP (z. B. -18)" />
+        <select data-ccolor="bread">
           <option value="green">Grün (leicht)</option>
-          <option value="yellow" selected>Gelb (mittel)</option>
-          <option value="red">Rot (schwer)</option>
+          <option value="yellow" selected>Gelb (mit Bedacht)</option>
+          <option value="red">Rot (No-Go)</option>
         </select>
       </div>
-      <button id="saveCustomBtn" type="button" style="width:100%; margin-top:8px;">Button dauerhaft anlegen</button>
+      <button type="button" class="add-custom-btn" data-section="bread" style="width:100%; margin-top:8px;">Button speichern</button>
     </details>
   </section>
 
   <section class="card">
     <h2>Warmes Essen</h2>
-    <div class="grid-4">
-      <button type="button" class="meal-btn btn-green" data-label="Warm: Klein" data-kcal="400" data-xp="-35" data-color="green">Klein</button>
-      <button type="button" class="meal-btn btn-yellow" data-label="Warm: Normal" data-kcal="720" data-xp="-70" data-color="yellow">Normal</button>
-      <button type="button" class="meal-btn btn-red" data-label="Warm: Groß / Nachschlag" data-kcal="1050" data-xp="-125" data-color="red">Groß / Nachschlag</button>
-      <button type="button" class="meal-btn btn-red" data-label="Fast-Food / Frittiert" data-kcal="950" data-xp="-155" data-color="red">Pommes / Pizza / Frittiert</button>
+    <div class="grid-4" style="margin-bottom:8px;">
+      <button type="button" class="quick-btn btn-green" data-section="warm" data-label="Warm: Klein" data-kcal="400" data-xp="-38" data-color="green">Klein</button>
+      <button type="button" class="quick-btn btn-yellow" data-section="warm" data-label="Warm: Normal" data-kcal="720" data-xp="-78" data-color="yellow">Normal</button>
+      <button type="button" class="quick-btn btn-red" data-section="warm" data-label="Warm: Groß / Nachschlag" data-kcal="1050" data-xp="-135" data-color="red">Groß / Nachschlag</button>
+      <button type="button" class="quick-btn btn-red" data-section="warm" data-label="Pommes / Pizza / Frittiert" data-kcal="950" data-xp="-160" data-color="red">Pommes / Pizza / Frittiert</button>
     </div>
+    <div id="custom-warm" class="grid-2" style="margin-bottom:8px;"></div>
+    <details>
+      <summary>+ Eigenen Warmes-Essen-Button anlegen</summary>
+      <div class="grid-2" style="margin-top:8px;">
+        <input type="text" data-cname="warm" placeholder="Name (z. B. Kassler-Portion)" />
+        <input type="number" data-ckcal="warm" placeholder="kcal" />
+        <input type="number" data-cxp="warm" placeholder="XP (z. B. -90)" />
+        <select data-ccolor="warm">
+          <option value="green">Grün</option>
+          <option value="yellow" selected>Gelb</option>
+          <option value="red">Rot</option>
+        </select>
+      </div>
+      <button type="button" class="add-custom-btn" data-section="warm" style="width:100%; margin-top:8px;">Button speichern</button>
+    </details>
   </section>
 
   <section class="card">
-    <h2>Snacks &amp; Süßes</h2>
-    <div class="grid-3">
-      <button type="button" class="meal-btn btn-yellow" data-label="Stück Schokolade" data-kcal="140" data-xp="-25" data-color="yellow">Schokolade</button>
-      <button type="button" class="meal-btn btn-red" data-label="Handvoll Chips" data-kcal="180" data-xp="-35" data-color="red">Chips</button>
-      <button type="button" class="meal-btn btn-red" data-label="Snack-Portion Nuggets" data-kcal="290" data-xp="-55" data-color="red">Nuggets</button>
+    <h2>Snacks, Süßes &amp; McDonald’s</h2>
+    <div class="grid-3" style="margin-bottom:8px;">
+      <button type="button" class="quick-btn btn-red" data-section="snack" data-label="Schokolade" data-kcal="140" data-xp="-32" data-color="red">Schokolade</button>
+      <button type="button" class="quick-btn btn-red" data-section="snack" data-label="Chips" data-kcal="180" data-xp="-40" data-color="red">Chips</button>
+      <button type="button" class="quick-btn btn-red" data-section="snack" data-label="Nuggets (Portion)" data-kcal="290" data-xp="-60" data-color="red">Nuggets (Portion)</button>
     </div>
+    <div class="grid-2" style="margin-bottom:8px;">
+      <button type="button" class="quick-btn btn-red" data-section="snack" data-label="McDonald's: +1 Nugget" data-kcal="45" data-xp="-14" data-color="red">+1 Nugget</button>
+      <button type="button" class="quick-btn btn-red" data-section="snack" data-label="McDonald's: Soße (Max-Dip)" data-kcal="175" data-xp="-45" data-color="red">McDonald's Soße (Dip)</button>
+    </div>
+    <div id="custom-snack" class="grid-2" style="margin-bottom:8px;"></div>
+    <details>
+      <summary>+ Eigenen Snack-Button anlegen</summary>
+      <div class="grid-2" style="margin-top:8px;">
+        <input type="text" data-cname="snack" placeholder="Name" />
+        <input type="number" data-ckcal="snack" placeholder="kcal" />
+        <input type="number" data-cxp="snack" placeholder="XP" />
+        <select data-ccolor="snack">
+          <option value="green">Grün</option>
+          <option value="yellow">Gelb</option>
+          <option value="red" selected>Rot</option>
+        </select>
+      </div>
+      <button type="button" class="add-custom-btn" data-section="snack" style="width:100%; margin-top:8px;">Button speichern</button>
+    </details>
   </section>
 
   <section class="card">
-    <h2>Gespeicherte Vorlagen (Akkordeon)</h2>
+    <h2>Fertige Gerichte &amp; eigener Teller-Baukasten</h2>
     <details open>
-      <summary>Standard-Nudelgericht (130 g Nudeln, ½ Glas Pesto, 3 Würstchen, Zwiebel, Öl, Tomaten)</summary>
-      <p class="muted">Richtwert: ca. 890 kcal · starker Abzug wegen Kombi aus Pesto, Würstchen &amp; Öl.</p>
-      <button type="button" class="primary meal-btn" data-label="Standard-Nudelgericht (Pesto + 3 Würstchen)" data-kcal="890" data-xp="-110" data-color="yellow">Vorlage eintragen</button>
+      <summary>Fertiges Gericht: Standard-Nudelgericht (Pesto + 3 Würstchen)</summary>
+      <p class="muted">Warmes Gericht · 130 g Nudeln, ½ Glas Pesto, 3 Würstchen, Zwiebel, Öl, Tomaten · ca. 890 kcal (streng als Rot gewertet).</p>
+      <button type="button" class="quick-btn btn-red" data-section="dish" data-label="Fertiges Gericht: Nudelgericht (Pesto + 3 Würstchen)" data-kcal="890" data-xp="-130" data-color="red">Fertiges Gericht eintragen</button>
     </details>
     <details>
-      <summary>Carbonara (Sahne &amp; Schinken, großer Teller)</summary>
-      <p class="muted">Richtwert: ca. 1.050 kcal · schwerer als klassische Bolognese.</p>
-      <button type="button" class="btn-red meal-btn" data-label="Carbonara (großer Teller)" data-kcal="1050" data-xp="-145" data-color="red">Vorlage eintragen</button>
+      <summary>Fertiges Gericht: Carbonara (großer Teller)</summary>
+      <p class="muted">Warmes Gericht · Sahne &amp; Schinken · ca. 1.050 kcal (Rot).</p>
+      <button type="button" class="quick-btn btn-red" data-section="dish" data-label="Fertiges Gericht: Carbonara (großer Teller)" data-kcal="1050" data-xp="-155" data-color="red">Fertiges Gericht eintragen</button>
+    </details>
+    <div id="custom-dish" class="grid-2" style="margin-bottom:8px;"></div>
+
+    <details style="margin-top:8px;">
+      <summary>+ Eigenes Gericht aus Einzelteilen zusammenbauen (strenge Ampel)</summary>
+      <div class="grid-2" style="margin-top:8px;">
+        <input id="dishTitle" type="text" placeholder="Gericht-Name (z. B. Kartoffeln + Kassler)" />
+        <select id="partColor">
+          <option value="green">Teil-Ampel: Grün</option>
+          <option value="yellow" selected>Teil-Ampel: Gelb</option>
+          <option value="red">Teil-Ampel: Rot</option>
+        </select>
+        <input id="partName" type="text" placeholder="Zutat (z. B. Kartoffeln / Rotkohl / Soße)" />
+        <input id="partKcal" type="number" placeholder="kcal (z. B. 220)" />
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <input id="partXp" type="number" placeholder="XP-Abzug (z. B. -25)" />
+        <button type="button" class="btn-yellow" id="addPartBtn">+ Zutat hinzufügen</button>
+      </div>
+      <div id="partsList" style="margin-top:8px;"></div>
+      <div class="row" style="margin-top:6px;">
+        <span class="muted" id="dishPreview">Gesamt: 0 kcal · 0 XP · Ampel: Grün</span>
+        <button type="button" class="primary" id="saveDishBtn">Als Gericht-Button speichern</button>
+      </div>
     </details>
   </section>
 
@@ -416,7 +483,7 @@
   </details>
 
   <script>
-    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v2";
+    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v4";
     const DAILY_ANCHOR = 2000;
 
     const STAGES = [
@@ -447,19 +514,23 @@
         lastDelta: 0,
         entries: [],
         historyStack: [],
-        customButtons: []
+        customButtons: { bread: [], warm: [], snack: [], dish: [] }
       };
     }
 
     let state = loadState();
-    let selectedBase = null;
-    let selectedToppings = new Set();
+    let draftParts = [];
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        return { ...defaultState(), ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          customButtons: { ...defaultState().customButtons, ...(parsed.customButtons || {}) }
+        };
       } catch {
         return defaultState();
       }
@@ -472,17 +543,14 @@
     function settlePreviousDayIfNeeded() {
       const currentKey = getLogicalDayKey();
       if (state.dayKey === currentKey) return;
-
       const totalKcal = state.entries.reduce((sum, e) => sum + e.kcal, 0);
       const diff = DAILY_ANCHOR - totalKcal;
       let delta = 0;
-
       if (state.entries.length > 0) {
         delta = diff >= 0
           ? Math.min(180, Math.round(diff * 0.14))
           : -Math.min(140, Math.round(Math.abs(diff) * 0.1));
       }
-
       applyXpDelta(delta);
       state.lastDelta = delta;
       state.entries = [];
@@ -556,29 +624,55 @@
       document.getElementById("resetCountdown").textContent = `Reset 06:00 Uhr: ${h}:${m} h`;
     }
 
-    function renderCustomButtons() {
-      const wrap = document.getElementById("customButtonsRow");
-      wrap.innerHTML = "";
-      for (const btnData of state.customButtons) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = `${btnData.label} (${btnData.kcal} kcal)`;
-        b.className = btnData.color === "green" ? "btn-green" : btnData.color === "yellow" ? "btn-yellow" : "btn-red";
-        b.addEventListener("click", () => pushEntry(btnData));
-        wrap.appendChild(b);
-      }
+    function strictColorFromParts(parts) {
+      if (parts.some(p => p.color === "red")) return "red";
+      const yellows = parts.filter(p => p.color === "yellow").length;
+      if (yellows >= 2) return "red";
+      if (yellows === 1) return "yellow";
+      return "green";
     }
 
-    function render() {
-      settlePreviousDayIfNeeded();
-      const need = xpRequiredForLevel(state.level);
-      const pct = Math.max(0, Math.min(100, (state.xp / need) * 100));
-      const stage = getStage(state.level);
+    function renderPartsDraft() {
+      const list = document.getElementById("partsList");
+      list.innerHTML = "";
+      let kcal = 0;
+      let xp = 0;
+      draftParts.forEach((p, idx) => {
+        kcal += p.kcal;
+        xp += p.xp;
+        const div = document.createElement("div");
+        div.className = "part-chip";
+        const cls = p.color === "green" ? "c-green" : p.color === "yellow" ? "c-yellow" : "c-red";
+        div.innerHTML = `<span><span class="pill ${cls}">${p.color.toUpperCase()}</span> ${p.name} (${p.kcal} kcal, ${p.xp} XP)</span><button type="button" data-del="${idx}">✕</button>`;
+        list.appendChild(div);
+      });
+      list.querySelectorAll("[data-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          draftParts.splice(Number(btn.dataset.del), 1);
+          renderPartsDraft();
+        });
+      });
+      const color = strictColorFromParts(draftParts);
+      const label = color === "red" ? "Rot (streng)" : color === "yellow" ? "Gelb" : "Grün";
+      document.getElementById("dishPreview").textContent = `Gesamt: ${kcal} kcal · ${xp} XP · Ampel: ${label}`;
+    }
 
-      document.getElementById("levelLabel").textContent = `Level ${state.level} / 100`;
-      document.getElementById("xpToNext").textContent = `Noch ${Math.max(0, need - state.xp)} XP bis Level ${Math.min(100, state.level + 1)}`;
-      document.getElementById("levelBar").style.width = `${pct}%`;
+    function renderCustomSections() {
+      ["bread", "warm", "snack", "dish"].forEach(sec => {
+        const wrap = document.getElementById(`custom-${sec}`);
+        wrap.innerHTML = "";
+        for (const item of state.customButtons[sec]) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = `${item.label} (${item.kcal} kcal)`;
+          b.className = item.color === "green" ? "btn-green" : item.color === "yellow" ? "btn-yellow" : "btn-red";
+          b.addEventListener("click", () => pushEntry(item));
+          wrap.appendChild(b);
+        }
+      });
+    }
 
+    function loadStageImage(stage) {
       const img = document.getElementById("stageImg");
       const fallback = document.getElementById("imgFallback");
       const missingName = document.getElementById("missingFileName");
@@ -593,7 +687,20 @@
         fallback.style.display = "none";
         img.style.display = "block";
       };
-      img.src = `${stage.img}?v=${state.level}`;
+      img.src = stage.img;
+    }
+
+    function render() {
+      settlePreviousDayIfNeeded();
+      const need = xpRequiredForLevel(state.level);
+      const pct = Math.max(0, Math.min(100, (state.xp / need) * 100));
+      const stage = getStage(state.level);
+
+      document.getElementById("levelLabel").textContent = `Level ${state.level} / 100`;
+      document.getElementById("xpToNext").textContent = `Noch ${Math.max(0, need - state.xp)} XP bis Level ${Math.min(100, state.level + 1)}`;
+      document.getElementById("levelBar").style.width = `${pct}%`;
+
+      loadStageImage(stage);
 
       document.getElementById("stageTitle").textContent = `Stufe: ${stage.title}`;
       document.getElementById("stageGear").textContent = stage.gear;
@@ -622,22 +729,80 @@
       }
       document.getElementById("entryCount").textContent = `${state.entries.length} Einträge`;
       document.getElementById("undoBtn").disabled = state.historyStack.length === 0;
-      renderCustomButtons();
+      renderCustomSections();
     }
+
+    document.querySelectorAll(".quick-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        pushEntry({
+          label: btn.dataset.label,
+          kcal: Number(btn.dataset.kcal),
+          xp: Number(btn.dataset.xp),
+          color: btn.dataset.color
+        });
+      });
+    });
+
+    document.querySelectorAll(".add-custom-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sec = btn.dataset.section;
+        const label = document.querySelector(`[data-cname="${sec}"]`).value.trim();
+        const kcal = Number(document.querySelector(`[data-ckcal="${sec}"]`).value) || 0;
+        const xp = Number(document.querySelector(`[data-cxp="${sec}"]`).value) || 0;
+        const color = document.querySelector(`[data-ccolor="${sec}"]`).value;
+        if (!label) return;
+        state.customButtons[sec].push({ label, kcal, xp, color });
+        saveState();
+        document.querySelector(`[data-cname="${sec}"]`).value = "";
+        document.querySelector(`[data-ckcal="${sec}"]`).value = "";
+        document.querySelector(`[data-cxp="${sec}"]`).value = "";
+        renderCustomSections();
+      });
+    });
+
+    document.getElementById("addPartBtn").addEventListener("click", () => {
+      const name = document.getElementById("partName").value.trim();
+      const kcal = Number(document.getElementById("partKcal").value) || 0;
+      const xp = Number(document.getElementById("partXp").value) || 0;
+      const color = document.getElementById("partColor").value;
+      if (!name) return;
+      draftParts.push({ name, kcal, xp, color });
+      document.getElementById("partName").value = "";
+      document.getElementById("partKcal").value = "";
+      document.getElementById("partXp").value = "";
+      renderPartsDraft();
+    });
+
+    document.getElementById("saveDishBtn").addEventListener("click", () => {
+      if (draftParts.length === 0) return;
+      const title = document.getElementById("dishTitle").value.trim() || "Eigenes Gericht";
+      const kcal = draftParts.reduce((s, p) => s + p.kcal, 0);
+      const xp = draftParts.reduce((s, p) => s + p.xp, 0);
+      const color = strictColorFromParts(draftParts);
+      state.customButtons.dish.push({
+        label: `Gericht: ${title}`,
+        kcal,
+        xp,
+        color
+      });
+      saveState();
+      draftParts = [];
+      document.getElementById("dishTitle").value = "";
+      renderPartsDraft();
+      renderCustomSections();
+    });
+
+    document.getElementById("retryImgBtn").addEventListener("click", () => loadStageImage(getStage(state.level)));
 
     function buildBackupPayload() {
       const now = new Date();
       return {
         app: "zerwas-mahlzeiten-xp-tracker",
-        version: 2,
+        version: 4,
         savedAtIso: now.toISOString(),
         savedAtLocale: now.toLocaleString("de-DE", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit"
+          day: "2-digit", month: "2-digit", year: "numeric",
+          hour: "2-digit", minute: "2-digit", second: "2-digit"
         }),
         state
       };
@@ -652,7 +817,11 @@
           statusEl.textContent = "Ungültiges Backup-Format.";
           return;
         }
-        state = { ...defaultState(), ...importedState };
+        state = {
+          ...defaultState(),
+          ...importedState,
+          customButtons: { ...defaultState().customButtons, ...(importedState.customButtons || {}) }
+        };
         saveState();
         render();
         const stamp = parsed.savedAtLocale ? ` (Stand: ${parsed.savedAtLocale})` : "";
@@ -708,81 +877,9 @@
       reader.readAsText(file);
     });
 
-    document.querySelectorAll("[data-bread='base']").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-bread='base']").forEach(b => b.classList.remove("active-pill"));
-        btn.classList.add("active-pill");
-        selectedBase = {
-          label: btn.dataset.label,
-          kcal: Number(btn.dataset.kcal),
-          xp: Number(btn.dataset.xp),
-          color: btn.dataset.color
-        };
-      });
-    });
-
-    document.querySelectorAll("[data-topping]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.topping;
-        if (selectedToppings.has(key)) {
-          selectedToppings.delete(key);
-          btn.classList.remove("active-pill");
-        } else {
-          selectedToppings.add(key);
-          btn.classList.add("active-pill");
-        }
-      });
-    });
-
-    document.getElementById("addBreadBtn").addEventListener("click", () => {
-      if (!selectedBase && selectedToppings.size === 0) return;
-      let kcal = selectedBase ? selectedBase.kcal : 0;
-      let xp = selectedBase ? selectedBase.xp : 0;
-      const parts = selectedBase ? [selectedBase.label] : [];
-
-      document.querySelectorAll("[data-topping]").forEach(btn => {
-        if (selectedToppings.has(btn.dataset.topping)) {
-          kcal += Number(btn.dataset.kcal);
-          xp += Number(btn.dataset.xp);
-          parts.push(btn.dataset.topping);
-        }
-      });
-
-      const color = xp >= -25 ? "green" : xp >= -60 ? "yellow" : "red";
-      pushEntry({ label: parts.join(" + "), kcal, xp, color });
-
-      selectedBase = null;
-      selectedToppings.clear();
-      document.querySelectorAll(".active-pill").forEach(b => b.classList.remove("active-pill"));
-    });
-
-    document.querySelectorAll(".meal-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        pushEntry({
-          label: btn.dataset.label,
-          kcal: Number(btn.dataset.kcal),
-          xp: Number(btn.dataset.xp),
-          color: btn.dataset.color
-        });
-      });
-    });
-
-    document.getElementById("saveCustomBtn").addEventListener("click", () => {
-      const label = document.getElementById("customName").value.trim();
-      const kcal = Number(document.getElementById("customKcal").value) || 0;
-      const xp = Number(document.getElementById("customXp").value) || 0;
-      const color = document.getElementById("customColor").value;
-      if (!label) return;
-      state.customButtons.push({ label, kcal, xp, color });
-      saveState();
-      document.getElementById("customName").value = "";
-      document.getElementById("customKcal").value = "";
-      document.getElementById("customXp").value = "";
-      render();
-    });
-
     document.getElementById("undoBtn").addEventListener("click", undoLast);
 
+    renderPartsDraft();
     updateCountdown();
     render();
     setInterval(() => {
