@@ -280,7 +280,7 @@
       <div class="bar-wrap"><div class="bar" id="levelBar" style="width: 0%"></div></div>
 
       <div class="stage-hero">
-        <img id="stageImg" src="https://zerwas85.github.io/mahlzeiten-xp-tracker/91575.jpg" alt="" />
+        <img id="stageImg" src="https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/main/level-01-neuling.jpg" alt="" />
         <div class="milestone">
           <div class="row">
             <strong id="stageTitle">Stufe: Feld-Neuling</strong>
@@ -452,104 +452,65 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v9";
+    const STORAGE_KEY = "zerwas_mahlzeiten_xp_v10";
     const DAILY_ANCHOR = 2000;
-    const PAGES_BASE = "https://zerwas85.github.io/mahlzeiten-xp-tracker/";
     const RAW_MAIN = "https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/main/";
     const RAW_MASTER = "https://raw.githubusercontent.com/Zerwas85/mahlzeiten-xp-tracker/master/";
+    const PAGES_BASE = "https://zerwas85.github.io/mahlzeiten-xp-tracker/";
 
     const STAGES = [
       {
         min: 1,
-        urls: [
-          PAGES_BASE + "91575.jpg",
-          RAW_MAIN + "91575.jpg",
-          RAW_MASTER + "91575.jpg",
-          PAGES_BASE + "level-01-neuling.jpg",
-          RAW_MAIN + "level-01-neuling.jpg",
-          "./91575.jpg",
-          "./level-01-neuling.jpg"
-        ],
+        file: "level-01-neuling.jpg",
         title: "Feld-Neuling",
         gear: "Kurze Hose, Leih-Maske, erste Schritte",
         stamp: "Start-Markierer"
       },
       {
         min: 11,
-        urls: [
-          PAGES_BASE + "91577.jpg",
-          RAW_MAIN + "91577.jpg",
-          RAW_MASTER + "91577.jpg",
-          PAGES_BASE + "level-11-tippmann-a5.jpg",
-          RAW_MAIN + "level-11-tippmann-a5.jpg",
-          "./91577.jpg",
-          "./level-11-tippmann-a5.jpg"
-        ],
+        file: "level-11-tippmann-a5.jpg",
         title: "Tippmann-A5-Phase",
         gear: "0,8-l-Alu + Remote-Schlauch, Rollei-Cam",
         stamp: "Response Trigger & Apex-Drall"
       },
       {
         min: 26,
-        urls: [
-          PAGES_BASE + "91579.jpg",
-          RAW_MAIN + "91579.jpg",
-          RAW_MASTER + "91579.jpg",
-          PAGES_BASE + "level-26-etha-1.jpg",
-          RAW_MAIN + "level-26-etha-1.jpg",
-          "./91579.jpg",
-          "./level-26-etha-1.jpg"
-        ],
+        file: "level-26-etha-1.jpg",
         title: "Etha-1- & Freak-Ära",
         gear: "Schwarz/Rot EMC, Falcon Crusade, Contour ROAM 3",
         stamp: "Freak-Set & Effizienz-Bolt"
       },
       {
         min: 46,
-        urls: [
-          PAGES_BASE + "91581.jpg",
-          RAW_MAIN + "91581.jpg",
-          RAW_MASTER + "91581.jpg",
-          PAGES_BASE + "level-46-uebergang.jpg",
-          RAW_MAIN + "level-46-uebergang.jpg",
-          "./91581.jpg",
-          "./level-46-uebergang.jpg"
-        ],
+        file: "level-46-uebergang.jpg",
         title: "Übergang & Tests",
         gear: "Tiberius/TMC-Versuche, Dye i4/i5, GoPro-Phase",
         stamp: "Konstanz-Serie"
       },
       {
         min: 71,
-        urls: [
-          PAGES_BASE + "91583.jpg",
-          RAW_MAIN + "91583.jpg",
-          RAW_MASTER + "91583.jpg",
-          PAGES_BASE + "level-71-multicam.jpg",
-          RAW_MAIN + "level-71-multicam.jpg",
-          "./91583.jpg",
-          "./level-71-multicam.jpg"
-        ],
+        file: "level-71-multicam.jpg",
         title: "MultiCam-Aufbau",
         gear: "EMF 100 + HDR 50, saubere Routine",
         stamp: "Bessere Luftausbeute"
       },
       {
         min: 91,
-        urls: [
-          PAGES_BASE + "91585.jpg",
-          RAW_MAIN + "91585.jpg",
-          RAW_MASTER + "91585.jpg",
-          PAGES_BASE + "level-91-endstufe.jpg",
-          RAW_MAIN + "level-91-endstufe.jpg",
-          "./91585.jpg",
-          "./level-91-endstufe.jpg"
-        ],
+        file: "level-91-endstufe.jpg",
         title: "Endstufe (Aktuell)",
         gear: "Delta Six MultiCam, JT Spectra 8 (Lüfter vorn, Osmo 5 hinten)",
         stamp: "Feld-Routine"
       }
     ];
+
+    function buildStageUrls(file) {
+      return [
+        RAW_MAIN + file,
+        PAGES_BASE + file,
+        RAW_MASTER + file,
+        "./" + file
+      ];
+    }
 
     function getLogicalDayKey(date = new Date()) {
       const shifted = new Date(date.getTime() - 6 * 60 * 60 * 1000);
@@ -576,7 +537,7 @@
 
     let state = loadState();
     let draftParts = [];
-    let activeStageMin = -1;
+    let activeStageFile = "";
 
     function loadState() {
       try {
@@ -742,25 +703,23 @@
     }
 
     function applyStageImage(stage) {
-      if (activeStageMin === stage.min) return;
-      activeStageMin = stage.min;
+      if (activeStageFile === stage.file) return;
+      activeStageFile = stage.file;
       const img = document.getElementById("stageImg");
+      const urls = buildStageUrls(stage.file);
       let idx = 0;
 
       img.style.display = "block";
-      img.onload = () => {
-        img.style.display = "block";
-      };
+      img.onload = () => { img.style.display = "block"; };
       img.onerror = () => {
         idx += 1;
-        if (idx < stage.urls.length) {
-          img.src = stage.urls[idx];
+        if (idx < urls.length) {
+          img.src = urls[idx];
         } else {
           img.style.display = "none";
         }
       };
-
-      img.src = stage.urls[0];
+      img.src = urls[0];
     }
 
     function render() {
@@ -879,7 +838,7 @@
       });
       const payload = {
         app: "zerwas-mahlzeiten-xp-tracker",
-        version: 9,
+        version: 10,
         savedAtIso: now.toISOString(),
         savedAtLocale: stampLocale,
         state
