@@ -439,7 +439,7 @@
         </div>
         <div class="status-badge" id="statusBadge">
           <div style="font-weight:800;font-size:0.92rem" id="levelXpText">Gesamt-XP: 0</div>
-          <div class="sub" style="margin:0" id="todayUsedBadge">Heute genutzt: 225 XP</div>
+          <div class="sub" style="margin:0" id="todayUsedBadge">Heute genutzt: 360 XP</div>
         </div>
       </div>
 
@@ -529,7 +529,7 @@
       </div>
 
       <div class="budget-subtle">
-        <span id="dailyBudgetText">Heute: 225 / 2.000 XP verbraucht (1.775 übrig)</span>
+        <span id="dailyBudgetText">Heute: 360 / 2.000 XP verbraucht (1.640 übrig)</span>
         <span id="lastDeductText">Letzter Abzug: 45 XP</span>
       </div>
       <div class="mini-budget-bar">
@@ -655,18 +655,18 @@
           Zusammenfassung
         </h2>
         <div id="summaryList" style="display:grid;gap:6px"></div>
-        <div class="sub">Heute 19:30: 5× Nugget (225 XP). Gestern nachgetragen: 15 Nuggets, 2 Soßen, Brot mit Putenbrust, 1× Pommes Mittel (1.135 XP).</div>
+        <div class="sub">Heute 19:30 + 21:10: 8× Nugget (360 XP). Gestern nachgetragen: 15 Nuggets, 2 Soßen, Brot mit Putenbrust, 1× Pommes Mittel (1.135 XP).</div>
       </aside>
     </div>
 
     <section class="card">
       <h2 style="margin:0 0 10px;font-size:0.95rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.05em">Backup</h2>
       <div class="grid-2">
-        <button class="btn-green" id="saveBackupBtn">Backup-Datei laden</button>
+        <button class="btn-green" id="saveBackupBtn">Backup speichern</button>
         <button id="loadBackupBtn">Backup laden</button>
       </div>
       <textarea id="backupBox" placeholder="Optional: Backup-JSON hier einfügen oder nach Download prüfen..."></textarea>
-      <div class="log" id="backupStatus">Bereit – Backup wird als Datei mit Datum &amp; Uhrzeit gespeichert.</div>
+      <div class="log" id="backupStatus">Bereit – Backup speichern lädt eine JSON-Datei mit Datum &amp; Uhrzeit.</div>
     </section>
   </div>
 
@@ -693,9 +693,9 @@
       { min: 91, name: "Endstufe", stamp: "Taktik-Siegel", skyTop: "#3b321b", skyBot: "#14110a", torso: "#857a55", legs: "#59523b", carrier: "#3f3a29", marker: "#1c1917", splatter: "#eab308", border: "#facc15", cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35 }
     ];
 
-    function todayAt1930Timestamp(now = new Date()) {
+    function todayAtTimeTimestamp(hour, minute, now = new Date()) {
       const d = new Date(now);
-      d.setHours(19, 30, 0, 0);
+      d.setHours(hour, minute, 0, 0);
       return d.getTime();
     }
 
@@ -748,9 +748,9 @@
     function defaultState() {
       return {
         lastResetDay: resetDayKey(),
-        lastBookingAt: todayAt1930Timestamp(),
+        lastBookingAt: todayAtTimeTimestamp(21, 10),
         retroYesterdayApplied: true,
-        usedXp: 225,
+        usedXp: 360,
         lastDeduct: 45,
         baseLevelXp: 660,
         breadItems: [
@@ -797,7 +797,7 @@
         ],
         selectedBread: [],
         selectedWarm: [],
-        counts: { Nugget: 5 }
+        counts: { Nugget: 8 }
       };
     }
 
