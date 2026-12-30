@@ -513,8 +513,13 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v12";
+    const KEY = "zerwas_tracker_v13";
     const DAILY_XP = 2000;
+    const FAST_WINDOW_START_HOUR = 8;
+    const FAST_WINDOW_HOURS = 16; // 08:00 bis 23:59 Uhr
+    const FAST_MAX_XP = 1000;
+    const FAST_XP_PER_HOUR = Math.round(FAST_MAX_XP / FAST_WINDOW_HOURS); // 63 XP/Std. (gedeckelt auf 1000)
+
     const COLOR_SCORE = { green: 1, yellow: 2, red: 3 };
     const BREAD_XP = { green: 110, yellow: 170, red: 230 };
     const WARM_XP = { green: 240, yellow: 360, red: 500 };
@@ -536,18 +541,45 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    function computeLiveRate(usedXp) {
+    function getFastHours(now = new Date(), lastBookingAt = null) {
+      const hour = now.getHours();
+      if (hour < FAST_WINDOW_START_HOUR) return 0;
+
+      const dayStart = new Date(now);
+      dayStart.setHours(FAST_WINDOW_START_HOUR, 0, 0, 0);
+
+      let anchor = dayStart.getTime();
+      if (typeof lastBookingAt === "number" && lastBookingAt > anchor) {
+        anchor = lastBookingAt;
+      }
+
+      const elapsedHours = Math.floor((now.getTime() - anchor) / 3600000);
+      return Math.max(0, Math.min(FAST_WINDOW_HOURS, elapsedHours));
+    }
+
+    function computeFastingBoost(now = new Date()) {
+      const hours = getFastHours(now, state.lastBookingAt);
+      if (hours <= 0) return 0;
+      if (hours >= FAST_WINDOW_HOURS) return FAST_MAX_XP;
+      return Math.min(FAST_MAX_XP, hours * FAST_XP_PER_HOUR);
+    }
+
+    function computeLiveRate(usedXp, now = new Date()) {
+      let baseRate;
       if (usedXp <= DAILY_XP) {
         const savedRatio = (DAILY_XP - usedXp) / DAILY_XP;
-        return Math.round(25 + savedRatio * 95);
+        baseRate = Math.round(25 + savedRatio * 95);
+      } else {
+        const over = usedXp - DAILY_XP;
+        baseRate = -Math.min(120, Math.round(over * 0.04));
       }
-      const over = usedXp - DAILY_XP;
-      return -Math.min(120, Math.round(over * 0.04));
+      return baseRate + computeFastingBoost(now);
     }
 
     function defaultState() {
       return {
         lastResetDay: resetDayKey(),
+        lastBookingAt: null,
         usedXp: 0,
         lastDeduct: 0,
         baseLevelXp: 63,
@@ -613,11 +645,13 @@
     function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
 
     function checkAutoReset() {
-      const currentKey = resetDayKey();
+      const now = new Date();
+      const currentKey = resetDayKey(now);
       if (state.lastResetDay !== currentKey) {
-        const prevDelta = computeLiveRate(state.usedXp);
+        const prevDelta = computeLiveRate(state.usedXp, now);
         state.baseLevelXp = Math.max(0, state.baseLevelXp + prevDelta);
         state.lastResetDay = currentKey;
+        state.lastBookingAt = null;
         state.usedXp = 0;
         state.lastDeduct = 0;
         state.counts = {};
@@ -670,13 +704,14 @@
     function bookXp(label, deduct) {
       state.usedXp += deduct;
       state.lastDeduct = deduct;
+      state.lastBookingAt = Date.now();
       state.counts[label] = (state.counts[label] || 0) + 1;
       save();
       renderAll();
     }
 
-    function effectiveLevelXp() {
-      return Math.max(0, state.baseLevelXp + computeLiveRate(state.usedXp));
+    function effectiveLevelXp(now = new Date()) {
+      return Math.max(0, state.baseLevelXp + computeLiveRate(state.usedXp, now));
     }
 
     function getLevelFromXp(xp) {
@@ -697,7 +732,7 @@
       return s;
     }
 
-    function renderBar() {
+    function renderBar(now = new Date()) {
       const remain = DAILY_XP - state.usedXp;
       const penalty = Math.max(0, state.usedXp - DAILY_XP);
       const pct = Math.max(0, Math.min(100, (remain / DAILY_XP) * 100));
@@ -713,13 +748,15 @@
       document.getElementById("lastDeductText").textContent = `Letzter Abzug: ${state.lastDeduct} XP`;
       document.getElementById("penaltyInfo").textContent = `Straf-XP: ${penalty}`;
 
-      const liveRate = computeLiveRate(state.usedXp);
+      const liveRate = computeLiveRate(state.usedXp, now);
+      const boost = computeFastingBoost(now);
       const sign = liveRate >= 0 ? "+" : "";
-      document.getElementById("dayRewardPreview").textContent = `Live-Rate: ${sign}${liveRate} Level-XP`;
+      document.getElementById("dayRewardPreview").textContent =
+        boost > 0 ? `Live-Rate: ${sign}${liveRate} Level-XP (inkl. +${boost})` : `Live-Rate: ${sign}${liveRate} Level-XP`;
     }
 
-    function renderStage() {
-      const xp = effectiveLevelXp();
+    function renderStage(now = new Date()) {
+      const xp = effectiveLevelXp(now);
       const level = getLevelFromXp(xp);
       const stage = getStage(level);
       document.getElementById("levelText").textContent = `Level ${level} / 100`;
@@ -924,8 +961,9 @@
 
     function renderAll() {
       checkAutoReset();
-      renderBar();
-      renderStage();
+      const now = new Date();
+      renderBar(now);
+      renderStage(now);
       renderBread();
       renderWarm();
       renderSimpleChips("sweetChips", state.sweetItems, (item) => SWEET_XP[item.color] || 125);
@@ -1038,7 +1076,7 @@
     };
 
     renderAll();
-    setInterval(checkAutoReset, 60000);
+    setInterval(renderAll, 60000);
   </script>
 </body>
 </html>
