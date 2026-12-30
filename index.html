@@ -293,11 +293,11 @@
     <section class="card">
       <div class="top-row">
         <div>
-          <div class="level-title" id="levelText">Level 1 / 100</div>
+          <div class="level-title" id="levelText">Level 3 / 100</div>
           <div class="sub" id="stageText">Feld-Neuling · Start-Markierer</div>
         </div>
         <div class="status-badge">
-          <div style="font-weight:800;font-size:0.9rem" id="levelXpText">Level-XP: 0</div>
+          <div style="font-weight:800;font-size:0.9rem" id="levelXpText">Level-XP: 183</div>
           <div class="sub" style="margin:0" id="penaltyInfo">Straf-XP: 0</div>
         </div>
       </div>
@@ -311,7 +311,7 @@
             </linearGradient>
             <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#33281b" />
-              <stop id="groundBot" offset="100%" stop-color="#14100b" />
+              <stop offset="100%" stop-color="#14100b" />
             </linearGradient>
           </defs>
           <rect x="0" y="0" width="600" height="420" fill="url(#skyGrad)" />
@@ -362,7 +362,7 @@
             <rect id="hpaTank" x="488" y="218" width="68" height="16" rx="7" fill="#374151" />
           </g>
           <rect id="stampFrame" x="280" y="346" width="304" height="54" rx="8" fill="#09110c" stroke="#4ade80" stroke-width="2" />
-          <text id="stampTitle" x="432" y="372" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800" font-family="system-ui, sans-serif">LEVEL 1: FELD-NEULING</text>
+          <text id="stampTitle" x="432" y="372" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800" font-family="system-ui, sans-serif">LEVEL 3: FELD-NEULING</text>
           <text id="stampSub" x="432" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">START-MARKIERER</text>
         </svg>
       </div>
@@ -378,7 +378,7 @@
       </div>
       <div class="row" style="justify-content:space-between;margin-top:10px">
         <div class="sub" id="lastDeductText">Letzter Abzug: 0 XP</div>
-        <div class="sub" id="dayRewardPreview">Tages-Belohnung bisher: +0 Level-XP</div>
+        <div class="sub" id="dayRewardPreview">Live-Rate: +120 Level-XP</div>
       </div>
     </section>
 
@@ -507,7 +507,7 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v9";
+    const KEY = "zerwas_tracker_v10";
     const DAILY_XP = 2000;
     const COLOR_SCORE = { green: 1, yellow: 2, red: 3 };
     const BREAD_XP = { green: 110, yellow: 170, red: 230 };
@@ -530,7 +530,7 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    function computeDayLevelDelta(usedXp) {
+    function computeLiveRate(usedXp) {
       if (usedXp <= DAILY_XP) {
         const savedRatio = (DAILY_XP - usedXp) / DAILY_XP;
         return Math.round(25 + savedRatio * 95);
@@ -544,19 +544,27 @@
         lastResetDay: resetDayKey(),
         usedXp: 0,
         lastDeduct: 0,
-        levelXp: 0,
-        settledDayDelta: 0,
+        baseLevelXp: 63,
         breadItems: [
           { name: "Mischbrot", color: "green" },
           { name: "Toast", color: "yellow" },
           { name: "Brötchen", color: "yellow" },
           { name: "Putenbrust", color: "green" },
+          { name: "Hähnchenbrust", color: "green" },
+          { name: "Mehrkornbrot", color: "green" },
+          { name: "Sandwichbrot", color: "yellow" },
+          { name: "Geflügelwurst", color: "yellow" },
+          { name: "Zwiebelmettwurst", color: "yellow" },
+          { name: "Frischkäse Knoblauch", color: "yellow" },
           { name: "Käse", color: "yellow" },
-          { name: "Salami", color: "red" }
+          { name: "Salami", color: "red" },
+          { name: "Mayo Kania", color: "red" }
         ],
         warmItems: [
           { name: "Kartoffeln", color: "green" },
           { name: "Rotkohl", color: "green" },
+          { name: "Penne (125 g)", color: "yellow" },
+          { name: "Pesto (½ Glas)", color: "yellow" },
           { name: "Soße", color: "yellow" },
           { name: "Kassler", color: "red" }
         ],
@@ -571,7 +579,9 @@
           { name: "Soße z.B. Majo", color: "red" },
           { name: "Nugget", color: "yellow" }
         ],
-        savedBreadMenus: [],
+        savedBreadMenus: [
+          { name: "Brot Hähnchen", items: ["Mischbrot", "Putenbrust"], color: "green" }
+        ],
         savedWarmMenus: [
           { name: "Kassler mit Kartoffeln", items: ["Kartoffeln", "Rotkohl", "Soße", "Kassler"], color: "yellow" }
         ],
@@ -599,9 +609,8 @@
     function checkAutoReset() {
       const currentKey = resetDayKey();
       if (state.lastResetDay !== currentKey) {
-        const prevDelta = computeDayLevelDelta(state.usedXp);
-        state.levelXp = Math.max(0, state.levelXp + prevDelta);
-        state.settledDayDelta = 0;
+        const prevDelta = computeLiveRate(state.usedXp);
+        state.baseLevelXp = Math.max(0, state.baseLevelXp + prevDelta);
         state.lastResetDay = currentKey;
         state.usedXp = 0;
         state.lastDeduct = 0;
@@ -661,8 +670,7 @@
     }
 
     function effectiveLevelXp() {
-      const liveDelta = computeDayLevelDelta(state.usedXp);
-      return Math.max(0, state.levelXp + liveDelta);
+      return Math.max(0, state.baseLevelXp + computeLiveRate(state.usedXp));
     }
 
     function getLevelFromXp(xp) {
@@ -699,9 +707,9 @@
       document.getElementById("lastDeductText").textContent = `Letzter Abzug: ${state.lastDeduct} XP`;
       document.getElementById("penaltyInfo").textContent = `Straf-XP: ${penalty}`;
 
-      const liveDelta = computeDayLevelDelta(state.usedXp);
-      const sign = liveDelta >= 0 ? "+" : "";
-      document.getElementById("dayRewardPreview").textContent = `Tages-Belohnung bisher: ${sign}${liveDelta} Level-XP`;
+      const liveRate = computeLiveRate(state.usedXp);
+      const sign = liveRate >= 0 ? "+" : "";
+      document.getElementById("dayRewardPreview").textContent = `Live-Rate: ${sign}${liveRate} Level-XP`;
     }
 
     function renderStage() {
