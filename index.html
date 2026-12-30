@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101522" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Mahlzeiten-Tracker v15</title>
+  <title>Mahlzeiten-Tracker v16</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./mahlzeiten-icon.png" />
   <link rel="apple-touch-icon" href="./mahlzeiten-icon.png" />
@@ -72,6 +72,22 @@
     @keyframes boostPulseGold {
       0%, 100% { border-color: #facc15; box-shadow: 0 0 12px rgba(250, 204, 21, 0.45); }
       50% { border-color: #fef08a; box-shadow: 0 0 28px rgba(250, 204, 21, 0.9), inset 0 0 12px rgba(250, 204, 21, 0.28); }
+    }
+
+    @keyframes xpFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes xpSheen {
+      0% { transform: translateX(-140%); }
+      65%, 100% { transform: translateX(260%); }
+    }
+
+    @keyframes barGlowNearLevel {
+      0%, 100% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.32), 0 0 24px rgba(74, 222, 128, 0.18); }
+      50% { box-shadow: 0 0 22px rgba(250, 204, 21, 0.65), 0 0 34px rgba(34, 211, 238, 0.35); }
     }
 
     .card {
@@ -182,20 +198,36 @@
     .xp-sub-metrics { font-size: 0.9rem; font-weight: 700; color: #bae6fd; }
 
     .xp-bar-bg {
-      height: 22px;
+      position: relative;
+      height: 24px;
       width: 100%;
-      background: #1e263b;
+      background: #131b2e;
       border-radius: 999px;
       overflow: hidden;
       border: 1px solid #38bdf8;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+      animation: barGlowNearLevel 3s ease-in-out infinite;
     }
 
     .xp-bar-fill {
+      position: relative;
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #06b6d4, #4ade80, #facc15);
-      transition: width 0.25s ease, background 0.25s ease;
+      background: linear-gradient(90deg, #06b6d4, #22c55e, #facc15, #38bdf8);
+      background-size: 240% 100%;
+      animation: xpFlow 4.2s ease-in-out infinite;
+      transition: width 0.35s ease, background 0.35s ease;
+      overflow: hidden;
+    }
+
+    .xp-bar-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-24deg);
+      animation: xpSheen 3.4s ease-in-out infinite;
+      pointer-events: none;
     }
 
     .below-bar-row {
@@ -407,7 +439,7 @@
         </div>
         <div class="status-badge" id="statusBadge">
           <div style="font-weight:800;font-size:0.92rem" id="levelXpText">Gesamt-XP: 0</div>
-          <div class="sub" style="margin:0" id="todayUsedBadge">Heute genutzt: 0 XP</div>
+          <div class="sub" style="margin:0" id="todayUsedBadge">Heute genutzt: 225 XP</div>
         </div>
       </div>
 
@@ -497,8 +529,8 @@
       </div>
 
       <div class="budget-subtle">
-        <span id="dailyBudgetText">Heute: 0 / 2.000 XP verbraucht (2.000 übrig)</span>
-        <span id="lastDeductText">Letzter Abzug: 0 XP</span>
+        <span id="dailyBudgetText">Heute: 225 / 2.000 XP verbraucht (1.775 übrig)</span>
+        <span id="lastDeductText">Letzter Abzug: 45 XP</span>
       </div>
       <div class="mini-budget-bar">
         <div class="mini-budget-fill" id="miniBudgetFill"></div>
@@ -623,31 +655,28 @@
           Zusammenfassung
         </h2>
         <div id="summaryList" style="display:grid;gap:6px"></div>
-        <div class="sub">Gestern nachgetragen: 15 Nuggets, 2 Soßen, Brot mit Putenbrust, 1× Pommes Mittel (1.135 XP).</div>
+        <div class="sub">Heute 19:30: 5× Nugget (225 XP). Gestern nachgetragen: 15 Nuggets, 2 Soßen, Brot mit Putenbrust, 1× Pommes Mittel (1.135 XP).</div>
       </aside>
     </div>
 
     <section class="card">
       <h2 style="margin:0 0 10px;font-size:0.95rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.05em">Backup</h2>
       <div class="grid-2">
-        <button class="btn-green" id="saveBackupBtn">Backup sichern</button>
+        <button class="btn-green" id="saveBackupBtn">Backup-Datei laden</button>
         <button id="loadBackupBtn">Backup laden</button>
       </div>
-      <textarea id="backupBox" placeholder="Backup hier einfügen oder sichern..."></textarea>
-      <div class="log" id="backupStatus">Bereit.</div>
+      <textarea id="backupBox" placeholder="Optional: Backup-JSON hier einfügen oder nach Download prüfen..."></textarea>
+      <div class="log" id="backupStatus">Bereit – Backup wird als Datei mit Datum &amp; Uhrzeit gespeichert.</div>
     </section>
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v15";
-    const LEGACY_KEYS = ["zerwas_tracker_v14", "zerwas_tracker_v13"];
+    const KEY = "zerwas_tracker_v16";
     const DAILY_XP = 2000;
     const FAST_WINDOW_START_HOUR = 8;
     const FAST_WINDOW_HOURS = 16;
     const FAST_MAX_XP = 1000;
     const FAST_XP_PER_HOUR = Math.round(FAST_MAX_XP / FAST_WINDOW_HOURS);
-
-    const RETRO_YESTERDAY_XP = 675 + 130 + 110 + 220; // 1135 XP
 
     const COLOR_SCORE = { green: 1, yellow: 2, red: 3 };
     const BREAD_XP = { green: 110, yellow: 170, red: 230 };
@@ -664,10 +693,21 @@
       { min: 91, name: "Endstufe", stamp: "Taktik-Siegel", skyTop: "#3b321b", skyBot: "#14110a", torso: "#857a55", legs: "#59523b", carrier: "#3f3a29", marker: "#1c1917", splatter: "#eab308", border: "#facc15", cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35 }
     ];
 
+    function todayAt1930Timestamp(now = new Date()) {
+      const d = new Date(now);
+      d.setHours(19, 30, 0, 0);
+      return d.getTime();
+    }
+
     function resetDayKey(now = new Date()) {
       const d = new Date(now);
       if (d.getHours() < 6) d.setDate(d.getDate() - 1);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatBackupFilename(now = new Date()) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return `mahlzeiten-tracker-backup-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}.json`;
     }
 
     function getFastHours(now = new Date(), lastBookingAt = null) {
@@ -708,11 +748,11 @@
     function defaultState() {
       return {
         lastResetDay: resetDayKey(),
-        lastBookingAt: null,
-        retroYesterdayApplied: false,
-        usedXp: 0,
-        lastDeduct: 0,
-        baseLevelXp: 63,
+        lastBookingAt: todayAt1930Timestamp(),
+        retroYesterdayApplied: true,
+        usedXp: 225,
+        lastDeduct: 45,
+        baseLevelXp: 660,
         breadItems: [
           { name: "Mischbrot", color: "green" },
           { name: "Toast", color: "yellow" },
@@ -757,7 +797,7 @@
         ],
         selectedBread: [],
         selectedWarm: [],
-        counts: {}
+        counts: { Nugget: 5 }
       };
     }
 
@@ -765,16 +805,10 @@
       try {
         const direct = JSON.parse(localStorage.getItem(KEY) || "null");
         if (direct && typeof direct.usedXp === "number") return { ...defaultState(), ...direct };
-        for (const legacyKey of LEGACY_KEYS) {
-          const legacy = JSON.parse(localStorage.getItem(legacyKey) || "null");
-          if (legacy && typeof legacy.usedXp === "number") {
-            const migrated = { ...defaultState(), ...legacy };
-            localStorage.setItem(KEY, JSON.stringify(migrated));
-            return migrated;
-          }
-        }
       } catch (_) {}
-      return defaultState();
+      const init = defaultState();
+      localStorage.setItem(KEY, JSON.stringify(init));
+      return init;
     }
 
     let state = loadState();
@@ -783,14 +817,6 @@
     let editingWarmIndex = null;
 
     function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
-
-    function applyRetroYesterdayOnce() {
-      if (state.retroYesterdayApplied) return;
-      const yesterdayRate = Math.round(25 + ((DAILY_XP - RETRO_YESTERDAY_XP) / DAILY_XP) * 95);
-      state.baseLevelXp = Math.max(0, state.baseLevelXp + yesterdayRate);
-      state.retroYesterdayApplied = true;
-      save();
-    }
 
     function checkAutoReset() {
       const now = new Date();
@@ -890,11 +916,17 @@
         const minsToEight = (FAST_WINDOW_START_HOUR - hour) * 60 - now.getMinutes();
         return `Boost-Start in ${Math.max(1, minsToEight)} Min. · gleich geht's los!`;
       }
-      const minsLeft = Math.max(1, 60 - now.getMinutes());
       const hours = getFastHours(now, state.lastBookingAt);
       if (hours >= FAST_WINDOW_HOURS) {
         return "Tages-Bonus voll ausgeschöpft · stark!";
       }
+      const dayStart = new Date(now);
+      dayStart.setHours(FAST_WINDOW_START_HOUR, 0, 0, 0);
+      const anchor = (typeof state.lastBookingAt === "number" && state.lastBookingAt > dayStart.getTime())
+        ? state.lastBookingAt
+        : dayStart.getTime();
+      const elapsedMins = Math.floor((now.getTime() - anchor) / 60000);
+      const minsLeft = Math.max(1, 60 - (elapsedMins % 60));
       return `Nächster Boost in ${minsLeft} Min. · dranbleiben!`;
     }
 
@@ -916,9 +948,13 @@
 
       const barFill = document.getElementById("xpBarFill");
       barFill.style.width = `${info.pct}%`;
-      if (hours >= 6) barFill.style.background = "linear-gradient(90deg, #22d3ee, #facc15, #fef08a)";
-      else if (boost > 0) barFill.style.background = "linear-gradient(90deg, #06b6d4, #4ade80)";
-      else barFill.style.background = "linear-gradient(90deg, #16a34a, #4ade80)";
+      if (hours >= 6) {
+        barFill.style.background = "linear-gradient(90deg, #facc15, #fb923c, #22d3ee, #fef08a)";
+      } else if (boost > 0) {
+        barFill.style.background = "linear-gradient(90deg, #06b6d4, #22c55e, #38bdf8, #facc15)";
+      } else {
+        barFill.style.background = "linear-gradient(90deg, #15803d, #4ade80, #22d3ee, #4ade80)";
+      }
 
       document.getElementById("bonusSummaryText").textContent =
         hours >= 1 ? `Bonus-XP: +${boost} XP (${hours} Std.)` : "Bonus-XP: +0 XP";
@@ -1171,7 +1207,6 @@
     }
 
     function renderAll() {
-      applyRetroYesterdayOnce();
       checkAutoReset();
       const now = new Date();
       renderBar(now);
@@ -1267,15 +1302,29 @@
     };
 
     document.getElementById("saveBackupBtn").onclick = async () => {
-      const json = JSON.stringify(state);
-      document.getElementById("backupBox").value = json;
-      try { await navigator.clipboard.writeText(json); } catch (_) {}
-      document.getElementById("backupStatus").textContent = "Backup gesichert.";
+      const now = new Date();
+      const filename = formatBackupFilename(now);
+      const payload = JSON.stringify({ version: KEY, exportedAt: now.toISOString(), state }, null, 2);
+      document.getElementById("backupBox").value = payload;
+
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      try { await navigator.clipboard.writeText(payload); } catch (_) {}
+      document.getElementById("backupStatus").textContent = `Backup heruntergeladen: ${filename}`;
     };
 
     document.getElementById("loadBackupBtn").onclick = () => {
       try {
-        const parsed = JSON.parse(document.getElementById("backupBox").value);
+        const raw = JSON.parse(document.getElementById("backupBox").value);
+        const parsed = raw && raw.state && typeof raw.state.usedXp === "number" ? raw.state : raw;
         if (parsed && typeof parsed.usedXp === "number") {
           state = { ...defaultState(), ...parsed };
           save();
