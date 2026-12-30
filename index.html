@@ -64,6 +64,16 @@
       50% { border-color: #fde047; box-shadow: 0 0 20px rgba(253, 224, 71, 0.6); }
     }
 
+    @keyframes boostPulseCyan {
+      0%, 100% { border-color: #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, 0.35); }
+      50% { border-color: #a5f3fc; box-shadow: 0 0 24px rgba(34, 211, 238, 0.78), inset 0 0 10px rgba(34, 211, 238, 0.25); }
+    }
+
+    @keyframes boostPulseGold {
+      0%, 100% { border-color: #facc15; box-shadow: 0 0 12px rgba(250, 204, 21, 0.45); }
+      50% { border-color: #fef08a; box-shadow: 0 0 28px rgba(250, 204, 21, 0.9), inset 0 0 12px rgba(250, 204, 21, 0.28); }
+    }
+
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -82,7 +92,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
@@ -95,6 +105,61 @@
       border-radius: 12px;
       padding: 8px 14px;
       text-align: right;
+      transition: all 0.25s ease;
+    }
+
+    .status-badge.boost-low {
+      animation: boostPulseCyan 2.4s ease-in-out infinite;
+    }
+
+    .status-badge.boost-high {
+      animation: boostPulseGold 1.9s ease-in-out infinite;
+    }
+
+    .streak-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: #0d1424;
+      border: 1px solid #334155;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .streak-banner.active-low {
+      border-color: #22d3ee;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.14), rgba(16, 21, 34, 0.9));
+      animation: boostPulseCyan 2.6s ease-in-out infinite;
+    }
+
+    .streak-banner.active-high {
+      border-color: #facc15;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(34, 197, 94, 0.12));
+      animation: boostPulseGold 2.1s ease-in-out infinite;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.16);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .streak-pill.gold {
+      background: rgba(250, 204, 21, 0.2);
+      color: #fef08a;
+      border-color: rgba(250, 204, 21, 0.65);
     }
 
     .stamp-box {
@@ -102,6 +167,17 @@
       overflow: hidden;
       border: 1px solid #3b4b70;
       background: #0a0f1a;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .stamp-box.glow-cyan {
+      border-color: #22d3ee;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+    }
+
+    .stamp-box.glow-gold {
+      border-color: #facc15;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.45);
     }
 
     .stamp-box svg { display: block; width: 100%; height: auto; }
@@ -130,6 +206,43 @@
       width: 100%;
       background: linear-gradient(90deg, #16a34a, #4ade80);
       transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .legend-box {
+      background: #0b101d;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .legend-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--cyan);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .legend-box summary::-webkit-details-marker { display: none; }
+    .legend-body {
+      padding: 0 14px 12px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .legend-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
     }
 
     .main-grid {
@@ -299,16 +412,21 @@
     <section class="card">
       <div class="top-row">
         <div>
-          <div class="level-title" id="levelText">Level 3 / 100</div>
+          <div class="level-title" id="levelText">Level 1 / 100</div>
           <div class="sub" id="stageText">Feld-Neuling · Start-Markierer</div>
         </div>
-        <div class="status-badge">
-          <div style="font-weight:800;font-size:0.9rem" id="levelXpText">Level-XP: 183</div>
+        <div class="status-badge" id="statusBadge">
+          <div style="font-weight:800;font-size:0.92rem" id="levelXpText">Level-XP: 0</div>
           <div class="sub" style="margin:0" id="penaltyInfo">Straf-XP: 0</div>
         </div>
       </div>
 
-      <div class="stamp-box">
+      <div class="streak-banner" id="streakBanner">
+        <span id="streakLabel">Pausen-Boost startet ab 08:00 Uhr</span>
+        <span class="streak-pill" id="streakPill">+0 XP</span>
+      </div>
+
+      <div class="stamp-box" id="stampBox">
         <svg id="levelStamp" viewBox="0 0 600 420" role="img">
           <defs>
             <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -368,7 +486,7 @@
             <rect id="hpaTank" x="488" y="218" width="68" height="16" rx="7" fill="#374151" />
           </g>
           <rect id="stampFrame" x="280" y="346" width="304" height="54" rx="8" fill="#09110c" stroke="#4ade80" stroke-width="2" />
-          <text id="stampTitle" x="432" y="372" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800" font-family="system-ui, sans-serif">LEVEL 3: FELD-NEULING</text>
+          <text id="stampTitle" x="432" y="372" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800" font-family="system-ui, sans-serif">LEVEL 1: FELD-NEULING</text>
           <text id="stampSub" x="432" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">START-MARKIERER</text>
         </svg>
       </div>
@@ -387,6 +505,15 @@
         <div class="sub" id="dayRewardPreview">Live-Rate: +120 Level-XP</div>
       </div>
     </section>
+
+    <details class="legend-box">
+      <summary><span>? Ampel-Hilfe (3-Sekunden-Regel)</span><span class="sub" style="margin:0">aufklappen</span></summary>
+      <div class="legend-body">
+        <div class="legend-line"><span class="dot dot-green"></span><span><strong>Grün:</strong> Naturbelassen / mager, nicht paniert, kein Ölbad (Kartoffeln, Gemüse, Puten-/Hähnchenbrust, Ei).</span></div>
+        <div class="legend-line"><span class="dot dot-yellow"></span><span><strong>Gelb:</strong> Normales Alltagsessen / leicht verarbeitet (Brot, Nudeln, Käse, Backofen-TK, kleine Pommes).</span></div>
+        <div class="legend-line"><span class="dot dot-red"></span><span><strong>Rot:</strong> Stark verarbeitet, paniert + Pfanne/Fritteuse, fettig oder süß (Döner, große Pommes, Chips, Mayo).</span></div>
+      </div>
+    </details>
 
     <div class="main-grid">
       <div style="display:grid;gap:12px">
@@ -448,7 +575,7 @@
             </div>
             <div id="savedWarmMenus" style="display:grid;gap:6px"></div>
             <div class="row">
-              <input id="newWarmName" type="text" placeholder="Neue Zutat (z. B. Kartoffeln, Kassler)" />
+              <input id="newWarmName" type="text" placeholder="Neue Zutat (z. B. TK-Schnitzel Ofen)" />
               <select id="newWarmColor">
                 <option value="green">Grün</option>
                 <option value="yellow">Gelb</option>
@@ -497,7 +624,7 @@
           Zusammenfassung
         </h2>
         <div id="summaryList" style="display:grid;gap:6px"></div>
-        <div class="sub">Tipp: Einträge &amp; Menüs 3 Sek. gedrückt halten zum Löschen.</div>
+        <div class="sub">Gestern nachgetragen: 15 Nuggets, 2 Soßen, Brot mit Putenbrust, 1× Pommes Mittel (1.135 XP).</div>
       </aside>
     </div>
 
@@ -513,12 +640,19 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v13";
+    const KEY = "zerwas_tracker_v14";
     const DAILY_XP = 2000;
     const FAST_WINDOW_START_HOUR = 8;
     const FAST_WINDOW_HOURS = 16; // 08:00 bis 23:59 Uhr
     const FAST_MAX_XP = 1000;
     const FAST_XP_PER_HOUR = Math.round(FAST_MAX_XP / FAST_WINDOW_HOURS); // 63 XP/Std. (gedeckelt auf 1000)
+
+    // Einmaliger Nachtrag von gestern (komplett getrennt vom heutigen Timer)
+    // 15 Nuggets (Gelb, 45 XP) = 675 XP
+    // 2 Soßen (Gelb, 65 XP) = 130 XP
+    // Brot mit Putenbrust (Grün, 110 XP) = 110 XP
+    // 1x Pommes Mittel (Gelb, 220 XP) = 220 XP
+    const RETRO_YESTERDAY_XP = 675 + 130 + 110 + 220; // 1135 XP
 
     const COLOR_SCORE = { green: 1, yellow: 2, red: 3 };
     const BREAD_XP = { green: 110, yellow: 170, red: 230 };
@@ -580,6 +714,7 @@
       return {
         lastResetDay: resetDayKey(),
         lastBookingAt: null,
+        retroYesterdayApplied: false,
         usedXp: 0,
         lastDeduct: 0,
         baseLevelXp: 63,
@@ -604,6 +739,8 @@
           { name: "Penne (125 g)", color: "yellow" },
           { name: "Pesto (½ Glas)", color: "yellow" },
           { name: "Soße", color: "yellow" },
+          { name: "Backofen-Pommes (klein / ~150 g)", color: "yellow" },
+          { name: "Backofen-Pommes (groß / 300+ g)", color: "red" },
           { name: "Kassler", color: "red" }
         ],
         sweetItems: [
@@ -614,7 +751,7 @@
           { name: "Big Mac", color: "red" },
           { name: "Pommes Mittel", color: "yellow" },
           { name: "Pommes Groß", color: "red" },
-          { name: "Soße z.B. Majo", color: "red" },
+          { name: "Soße z.B. Majo", color: "yellow" },
           { name: "Nugget", color: "yellow" }
         ],
         savedBreadMenus: [
@@ -643,6 +780,16 @@
     let editingWarmIndex = null;
 
     function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+    function applyRetroYesterdayOnce() {
+      if (state.retroYesterdayApplied) return;
+      // Verrechnet den Vortags-Rest (2000 - 1135 = 865 XP übrig → positiver Tagesabschluss)
+      // ohne state.lastBookingAt für heute zu verändern.
+      const yesterdayRate = Math.round(25 + ((DAILY_XP - RETRO_YESTERDAY_XP) / DAILY_XP) * 95);
+      state.baseLevelXp = Math.max(0, state.baseLevelXp + yesterdayRate);
+      state.retroYesterdayApplied = true;
+      save();
+    }
 
     function checkAutoReset() {
       const now = new Date();
@@ -749,10 +896,41 @@
       document.getElementById("penaltyInfo").textContent = `Straf-XP: ${penalty}`;
 
       const liveRate = computeLiveRate(state.usedXp, now);
+      const hours = getFastHours(now, state.lastBookingAt);
       const boost = computeFastingBoost(now);
       const sign = liveRate >= 0 ? "+" : "";
       document.getElementById("dayRewardPreview").textContent =
         boost > 0 ? `Live-Rate: ${sign}${liveRate} Level-XP (inkl. +${boost})` : `Live-Rate: ${sign}${liveRate} Level-XP`;
+
+      const banner = document.getElementById("streakBanner");
+      const label = document.getElementById("streakLabel");
+      const pill = document.getElementById("streakPill");
+      const badge = document.getElementById("statusBadge");
+      const stampBox = document.getElementById("stampBox");
+
+      banner.className = "streak-banner";
+      pill.className = "streak-pill";
+      badge.className = "status-badge";
+      stampBox.className = "stamp-box";
+
+      if (hours >= 1 && boost > 0) {
+        const stdText = hours === 1 ? "1 Std. in Folge" : `${hours} Std. in Folge`;
+        label.textContent = `Bonus aktiv: ${stdText} ohne Buchung`;
+        pill.textContent = `+${boost} XP`;
+        if (hours >= 6) {
+          banner.classList.add("active-high");
+          pill.classList.add("gold");
+          badge.classList.add("boost-high");
+          stampBox.classList.add("glow-gold");
+        } else {
+          banner.classList.add("active-low");
+          badge.classList.add("boost-low");
+          stampBox.classList.add("glow-cyan");
+        }
+      } else {
+        label.textContent = "Pausen-Boost läuft im Fenster 08:00–23:59 (+63 XP/Std.)";
+        pill.textContent = "+0 XP";
+      }
     }
 
     function renderStage(now = new Date()) {
@@ -960,6 +1138,7 @@
     }
 
     function renderAll() {
+      applyRetroYesterdayOnce();
       checkAutoReset();
       const now = new Date();
       renderBar(now);
