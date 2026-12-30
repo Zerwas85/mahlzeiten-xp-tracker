@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101522" />
   <title>Mahlzeiten-Tracker</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/jpeg" href="./level-91-endstufe.jpg" />
+  <link rel="apple-touch-icon" href="./level-91-endstufe.jpg" />
   <style>
     :root {
       --bg: #07090f;
@@ -311,7 +315,7 @@
             </linearGradient>
             <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#33281b" />
-              <stop offset="100%" stop-color="#14100b" />
+              <stop id="groundBot" offset="100%" stop-color="#14100b" />
             </linearGradient>
           </defs>
           <rect x="0" y="0" width="600" height="420" fill="url(#skyGrad)" />
@@ -507,7 +511,7 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v10";
+    const KEY = "zerwas_tracker_v11";
     const DAILY_XP = 2000;
     const COLOR_SCORE = { green: 1, yellow: 2, red: 3 };
     const BREAD_XP = { green: 110, yellow: 170, red: 230 };
