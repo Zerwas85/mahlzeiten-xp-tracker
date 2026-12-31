@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101522" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Mahlzeiten-Tracker v17</title>
+  <title>Mahlzeiten-Tracker v18</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./mahlzeiten-icon.png" />
   <link rel="apple-touch-icon" href="./mahlzeiten-icon.png" />
@@ -236,10 +236,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 900;
       color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
       pointer-events: none;
       padding: 0 10px;
       white-space: nowrap;
@@ -434,12 +434,12 @@
     <section class="card">
       <div class="top-row">
         <div>
-          <div class="level-title" id="levelText">Level 11 / 100</div>
-          <div class="sub" id="stageText">Tippmann A5 · Hopper &amp; Cam</div>
+          <div class="level-title" id="levelText">Level 10 / 100</div>
+          <div class="sub" id="stageText">Feld-Neuling · Start-Markierer</div>
         </div>
         <div class="status-badge" id="statusBadge">
-          <div style="font-weight:800;font-size:0.92rem" id="levelXpText">Gesamt-XP: 935</div>
-          <div class="sub" style="margin:0" id="todayUsedBadge">Heute genutzt: 0 XP</div>
+          <div style="font-weight:800;font-size:0.92rem" id="levelXpText">Gesamt-XP: 898</div>
+          <div class="sub" style="margin:0" id="todayUsedBadge">Heute genutzt: 780 XP</div>
         </div>
       </div>
 
@@ -508,20 +508,20 @@
             <rect id="hpaTank" x="488" y="218" width="68" height="16" rx="7" fill="#374151" />
           </g>
           <rect id="stampFrame" x="280" y="346" width="304" height="54" rx="8" fill="#09110c" stroke="#4ade80" stroke-width="2" />
-          <text id="stampTitle" x="432" y="372" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800" font-family="system-ui, sans-serif">LEVEL 11: TIPPMANN A5</text>
-          <text id="stampSub" x="432" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">HOPPER &amp; CAM</text>
+          <text id="stampTitle" x="432" y="372" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800" font-family="system-ui, sans-serif">LEVEL 10: FELD-NEULING</text>
+          <text id="stampSub" x="432" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">START-MARKIERER</text>
         </svg>
       </div>
     </section>
 
     <section class="card">
       <div class="xp-head">
-        <div class="xp-main" id="levelRemainText">Noch 95 XP bis Level 12</div>
-        <div class="xp-sub-metrics" id="levelMetricsText">Gesamt: 935 XP · Ziel Level 12: 1030 XP</div>
+        <div class="xp-main" id="levelRemainText">Noch 18 XP bis Level 11</div>
+        <div class="xp-sub-metrics" id="levelMetricsText">Gesamt: 898 XP · Ziel Level 11: 916 XP</div>
       </div>
       <div class="xp-bar-bg">
         <div class="xp-bar-fill" id="xpBarFill"></div>
-        <div class="xp-bar-label" id="xpBarLabel">Noch 95 XP bis Level 12</div>
+        <div class="xp-bar-label" id="xpBarLabel">898 / 916 XP (98%)</div>
       </div>
 
       <div class="below-bar-row">
@@ -530,8 +530,8 @@
       </div>
 
       <div class="budget-subtle">
-        <span id="dailyBudgetText">Heute: 0 / 2.000 XP verbraucht (2.000 übrig)</span>
-        <span id="lastDeductText">Letzter Abzug: 0 XP</span>
+        <span id="dailyBudgetText">Heute: 780 / 2.000 XP verbraucht (1.220 übrig)</span>
+        <span id="lastDeductText">Letzter Abzug: 110 XP</span>
       </div>
       <div class="mini-budget-bar">
         <div class="mini-budget-fill" id="miniBudgetFill"></div>
@@ -542,8 +542,8 @@
       <summary><span>? Hilfe bei der Einordnung</span><span class="sub" style="margin:0">aufklappen</span></summary>
       <div class="legend-body">
         <div class="legend-line"><span class="dot dot-green"></span><span><strong>Grün:</strong> Naturbelassen / mager, nicht paniert, kein Ölbad (Kartoffeln, Gemüse, Puten-/Hähnchenbrust, Ei).</span></div>
-        <div class="legend-line"><span class="dot dot-yellow"></span><span><strong>Gelb:</strong> Normales Alltagsessen / leicht verarbeitet (Brot, Nudeln, Käse, Backofen-TK, kleine Pommes).</span></div>
-        <div class="legend-line"><span class="dot dot-red"></span><span><strong>Rot:</strong> Stark verarbeitet, paniert + Pfanne/Fritteuse, fettig oder süß (Döner, große Pommes, Chips, Mayo).</span></div>
+        <div class="legend-line"><span class="dot dot-yellow"></span><span><strong>Gelb:</strong> Normales Alltagsessen / leicht verarbeitet (Brot, Nudeln, Käse, 1 TL Butter, 1 EL Öl, kleine Pommes).</span></div>
+        <div class="legend-line"><span class="dot dot-red"></span><span><strong>Rot:</strong> Stark verarbeitet, paniert + Pfanne/Fritteuse, fettig oder süß (1 EL Butter, Bockwurst, Kassler, Chips, Mayo).</span></div>
       </div>
     </details>
 
@@ -568,8 +568,9 @@
         </details>
 
         <details class="acc ring-yellow">
-          <summary><span>Warme Mahlzeiten</span><span class="sub" style="margin:0">aufklappen · 3s = löschen</span></summary>
+          <summary><span>Warme Mahlzeiten · Direkt-Klick</span><span class="sub" style="margin:0">aufklappen · 3s = löschen</span></summary>
           <div class="acc-body">
+            <div class="sub">Einzelne Zutaten und Fette direkt antippen (Normalportionen).</div>
             <div id="warmChips" class="row"></div>
             <div class="row">
               <select id="warmSize">
@@ -645,8 +646,8 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v17";
-    const LEGACY_KEYS = ["zerwas_tracker_v16", "zerwas_tracker_v15", "zerwas_tracker_v14"];
+    const KEY = "zerwas_tracker_v18";
+    const LEGACY_KEYS = ["zerwas_tracker_v17", "zerwas_tracker_v16", "zerwas_tracker_v15", "zerwas_tracker_v14"];
     const DAILY_XP = 2000;
     const FAST_WINDOW_START_HOUR = 8;
     const FAST_WINDOW_HOURS = 16;
@@ -713,6 +714,17 @@
       return baseRate + computeFastingBoost(now);
     }
 
+    function ensureFatItems(stateObj) {
+      const hasBreadButter = stateObj.breadItems.some((i) => i.name.toLowerCase().includes("1 tl butter"));
+      if (!hasBreadButter) stateObj.breadItems.push({ name: "1 TL Butter", color: "yellow" });
+
+      const hasWarmButter = stateObj.warmItems.some((i) => i.name.toLowerCase().includes("1 el butter"));
+      if (!hasWarmButter) stateObj.warmItems.push({ name: "1 EL Butter", color: "red" });
+
+      const hasWarmOil = stateObj.warmItems.some((i) => i.name.toLowerCase().includes("1 el öl"));
+      if (!hasWarmOil) stateObj.warmItems.push({ name: "1 EL Öl", color: "yellow" });
+    }
+
     function defaultState() {
       return {
         lastResetDay: resetDayKey(),
@@ -733,6 +745,7 @@
           { name: "Zwiebelmettwurst", color: "yellow" },
           { name: "Frischkäse Knoblauch", color: "yellow" },
           { name: "Käse", color: "yellow" },
+          { name: "1 TL Butter", color: "yellow" },
           { name: "Salami", color: "red" },
           { name: "Mayo Kania", color: "red" },
           { name: "Bockwurst", color: "red" }
@@ -743,9 +756,11 @@
           { name: "Penne (125 g)", color: "yellow" },
           { name: "Pesto (½ Glas)", color: "yellow" },
           { name: "Soße", color: "yellow" },
+          { name: "1 EL Öl", color: "yellow" },
           { name: "Backofen-Pommes (klein / ~150 g)", color: "yellow" },
           { name: "Backofen-Pommes (groß / 300+ g)", color: "red" },
-          { name: "Kassler", color: "red" }
+          { name: "Kassler", color: "red" },
+          { name: "1 EL Butter", color: "red" }
         ],
         sweetItems: [
           { name: "Chips", color: "red" },
@@ -775,11 +790,16 @@
       const base = defaultState();
       try {
         const direct = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (direct && typeof direct.usedXp === "number") return { ...base, ...direct };
+        if (direct && typeof direct.usedXp === "number") {
+          const merged = { ...base, ...direct };
+          ensureFatItems(merged);
+          return merged;
+        }
         for (const k of LEGACY_KEYS) {
           const legacy = JSON.parse(localStorage.getItem(k) || "null");
           if (legacy && typeof legacy.usedXp === "number") {
             const migrated = { ...base, ...legacy };
+            ensureFatItems(migrated);
             localStorage.setItem(KEY, JSON.stringify(migrated));
             return migrated;
           }
@@ -830,6 +850,20 @@
       });
       el.addEventListener("pointerleave", cancel);
       el.addEventListener("pointercancel", cancel);
+    }
+
+    function warmItemXp(item) {
+      const n = item.name.toLowerCase();
+      const factor = Number(document.getElementById("warmSize").value) || 1;
+      if (n.includes("1 el butter")) return 130;
+      if (n.includes("1 el öl")) return 85;
+      return Math.round((WARM_XP[item.color] || 320) * factor);
+    }
+
+    function breadItemXp(item) {
+      const n = item.name.toLowerCase();
+      if (n.includes("1 tl butter")) return 60;
+      return BREAD_XP[item.color] || 150;
     }
 
     function mcdItemXp(item) {
@@ -903,9 +937,14 @@
       document.getElementById("levelXpText").textContent = `Gesamt-XP: ${totalXp}`;
       document.getElementById("todayUsedBadge").textContent = `Heute genutzt: ${state.usedXp} XP`;
 
-      const remainLabel = info.level >= 100 ? "Maximal-Level 100" : `Noch ${info.remaining} XP bis Level ${info.level + 1}`;
-      document.getElementById("levelRemainText").textContent = remainLabel;
-      document.getElementById("xpBarLabel").textContent = remainLabel;
+      const pctRounded = Math.round(info.pct);
+      const barText = info.level >= 100
+        ? `${totalXp} / ${totalXp} XP (100%)`
+        : `${totalXp} / ${info.nextThreshold} XP (${pctRounded}%)`;
+
+      document.getElementById("levelRemainText").textContent =
+        info.level >= 100 ? "Maximal-Level 100 erreicht" : `Noch ${info.remaining} XP bis Level ${info.level + 1}`;
+      document.getElementById("xpBarLabel").textContent = barText;
       document.getElementById("levelMetricsText").textContent =
         info.level >= 100
           ? `Gesamt: ${totalXp} XP`
@@ -1092,11 +1131,8 @@
       const now = new Date();
       renderBar(now);
       renderStage(now);
-      renderSimpleChips("breadChips", state.breadItems, (item) => BREAD_XP[item.color] || 150);
-      renderSimpleChips("warmChips", state.warmItems, (item) => {
-        const factor = Number(document.getElementById("warmSize").value) || 1;
-        return Math.round((WARM_XP[item.color] || 320) * factor);
-      });
+      renderSimpleChips("breadChips", state.breadItems, breadItemXp);
+      renderSimpleChips("warmChips", state.warmItems, warmItemXp);
       renderSimpleChips("sweetChips", state.sweetItems, (item) => SWEET_XP[item.color] || 125);
       renderSimpleChips("mcdChips", state.mcdItems, mcdItemXp);
       renderSavedMenus();
@@ -1110,7 +1146,7 @@
       state.breadItems.push({ name, color });
       document.getElementById("newBreadName").value = "";
       save();
-      renderSimpleChips("breadChips", state.breadItems, (item) => BREAD_XP[item.color] || 150);
+      renderSimpleChips("breadChips", state.breadItems, breadItemXp);
     };
 
     document.getElementById("addWarmBtn").onclick = () => {
@@ -1120,10 +1156,7 @@
       state.warmItems.push({ name, color });
       document.getElementById("newWarmName").value = "";
       save();
-      renderSimpleChips("warmChips", state.warmItems, (item) => {
-        const factor = Number(document.getElementById("warmSize").value) || 1;
-        return Math.round((WARM_XP[item.color] || 320) * factor);
-      });
+      renderSimpleChips("warmChips", state.warmItems, warmItemXp);
     };
 
     document.getElementById("addSweetBtn").onclick = () => {
@@ -1172,6 +1205,7 @@
         const parsed = raw && raw.state && typeof raw.state.usedXp === "number" ? raw.state : raw;
         if (parsed && typeof parsed.usedXp === "number") {
           state = { ...defaultState(), ...parsed };
+          ensureFatItems(state);
           save();
           renderAll();
           document.getElementById("backupStatus").textContent = "Backup automatisch aufgespielt.";
