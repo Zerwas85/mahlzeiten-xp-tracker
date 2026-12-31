@@ -36,12 +36,22 @@
     }
 
     .wrap { max-width: 840px; margin: 0 auto; display: grid; gap: 14px; }
+    .title-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     h1 {
       margin: 0;
       font-size: 1.5rem;
       background: linear-gradient(90deg, #4ade80, #facc15, #f87171);
       -webkit-background-clip: text;
       color: transparent;
+    }
+    .cloud-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid #3b4b70;
+      color: #67e8f9;
     }
 
     @keyframes glowGreen {
@@ -429,7 +439,10 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>Mahlzeiten-Tracker</h1>
+    <div class="title-bar">
+      <h1>Mahlzeiten-Tracker</h1>
+      <span class="cloud-badge" id="cloudBadge">Cloud: verbinde…</span>
+    </div>
 
     <section class="card">
       <div class="top-row">
@@ -635,19 +648,26 @@
     </div>
 
     <section class="card">
-      <h2 style="margin:0 0 10px;font-size:0.95rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.05em">Backup</h2>
+      <h2 style="margin:0 0 10px;font-size:0.95rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.05em">Backup &amp; Cloud</h2>
       <div class="grid-2">
         <button class="btn-green" id="saveBackupBtn">Backup speichern</button>
         <button id="loadBackupBtn">Backup laden</button>
       </div>
+      <div class="row" style="margin-top:8px">
+        <button id="forceCloudSyncBtn" style="flex:1">Jetzt in Firebase sichern</button>
+        <button id="pullCloudBtn" style="flex:1">Aus Firebase neu laden</button>
+      </div>
       <textarea id="backupBox" placeholder="Optional: Backup-JSON hier einfügen oder nach Download prüfen..."></textarea>
-      <div class="log" id="backupStatus">Bereit – Backup speichern lädt eine JSON-Datei mit Datum &amp; Uhrzeit.</div>
+      <div class="log" id="backupStatus">Bereit – jede Änderung wird automatisch in Firebase synchronisiert.</div>
     </section>
   </div>
 
   <script>
     const KEY = "zerwas_tracker_v18";
     const LEGACY_KEYS = ["zerwas_tracker_v17", "zerwas_tracker_v16", "zerwas_tracker_v15", "zerwas_tracker_v14"];
+    const FB_DB_URL = "https://mahlzeiten-tracker-764d1-default-rtdb.europe-west1.firebasedatabase.app";
+    const FB_STATE_PATH = "/mahlzeitenTracker/zerwas/state.json";
+
     const DAILY_XP = 2000;
     const FAST_WINDOW_START_HOUR = 8;
     const FAST_WINDOW_HOURS = 16;
@@ -674,9 +694,21 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
+    function isoDayKey(now = new Date()) {
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
     function formatBackupFilename(now = new Date()) {
       const pad = (n) => String(n).padStart(2, "0");
       return `mahlzeiten-tracker-backup-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}.json`;
+    }
+
+    function setCloudBadge(text, color = "#67e8f9", border = "#3b4b70") {
+      const badge = document.getElementById("cloudBadge");
+      if (!badge) return;
+      badge.textContent = text;
+      badge.style.color = color;
+      badge.style.borderColor = border;
     }
 
     function getFastHours(now = new Date(), lastBookingAt = null) {
@@ -729,6 +761,7 @@
       return {
         lastResetDay: resetDayKey(),
         lastBookingAt: null,
+        updatedAt: Date.now(),
         retroYesterdayApplied: true,
         usedXp: 0,
         lastDeduct: 0,
@@ -786,20 +819,23 @@
       };
     }
 
+    function normalizeState(raw) {
+      const base = defaultState();
+      const merged = { ...base, ...(raw || {}) };
+      ensureFatItems(merged);
+      if (typeof merged.updatedAt !== "number") merged.updatedAt = Date.now();
+      return merged;
+    }
+
     function loadState() {
       const base = defaultState();
       try {
         const direct = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (direct && typeof direct.usedXp === "number") {
-          const merged = { ...base, ...direct };
-          ensureFatItems(merged);
-          return merged;
-        }
+        if (direct && typeof direct.usedXp === "number") return normalizeState(direct);
         for (const k of LEGACY_KEYS) {
           const legacy = JSON.parse(localStorage.getItem(k) || "null");
           if (legacy && typeof legacy.usedXp === "number") {
-            const migrated = { ...base, ...legacy };
-            ensureFatItems(migrated);
+            const migrated = normalizeState(legacy);
             localStorage.setItem(KEY, JSON.stringify(migrated));
             return migrated;
           }
@@ -810,7 +846,85 @@
     }
 
     let state = loadState();
-    function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+    let syncTimer = null;
+
+    async function fbPut(path, payload) {
+      const res = await fetch(`${FB_DB_URL}${path}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    }
+
+    async function fbGet(path) {
+      const res = await fetch(`${FB_DB_URL}${path}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function pushToFirebase(forceDailyBackup = false) {
+      setCloudBadge("Cloud: sync…", "#fde047", "#eab308");
+      const envelope = {
+        updatedAt: state.updatedAt || Date.now(),
+        device: "galaxy-z-fold-7-pwa",
+        state
+      };
+      try {
+        await fbPut(FB_STATE_PATH, envelope);
+        const dayKey = isoDayKey();
+        const backupPath = `/mahlzeitenTracker/backups/${dayKey}.json`;
+        if (forceDailyBackup) {
+          await fbPut(backupPath, envelope);
+        } else {
+          const existing = await fbGet(backupPath).catch(() => null);
+          if (!existing) await fbPut(backupPath, envelope);
+        }
+        setCloudBadge("Cloud: aktiv", "#4ade80", "#22c55e");
+        document.getElementById("backupStatus").textContent =
+          `Firebase synchronisiert (${new Date().toLocaleTimeString("de-DE")}).`;
+      } catch (_) {
+        setCloudBadge("Cloud: offline", "#f87171", "#ef4444");
+        document.getElementById("backupStatus").textContent =
+          "Keine Cloud-Verbindung – lokal gespeichert, wird beim nächsten Sync nachgezogen.";
+      }
+    }
+
+    function scheduleFirebasePush(forceDailyBackup = false) {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => pushToFirebase(forceDailyBackup), 200);
+    }
+
+    async function pullFromFirebase(manual = false) {
+      setCloudBadge("Cloud: prüfe…", "#67e8f9", "#22d3ee");
+      try {
+        const remote = await fbGet(FB_STATE_PATH);
+        if (remote && remote.state && typeof remote.state.usedXp === "number") {
+          const remoteUpdatedAt = Number(remote.updatedAt || remote.state.updatedAt || 0);
+          const localUpdatedAt = Number(state.updatedAt || 0);
+          const hasLocalCache = Boolean(localStorage.getItem(KEY));
+          if (manual || !hasLocalCache || remoteUpdatedAt >= localUpdatedAt) {
+            state = normalizeState({ ...remote.state, updatedAt: remoteUpdatedAt || Date.now() });
+            localStorage.setItem(KEY, JSON.stringify(state));
+            renderAll();
+            setCloudBadge("Cloud: aktiv", "#4ade80", "#22c55e");
+            document.getElementById("backupStatus").textContent =
+              "Stand aus Firebase geladen.";
+            return;
+          }
+        }
+        await pushToFirebase(false);
+      } catch (_) {
+        setCloudBadge("Cloud: offline", "#f87171", "#ef4444");
+      }
+    }
+
+    function save(syncCloud = true) {
+      state.updatedAt = Date.now();
+      localStorage.setItem(KEY, JSON.stringify(state));
+      if (syncCloud) scheduleFirebasePush(false);
+    }
 
     function checkAutoReset() {
       const now = new Date();
@@ -823,7 +937,7 @@
         state.usedXp = 0;
         state.lastDeduct = 0;
         state.counts = {};
-        save();
+        save(true);
       }
     }
 
@@ -878,7 +992,7 @@
       state.lastDeduct = deduct;
       state.lastBookingAt = Date.now();
       state.counts[label] = (state.counts[label] || 0) + 1;
-      save();
+      save(true);
       renderAll();
     }
 
@@ -1045,7 +1159,7 @@
           () => {
             if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
               items.splice(idx, 1);
-              save();
+              save(true);
               renderSimpleChips(boxId, items, xpFn);
             }
           }
@@ -1065,7 +1179,7 @@
         attachLongPress(row, () => {}, () => {
           if (confirm(`Möchtest du „${m.name}“ löschen?`)) {
             state.savedBreadMenus.splice(idx, 1);
-            save();
+            save(true);
             renderSavedMenus();
           }
         });
@@ -1082,7 +1196,7 @@
         attachLongPress(row, () => {}, () => {
           if (confirm(`Möchtest du „${m.name}“ löschen?`)) {
             state.savedWarmMenus.splice(idx, 1);
-            save();
+            save(true);
             renderSavedMenus();
           }
         });
@@ -1118,7 +1232,7 @@
         attachLongPress(row, () => {}, () => {
           if (confirm(`Möchtest du „${label}“ löschen?`)) {
             delete state.counts[label];
-            save();
+            save(true);
             renderSummary();
           }
         });
@@ -1145,7 +1259,7 @@
       if (!name) return;
       state.breadItems.push({ name, color });
       document.getElementById("newBreadName").value = "";
-      save();
+      save(true);
       renderSimpleChips("breadChips", state.breadItems, breadItemXp);
     };
 
@@ -1155,7 +1269,7 @@
       if (!name) return;
       state.warmItems.push({ name, color });
       document.getElementById("newWarmName").value = "";
-      save();
+      save(true);
       renderSimpleChips("warmChips", state.warmItems, warmItemXp);
     };
 
@@ -1165,7 +1279,7 @@
       if (!name) return;
       state.sweetItems.push({ name, color });
       document.getElementById("newSweetName").value = "";
-      save();
+      save(true);
       renderSimpleChips("sweetChips", state.sweetItems, (item) => SWEET_XP[item.color] || 125);
     };
 
@@ -1175,9 +1289,12 @@
       if (!name) return;
       state.mcdItems.push({ name, color });
       document.getElementById("newMcdName").value = "";
-      save();
+      save(true);
       renderSimpleChips("mcdChips", state.mcdItems, mcdItemXp);
     };
+
+    document.getElementById("forceCloudSyncBtn").onclick = () => pushToFirebase(true);
+    document.getElementById("pullCloudBtn").onclick = () => pullFromFirebase(true);
 
     document.getElementById("saveBackupBtn").onclick = async () => {
       const now = new Date();
@@ -1204,11 +1321,10 @@
         const raw = JSON.parse(document.getElementById("backupBox").value);
         const parsed = raw && raw.state && typeof raw.state.usedXp === "number" ? raw.state : raw;
         if (parsed && typeof parsed.usedXp === "number") {
-          state = { ...defaultState(), ...parsed };
-          ensureFatItems(state);
-          save();
+          state = normalizeState({ ...parsed, updatedAt: Date.now() });
+          save(true);
           renderAll();
-          document.getElementById("backupStatus").textContent = "Backup automatisch aufgespielt.";
+          document.getElementById("backupStatus").textContent = "Backup aufgespielt und in Firebase gesichert.";
         }
       } catch (_) {
         document.getElementById("backupStatus").textContent = "Ungültiges Backup.";
@@ -1216,6 +1332,7 @@
     };
 
     renderAll();
+    pullFromFirebase(false);
     setInterval(renderAll, 30000);
   </script>
 </body>
