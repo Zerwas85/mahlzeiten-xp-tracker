@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101522" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Mahlzeiten-Tracker v16</title>
+  <title>Mahlzeiten-Tracker v17</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./mahlzeiten-icon.png" />
   <link rel="apple-touch-icon" href="./mahlzeiten-icon.png" />
@@ -86,8 +86,8 @@
     }
 
     @keyframes barGlowNearLevel {
-      0%, 100% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.32), 0 0 24px rgba(74, 222, 128, 0.18); }
-      50% { box-shadow: 0 0 22px rgba(250, 204, 21, 0.65), 0 0 34px rgba(34, 211, 238, 0.35); }
+      0%, 100% { box-shadow: 0 0 14px rgba(34, 197, 94, 0.35), 0 0 24px rgba(250, 204, 21, 0.18); }
+      50% { box-shadow: 0 0 24px rgba(239, 68, 68, 0.65), 0 0 36px rgba(250, 204, 21, 0.45); }
     }
 
     .card {
@@ -199,12 +199,12 @@
 
     .xp-bar-bg {
       position: relative;
-      height: 24px;
+      height: 30px;
       width: 100%;
       background: #131b2e;
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid #38bdf8;
+      border: 1px solid #facc15;
       animation: barGlowNearLevel 3s ease-in-out infinite;
     }
 
@@ -212,9 +212,9 @@
       position: relative;
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #06b6d4, #22c55e, #facc15, #38bdf8);
-      background-size: 240% 100%;
-      animation: xpFlow 4.2s ease-in-out infinite;
+      background: linear-gradient(90deg, #16a34a, #4ade80, #facc15, #f97316, #ef4444);
+      background-size: 260% 100%;
+      animation: xpFlow 3.8s ease-in-out infinite;
       transition: width 0.35s ease, background 0.35s ease;
       overflow: hidden;
     }
@@ -226,8 +226,23 @@
       width: 45%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
       transform: skewX(-24deg);
-      animation: xpSheen 3.4s ease-in-out infinite;
+      animation: xpSheen 3.2s ease-in-out infinite;
       pointer-events: none;
+    }
+
+    .xp-bar-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      padding: 0 10px;
+      white-space: nowrap;
     }
 
     .below-bar-row {
@@ -353,7 +368,6 @@
       overflow: hidden;
     }
 
-    .chip.active { border-color: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.45); background: #1e2a47; }
     .chip.holding::after, .hold-row.holding::after {
       content: "";
       position: absolute;
@@ -382,7 +396,6 @@
     input[type="text"] { flex: 1; min-width: 140px; }
     textarea { width: 100%; min-height: 76px; margin-top: 8px; font-family: ui-monospace, monospace; }
 
-    .builder-box { background: #0b101d; border: 1px dashed #38bdf8; border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
     .menu-card {
       display: flex;
       justify-content: space-between;
@@ -411,19 +424,6 @@
       overflow: hidden;
     }
 
-    .avg-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.84rem;
-      border: 1px solid #3b4b70;
-      background: #0a0f1a;
-      width: fit-content;
-    }
-
     .log { font-size: 0.84rem; color: var(--muted); }
   </style>
 </head>
@@ -434,12 +434,12 @@
     <section class="card">
       <div class="top-row">
         <div>
-          <div class="level-title" id="levelText">Level 1 / 100</div>
-          <div class="sub" id="stageText">Feld-Neuling · Start-Markierer</div>
+          <div class="level-title" id="levelText">Level 11 / 100</div>
+          <div class="sub" id="stageText">Tippmann A5 · Hopper &amp; Cam</div>
         </div>
         <div class="status-badge" id="statusBadge">
-          <div style="font-weight:800;font-size:0.92rem" id="levelXpText">Gesamt-XP: 0</div>
-          <div class="sub" style="margin:0" id="todayUsedBadge">Heute genutzt: 360 XP</div>
+          <div style="font-weight:800;font-size:0.92rem" id="levelXpText">Gesamt-XP: 935</div>
+          <div class="sub" style="margin:0" id="todayUsedBadge">Heute genutzt: 0 XP</div>
         </div>
       </div>
 
@@ -508,29 +508,30 @@
             <rect id="hpaTank" x="488" y="218" width="68" height="16" rx="7" fill="#374151" />
           </g>
           <rect id="stampFrame" x="280" y="346" width="304" height="54" rx="8" fill="#09110c" stroke="#4ade80" stroke-width="2" />
-          <text id="stampTitle" x="432" y="372" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800" font-family="system-ui, sans-serif">LEVEL 1: FELD-NEULING</text>
-          <text id="stampSub" x="432" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">START-MARKIERER</text>
+          <text id="stampTitle" x="432" y="372" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800" font-family="system-ui, sans-serif">LEVEL 11: TIPPMANN A5</text>
+          <text id="stampSub" x="432" y="391" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">HOPPER &amp; CAM</text>
         </svg>
       </div>
     </section>
 
     <section class="card">
       <div class="xp-head">
-        <div class="xp-main" id="levelRemainText">Noch 70 XP bis Level 2</div>
-        <div class="xp-sub-metrics" id="levelMetricsText">Gesamt: 0 XP · Ziel Level 2: 70 XP</div>
+        <div class="xp-main" id="levelRemainText">Noch 95 XP bis Level 12</div>
+        <div class="xp-sub-metrics" id="levelMetricsText">Gesamt: 935 XP · Ziel Level 12: 1030 XP</div>
       </div>
       <div class="xp-bar-bg">
         <div class="xp-bar-fill" id="xpBarFill"></div>
+        <div class="xp-bar-label" id="xpBarLabel">Noch 95 XP bis Level 12</div>
       </div>
 
       <div class="below-bar-row">
-        <div class="bonus-tag" id="bonusSummaryText">Bonus-XP: +0 XP</div>
+        <div class="bonus-tag" id="bonusSummaryText">Bonus-XP: +63 XP (1 Std.)</div>
         <div class="countdown-tag" id="hourCountdownText">Nächster Boost in 60 Min. · dranbleiben!</div>
       </div>
 
       <div class="budget-subtle">
-        <span id="dailyBudgetText">Heute: 360 / 2.000 XP verbraucht (1.640 übrig)</span>
-        <span id="lastDeductText">Letzter Abzug: 45 XP</span>
+        <span id="dailyBudgetText">Heute: 0 / 2.000 XP verbraucht (2.000 übrig)</span>
+        <span id="lastDeductText">Letzter Abzug: 0 XP</span>
       </div>
       <div class="mini-budget-bar">
         <div class="mini-budget-fill" id="miniBudgetFill"></div>
@@ -548,25 +549,11 @@
 
     <div class="main-grid">
       <div style="display:grid;gap:12px">
-        <details class="acc ring-green" open>
-          <summary><span>Brot &amp; Co.</span><span class="sub" style="margin:0">3s halten = löschen</span></summary>
+        <details class="acc ring-green">
+          <summary><span>Brot &amp; Co. · Direkt-Klick</span><span class="sub" style="margin:0">aufklappen · 3s = löschen</span></summary>
           <div class="acc-body">
+            <div class="sub">Jedes Antippen bucht sofort einzeln (Brot und Beilage getrennt).</div>
             <div id="breadChips" class="row"></div>
-            <div class="row">
-              <button class="btn-green" id="toggleBreadBuilderBtn">Menü zusammenstellen</button>
-              <button id="clearBreadBtn">Auswahl leeren</button>
-            </div>
-            <div class="builder-box" id="breadBuilderBox" style="display:none">
-              <div class="sub" id="breadBuilderText">Zutaten aus Brot &amp; Co. antippen…</div>
-              <div class="avg-badge">
-                <span class="dot dot-green" id="breadBuilderDot"></span>
-                <span id="breadBuilderColor">Farbe: –</span>
-              </div>
-              <div class="row">
-                <input id="breadMenuName" type="text" placeholder="Menü-Name (z. B. Abendbrot-Platte)" />
-                <button class="btn-green" id="saveBreadMenuBtn">Menü speichern</button>
-              </div>
-            </div>
             <div id="savedBreadMenus" style="display:grid;gap:6px"></div>
             <div class="row">
               <input id="newBreadName" type="text" placeholder="Neue Zutat (z. B. Gurke, Käse)" />
@@ -580,29 +567,16 @@
           </div>
         </details>
 
-        <details class="acc ring-yellow" open>
-          <summary><span>Warme Mahlzeiten</span><span class="sub" style="margin:0">3s halten = löschen</span></summary>
+        <details class="acc ring-yellow">
+          <summary><span>Warme Mahlzeiten</span><span class="sub" style="margin:0">aufklappen · 3s = löschen</span></summary>
           <div class="acc-body">
             <div id="warmChips" class="row"></div>
             <div class="row">
-              <button class="btn-yellow" id="toggleWarmBuilderBtn">Menü zusammenstellen</button>
               <select id="warmSize">
                 <option value="0.75">Wenig (≤ 100 g)</option>
                 <option value="1" selected>Mittel (≤ 200 g)</option>
                 <option value="1.35">Viel (&gt; 200 g)</option>
               </select>
-            </div>
-            <div class="builder-box" id="warmBuilderBox" style="display:none">
-              <div class="sub" id="warmBuilderText">Zutaten aus Warme Mahlzeiten antippen…</div>
-              <div class="avg-badge">
-                <span class="dot dot-green" id="warmBuilderDot"></span>
-                <span id="warmBuilderColor">Farbe: –</span>
-              </div>
-              <div class="row">
-                <input id="warmMenuName" type="text" placeholder="Menü-Name (z. B. Kassler mit Kartoffeln)" />
-                <button class="btn-yellow" id="saveWarmMenuBtn">Menü speichern</button>
-                <button id="cancelEditWarmBtn" style="display:none">Abbrechen</button>
-              </div>
             </div>
             <div id="savedWarmMenus" style="display:grid;gap:6px"></div>
             <div class="row">
@@ -617,8 +591,8 @@
           </div>
         </details>
 
-        <details class="acc ring-red" open>
-          <summary><span>Süßigkeiten</span><span class="sub" style="margin:0">Antippen = buchen · 3s = löschen</span></summary>
+        <details class="acc ring-red">
+          <summary><span>Süßigkeiten</span><span class="sub" style="margin:0">aufklappen · 3s = löschen</span></summary>
           <div class="acc-body">
             <div id="sweetChips" class="row"></div>
             <div class="row">
@@ -633,8 +607,8 @@
           </div>
         </details>
 
-        <details class="acc ring-mcd" open>
-          <summary><span>McDonald's</span><span class="sub" style="margin:0">Frei eintragen · 3s = löschen</span></summary>
+        <details class="acc ring-mcd">
+          <summary><span>McDonald's</span><span class="sub" style="margin:0">aufklappen · 3s = löschen</span></summary>
           <div class="acc-body">
             <div id="mcdChips" class="row"></div>
             <div class="row">
@@ -671,14 +645,14 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v16";
+    const KEY = "zerwas_tracker_v17";
+    const LEGACY_KEYS = ["zerwas_tracker_v16", "zerwas_tracker_v15", "zerwas_tracker_v14"];
     const DAILY_XP = 2000;
     const FAST_WINDOW_START_HOUR = 8;
     const FAST_WINDOW_HOURS = 16;
     const FAST_MAX_XP = 1000;
     const FAST_XP_PER_HOUR = Math.round(FAST_MAX_XP / FAST_WINDOW_HOURS);
 
-    const COLOR_SCORE = { green: 1, yellow: 2, red: 3 };
     const BREAD_XP = { green: 110, yellow: 170, red: 230 };
     const WARM_XP = { green: 240, yellow: 360, red: 500 };
     const SWEET_XP = { green: 75, yellow: 125, red: 185 };
@@ -692,12 +666,6 @@
       { min: 71, name: "MultiCam & …", stamp: "Optik & Holster", skyTop: "#2c3d28", skyBot: "#131b11", torso: "#787153", legs: "#5c5742", carrier: "#444030", marker: "#27272a", splatter: "#6b4423", border: "#38bdf8", cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35 },
       { min: 91, name: "Endstufe", stamp: "Taktik-Siegel", skyTop: "#3b321b", skyBot: "#14110a", torso: "#857a55", legs: "#59523b", carrier: "#3f3a29", marker: "#1c1917", splatter: "#eab308", border: "#facc15", cam: 1, hopper: 0, mag: 1, optic: 1, holster: 1, tank: 0.35 }
     ];
-
-    function todayAtTimeTimestamp(hour, minute, now = new Date()) {
-      const d = new Date(now);
-      d.setHours(hour, minute, 0, 0);
-      return d.getTime();
-    }
 
     function resetDayKey(now = new Date()) {
       const d = new Date(now);
@@ -748,11 +716,11 @@
     function defaultState() {
       return {
         lastResetDay: resetDayKey(),
-        lastBookingAt: todayAtTimeTimestamp(21, 10),
+        lastBookingAt: null,
         retroYesterdayApplied: true,
-        usedXp: 360,
-        lastDeduct: 45,
-        baseLevelXp: 660,
+        usedXp: 0,
+        lastDeduct: 0,
+        baseLevelXp: 815,
         breadItems: [
           { name: "Mischbrot", color: "green" },
           { name: "Toast", color: "yellow" },
@@ -766,7 +734,8 @@
           { name: "Frischkäse Knoblauch", color: "yellow" },
           { name: "Käse", color: "yellow" },
           { name: "Salami", color: "red" },
-          { name: "Mayo Kania", color: "red" }
+          { name: "Mayo Kania", color: "red" },
+          { name: "Bockwurst", color: "red" }
         ],
         warmItems: [
           { name: "Kartoffeln", color: "green" },
@@ -790,32 +759,37 @@
           { name: "Nugget", color: "yellow" }
         ],
         savedBreadMenus: [
-          { name: "Brot Hähnchen", items: ["Mischbrot", "Putenbrust"], color: "green" }
+          { name: "Brot Hähnchen", items: ["Mischbrot", "Putenbrust"], color: "green" },
+          { name: "Mischbrot geflügelwurst", items: ["Mischbrot", "Geflügelwurst"], color: "yellow" },
+          { name: "Mischbrot zwiebelmettwurst", items: ["Mischbrot", "Zwiebelmettwurst"], color: "yellow" },
+          { name: "Bockwurst", items: ["Bockwurst"], color: "red" }
         ],
         savedWarmMenus: [
           { name: "Kassler mit Kartoffeln", items: ["Kartoffeln", "Rotkohl", "Soße", "Kassler"], color: "yellow" }
         ],
-        selectedBread: [],
-        selectedWarm: [],
-        counts: { Nugget: 8 }
+        counts: {}
       };
     }
 
     function loadState() {
+      const base = defaultState();
       try {
         const direct = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (direct && typeof direct.usedXp === "number") return { ...defaultState(), ...direct };
+        if (direct && typeof direct.usedXp === "number") return { ...base, ...direct };
+        for (const k of LEGACY_KEYS) {
+          const legacy = JSON.parse(localStorage.getItem(k) || "null");
+          if (legacy && typeof legacy.usedXp === "number") {
+            const migrated = { ...base, ...legacy };
+            localStorage.setItem(KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+        }
       } catch (_) {}
-      const init = defaultState();
-      localStorage.setItem(KEY, JSON.stringify(init));
-      return init;
+      localStorage.setItem(KEY, JSON.stringify(base));
+      return base;
     }
 
     let state = loadState();
-    let breadBuilderOpen = false;
-    let warmBuilderOpen = false;
-    let editingWarmIndex = null;
-
     function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
 
     function checkAutoReset() {
@@ -857,16 +831,6 @@
       el.addEventListener("pointerleave", cancel);
       el.addEventListener("pointercancel", cancel);
     }
-
-    function calcColor(items) {
-      if (!items.length) return "green";
-      const avg = items.reduce((s, x) => s + COLOR_SCORE[x.color], 0) / items.length;
-      if (avg <= 1.6) return "green";
-      if (avg <= 2.35) return "yellow";
-      return "red";
-    }
-
-    function colorLabel(c) { return c === "green" ? "Grün" : c === "yellow" ? "Gelb" : "Rot"; }
 
     function mcdItemXp(item) {
       const n = item.name.toLowerCase();
@@ -939,8 +903,9 @@
       document.getElementById("levelXpText").textContent = `Gesamt-XP: ${totalXp}`;
       document.getElementById("todayUsedBadge").textContent = `Heute genutzt: ${state.usedXp} XP`;
 
-      document.getElementById("levelRemainText").textContent =
-        info.level >= 100 ? "Maximal-Level 100 erreicht" : `Noch ${info.remaining} XP bis Level ${info.level + 1}`;
+      const remainLabel = info.level >= 100 ? "Maximal-Level 100" : `Noch ${info.remaining} XP bis Level ${info.level + 1}`;
+      document.getElementById("levelRemainText").textContent = remainLabel;
+      document.getElementById("xpBarLabel").textContent = remainLabel;
       document.getElementById("levelMetricsText").textContent =
         info.level >= 100
           ? `Gesamt: ${totalXp} XP`
@@ -948,12 +913,12 @@
 
       const barFill = document.getElementById("xpBarFill");
       barFill.style.width = `${info.pct}%`;
-      if (hours >= 6) {
-        barFill.style.background = "linear-gradient(90deg, #facc15, #fb923c, #22d3ee, #fef08a)";
-      } else if (boost > 0) {
-        barFill.style.background = "linear-gradient(90deg, #06b6d4, #22c55e, #38bdf8, #facc15)";
+      if (info.pct >= 75) {
+        barFill.style.background = "linear-gradient(90deg, #facc15, #f97316, #ef4444, #fef08a)";
+      } else if (info.pct >= 40) {
+        barFill.style.background = "linear-gradient(90deg, #22c55e, #facc15, #f97316, #fef08a)";
       } else {
-        barFill.style.background = "linear-gradient(90deg, #15803d, #4ade80, #22d3ee, #4ade80)";
+        barFill.style.background = "linear-gradient(90deg, #15803d, #22c55e, #facc15, #4ade80)";
       }
 
       document.getElementById("bonusSummaryText").textContent =
@@ -1028,114 +993,6 @@
       document.getElementById("stampSub").textContent = stage.stamp.toUpperCase();
     }
 
-    function renderBread() {
-      const box = document.getElementById("breadChips");
-      box.innerHTML = "";
-      state.breadItems.forEach((item, idx) => {
-        const chip = document.createElement("div");
-        chip.className = "chip" + (state.selectedBread.includes(idx) ? " active" : "");
-        chip.innerHTML = `<span class="dot dot-${item.color}"></span>${item.name}`;
-        attachLongPress(
-          chip,
-          () => {
-            if (state.selectedBread.includes(idx)) state.selectedBread = state.selectedBread.filter((i) => i !== idx);
-            else state.selectedBread.push(idx);
-            renderBread();
-          },
-          () => {
-            if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
-              state.breadItems.splice(idx, 1);
-              state.selectedBread = [];
-              save();
-              renderBread();
-            }
-          }
-        );
-        box.appendChild(chip);
-      });
-
-      document.getElementById("breadBuilderBox").style.display = breadBuilderOpen ? "grid" : "none";
-      const chosen = state.selectedBread.map((i) => state.breadItems[i]).filter(Boolean);
-      document.getElementById("breadBuilderText").textContent =
-        chosen.length ? `Gewählt: ${chosen.map((x) => x.name).join(" + ")}` : "Zutaten aus Brot & Co. antippen…";
-      const col = calcColor(chosen);
-      document.getElementById("breadBuilderDot").className = `dot dot-${col}`;
-      document.getElementById("breadBuilderColor").textContent = chosen.length ? `Farbe: ${colorLabel(col)}` : "Farbe: –";
-
-      const list = document.getElementById("savedBreadMenus");
-      list.innerHTML = "";
-      state.savedBreadMenus.forEach((m, idx) => {
-        const row = document.createElement("div");
-        row.className = "menu-card hold-row";
-        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong><div class="sub">${m.items.join(" + ")}</div></div>
-          <button class="btn-green" style="padding:7px 11px;font-size:0.82rem" onclick="bookBreadMenu(${idx})">Buchen</button>`;
-        attachLongPress(row, () => {}, () => {
-          if (confirm(`Möchtest du „${m.name}“ löschen?`)) {
-            state.savedBreadMenus.splice(idx, 1);
-            save();
-            renderBread();
-          }
-        });
-        list.appendChild(row);
-      });
-    }
-
-    function renderWarm() {
-      const box = document.getElementById("warmChips");
-      box.innerHTML = "";
-      state.warmItems.forEach((item, idx) => {
-        const chip = document.createElement("div");
-        chip.className = "chip" + (state.selectedWarm.includes(idx) ? " active" : "");
-        chip.innerHTML = `<span class="dot dot-${item.color}"></span>${item.name}`;
-        attachLongPress(
-          chip,
-          () => {
-            if (state.selectedWarm.includes(idx)) state.selectedWarm = state.selectedWarm.filter((i) => i !== idx);
-            else state.selectedWarm.push(idx);
-            renderWarm();
-          },
-          () => {
-            if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
-              state.warmItems.splice(idx, 1);
-              state.selectedWarm = [];
-              save();
-              renderWarm();
-            }
-          }
-        );
-        box.appendChild(chip);
-      });
-
-      document.getElementById("warmBuilderBox").style.display = warmBuilderOpen ? "grid" : "none";
-      const chosen = state.selectedWarm.map((i) => state.warmItems[i]).filter(Boolean);
-      document.getElementById("warmBuilderText").textContent =
-        chosen.length ? `Gewählt: ${chosen.map((x) => x.name).join(" + ")}` : "Zutaten aus Warme Mahlzeiten antippen…";
-      const col = calcColor(chosen);
-      document.getElementById("warmBuilderDot").className = `dot dot-${col}`;
-      document.getElementById("warmBuilderColor").textContent = chosen.length ? `Farbe: ${colorLabel(col)}` : "Farbe: –";
-      document.getElementById("cancelEditWarmBtn").style.display = editingWarmIndex !== null ? "inline-block" : "none";
-
-      const list = document.getElementById("savedWarmMenus");
-      list.innerHTML = "";
-      state.savedWarmMenus.forEach((m, idx) => {
-        const row = document.createElement("div");
-        row.className = "menu-card hold-row";
-        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong><div class="sub">${m.items.join(" + ")}</div></div>
-          <div class="row" style="margin:0">
-            <button class="btn-yellow" style="padding:7px 10px;font-size:0.82rem" onclick="bookWarmMenu(${idx})">Essen</button>
-            <button style="padding:7px 10px;font-size:0.82rem" onclick="editWarmMenu(${idx})">Ändern</button>
-          </div>`;
-        attachLongPress(row, () => {}, () => {
-          if (confirm(`Möchtest du „${m.name}“ löschen?`)) {
-            state.savedWarmMenus.splice(idx, 1);
-            save();
-            renderWarm();
-          }
-        });
-        list.appendChild(row);
-      });
-    }
-
     function renderSimpleChips(boxId, items, xpFn) {
       const box = document.getElementById(boxId);
       box.innerHTML = "";
@@ -1158,29 +1015,53 @@
       });
     }
 
+    function renderSavedMenus() {
+      const breadList = document.getElementById("savedBreadMenus");
+      breadList.innerHTML = "";
+      state.savedBreadMenus.forEach((m, idx) => {
+        const row = document.createElement("div");
+        row.className = "menu-card hold-row";
+        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong><div class="sub">${m.items.join(" + ")}</div></div>
+          <button class="btn-green" style="padding:7px 11px;font-size:0.82rem" onclick="bookBreadMenu(${idx})">Buchen</button>`;
+        attachLongPress(row, () => {}, () => {
+          if (confirm(`Möchtest du „${m.name}“ löschen?`)) {
+            state.savedBreadMenus.splice(idx, 1);
+            save();
+            renderSavedMenus();
+          }
+        });
+        breadList.appendChild(row);
+      });
+
+      const warmList = document.getElementById("savedWarmMenus");
+      warmList.innerHTML = "";
+      state.savedWarmMenus.forEach((m, idx) => {
+        const row = document.createElement("div");
+        row.className = "menu-card hold-row";
+        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong><div class="sub">${m.items.join(" + ")}</div></div>
+          <button class="btn-yellow" style="padding:7px 10px;font-size:0.82rem" onclick="bookWarmMenu(${idx})">Essen</button>`;
+        attachLongPress(row, () => {}, () => {
+          if (confirm(`Möchtest du „${m.name}“ löschen?`)) {
+            state.savedWarmMenus.splice(idx, 1);
+            save();
+            renderSavedMenus();
+          }
+        });
+        warmList.appendChild(row);
+      });
+    }
+
     window.bookBreadMenu = (idx) => {
       const m = state.savedBreadMenus[idx];
       if (!m) return;
-      if (!confirm(`Hast du „${m.name}“ wirklich gegessen?`)) return;
       bookXp(m.name, BREAD_XP[m.color] || 150);
     };
 
     window.bookWarmMenu = (idx) => {
       const m = state.savedWarmMenus[idx];
       if (!m) return;
-      if (!confirm(`Hast du „${m.name}“ wirklich gegessen?`)) return;
       const factor = Number(document.getElementById("warmSize").value) || 1;
       bookXp(m.name, Math.round((WARM_XP[m.color] || 320) * factor));
-    };
-
-    window.editWarmMenu = (idx) => {
-      const m = state.savedWarmMenus[idx];
-      if (!m) return;
-      warmBuilderOpen = true;
-      editingWarmIndex = idx;
-      document.getElementById("warmMenuName").value = m.name;
-      state.selectedWarm = m.items.map((n) => state.warmItems.findIndex((w) => w.name === n)).filter((i) => i >= 0);
-      renderWarm();
     };
 
     function renderSummary() {
@@ -1211,26 +1092,16 @@
       const now = new Date();
       renderBar(now);
       renderStage(now);
-      renderBread();
-      renderWarm();
+      renderSimpleChips("breadChips", state.breadItems, (item) => BREAD_XP[item.color] || 150);
+      renderSimpleChips("warmChips", state.warmItems, (item) => {
+        const factor = Number(document.getElementById("warmSize").value) || 1;
+        return Math.round((WARM_XP[item.color] || 320) * factor);
+      });
       renderSimpleChips("sweetChips", state.sweetItems, (item) => SWEET_XP[item.color] || 125);
       renderSimpleChips("mcdChips", state.mcdItems, mcdItemXp);
+      renderSavedMenus();
       renderSummary();
     }
-
-    document.getElementById("toggleBreadBuilderBtn").onclick = () => { breadBuilderOpen = !breadBuilderOpen; renderBread(); };
-    document.getElementById("clearBreadBtn").onclick = () => { state.selectedBread = []; renderBread(); };
-    document.getElementById("saveBreadMenuBtn").onclick = () => {
-      const chosen = state.selectedBread.map((i) => state.breadItems[i]).filter(Boolean);
-      const name = document.getElementById("breadMenuName").value.trim() || chosen.map((x) => x.name).join(" + ");
-      if (!chosen.length || !name) return;
-      state.savedBreadMenus.push({ name, items: chosen.map((x) => x.name), color: calcColor(chosen) });
-      document.getElementById("breadMenuName").value = "";
-      state.selectedBread = [];
-      breadBuilderOpen = false;
-      save();
-      renderBread();
-    };
 
     document.getElementById("addBreadBtn").onclick = () => {
       const name = document.getElementById("newBreadName").value.trim();
@@ -1239,36 +1110,7 @@
       state.breadItems.push({ name, color });
       document.getElementById("newBreadName").value = "";
       save();
-      renderBread();
-    };
-
-    document.getElementById("toggleWarmBuilderBtn").onclick = () => {
-      warmBuilderOpen = !warmBuilderOpen;
-      if (!warmBuilderOpen) editingWarmIndex = null;
-      renderWarm();
-    };
-    document.getElementById("cancelEditWarmBtn").onclick = () => {
-      editingWarmIndex = null;
-      document.getElementById("warmMenuName").value = "";
-      state.selectedWarm = [];
-      renderWarm();
-    };
-    document.getElementById("saveWarmMenuBtn").onclick = () => {
-      const chosen = state.selectedWarm.map((i) => state.warmItems[i]).filter(Boolean);
-      const name = document.getElementById("warmMenuName").value.trim() || chosen.map((x) => x.name).join(" + ");
-      if (!chosen.length || !name) return;
-      const obj = { name, items: chosen.map((x) => x.name), color: calcColor(chosen) };
-      if (editingWarmIndex !== null && state.savedWarmMenus[editingWarmIndex]) {
-        state.savedWarmMenus[editingWarmIndex] = obj;
-        editingWarmIndex = null;
-      } else {
-        state.savedWarmMenus.push(obj);
-      }
-      document.getElementById("warmMenuName").value = "";
-      state.selectedWarm = [];
-      warmBuilderOpen = false;
-      save();
-      renderWarm();
+      renderSimpleChips("breadChips", state.breadItems, (item) => BREAD_XP[item.color] || 150);
     };
 
     document.getElementById("addWarmBtn").onclick = () => {
@@ -1278,7 +1120,10 @@
       state.warmItems.push({ name, color });
       document.getElementById("newWarmName").value = "";
       save();
-      renderWarm();
+      renderSimpleChips("warmChips", state.warmItems, (item) => {
+        const factor = Number(document.getElementById("warmSize").value) || 1;
+        return Math.round((WARM_XP[item.color] || 320) * factor);
+      });
     };
 
     document.getElementById("addSweetBtn").onclick = () => {
