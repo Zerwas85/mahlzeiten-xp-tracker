@@ -58,43 +58,35 @@
       0%, 100% { border-color: #22c55e; box-shadow: 0 0 12px rgba(34, 197, 94, 0.35), inset 0 0 8px rgba(34, 197, 94, 0.12); }
       50% { border-color: #86efac; box-shadow: 0 0 22px rgba(74, 222, 128, 0.65), inset 0 0 12px rgba(74, 222, 128, 0.22); }
     }
-
     @keyframes glowYellow {
       0%, 100% { border-color: #eab308; box-shadow: 0 0 12px rgba(234, 179, 8, 0.35), inset 0 0 8px rgba(234, 179, 8, 0.12); }
       50% { border-color: #fef08a; box-shadow: 0 0 22px rgba(250, 204, 21, 0.65), inset 0 0 12px rgba(250, 204, 21, 0.22); }
     }
-
     @keyframes glowRed {
       0%, 100% { border-color: #ef4444; box-shadow: 0 0 12px rgba(239, 68, 68, 0.35), inset 0 0 8px rgba(239, 68, 68, 0.12); }
       50% { border-color: #fca5a5; box-shadow: 0 0 22px rgba(248, 113, 113, 0.65), inset 0 0 12px rgba(248, 113, 113, 0.22); }
     }
-
     @keyframes glowMcd {
       0%, 100% { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.35); }
       50% { border-color: #fde047; box-shadow: 0 0 20px rgba(253, 224, 71, 0.6); }
     }
-
     @keyframes boostPulseCyan {
       0%, 100% { border-color: #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, 0.35); }
       50% { border-color: #a5f3fc; box-shadow: 0 0 24px rgba(34, 211, 238, 0.78), inset 0 0 10px rgba(34, 211, 238, 0.25); }
     }
-
     @keyframes boostPulseGold {
       0%, 100% { border-color: #facc15; box-shadow: 0 0 12px rgba(250, 204, 21, 0.45); }
       50% { border-color: #fef08a; box-shadow: 0 0 28px rgba(250, 204, 21, 0.9), inset 0 0 12px rgba(250, 204, 21, 0.28); }
     }
-
     @keyframes xpFlow {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
-
     @keyframes xpSheen {
       0% { transform: translateX(-140%); }
       65%, 100% { transform: translateX(260%); }
     }
-
     @keyframes barGlowNearLevel {
       0%, 100% { box-shadow: 0 0 14px rgba(34, 197, 94, 0.35), 0 0 24px rgba(250, 204, 21, 0.18); }
       50% { box-shadow: 0 0 24px rgba(239, 68, 68, 0.65), 0 0 36px rgba(250, 204, 21, 0.45); }
@@ -113,15 +105,7 @@
     .ring-red { border: 2px solid #ef4444; animation: glowRed 3.2s ease-in-out infinite; }
     .ring-mcd { border: 2px solid #f59e0b; animation: glowMcd 3.6s ease-in-out infinite; }
 
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
     .level-title { font-size: 1.18rem; font-weight: 800; color: #fff; }
     .sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
 
@@ -133,31 +117,19 @@
       text-align: right;
       transition: all 0.25s ease;
     }
-
     .status-badge.boost-low { animation: boostPulseCyan 2.4s ease-in-out infinite; }
     .status-badge.boost-high { animation: boostPulseGold 1.9s ease-in-out infinite; }
 
     .streak-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding: 9px 12px;
-      border-radius: 11px;
-      background: #0d1424;
-      border: 1px solid #334155;
-      font-size: 0.86rem;
-      font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 12px; padding: 9px 12px; border-radius: 11px;
+      background: #0d1424; border: 1px solid #334155; font-size: 0.86rem; font-weight: 700;
     }
-
     .streak-banner.active-low {
       border-color: #22d3ee;
       background: linear-gradient(90deg, rgba(34, 211, 238, 0.14), rgba(16, 21, 34, 0.9));
       animation: boostPulseCyan 2.6s ease-in-out infinite;
     }
-
     .streak-banner.active-high {
       border-color: #facc15;
       background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(34, 197, 94, 0.12));
@@ -165,158 +137,59 @@
     }
 
     .streak-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(34, 211, 238, 0.16);
-      color: #67e8f9;
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      font-weight: 800;
-      font-size: 0.82rem;
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(34, 211, 238, 0.16); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.45);
+      font-weight: 800; font-size: 0.82rem;
     }
+    .streak-pill.gold { background: rgba(250, 204, 21, 0.2); color: #fef08a; border-color: rgba(250, 204, 21, 0.65); }
 
-    .streak-pill.gold {
-      background: rgba(250, 204, 21, 0.2);
-      color: #fef08a;
-      border-color: rgba(250, 204, 21, 0.65);
-    }
-
-    .stamp-box {
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #3b4b70;
-      background: #0a0f1a;
-      transition: box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-
+    .stamp-box { border-radius: 12px; overflow: hidden; border: 1px solid #3b4b70; background: #0a0f1a; }
     .stamp-box.glow-cyan { border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); }
     .stamp-box.glow-gold { border-color: #facc15; box-shadow: 0 0 24px rgba(250, 204, 21, 0.45); }
     .stamp-box svg { display: block; width: 100%; height: auto; }
 
-    .xp-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
+    .xp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
     .xp-main { font-size: 1.18rem; font-weight: 800; color: #fff; }
     .xp-sub-metrics { font-size: 0.9rem; font-weight: 700; color: #bae6fd; }
 
     .xp-bar-bg {
-      position: relative;
-      height: 30px;
-      width: 100%;
-      background: #131b2e;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid #facc15;
-      animation: barGlowNearLevel 3s ease-in-out infinite;
+      position: relative; height: 30px; width: 100%; background: #131b2e; border-radius: 999px;
+      overflow: hidden; border: 1px solid #facc15; animation: barGlowNearLevel 3s ease-in-out infinite;
     }
-
     .xp-bar-fill {
-      position: relative;
-      height: 100%;
-      width: 0%;
+      position: relative; height: 100%; width: 0%;
       background: linear-gradient(90deg, #16a34a, #4ade80, #facc15, #f97316, #ef4444);
-      background-size: 260% 100%;
-      animation: xpFlow 3.8s ease-in-out infinite;
-      transition: width 0.35s ease, background 0.35s ease;
-      overflow: hidden;
+      background-size: 260% 100%; animation: xpFlow 3.8s ease-in-out infinite;
+      transition: width 0.35s ease, background 0.35s ease; overflow: hidden;
     }
-
     .xp-bar-fill::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      width: 45%;
+      content: ""; position: absolute; inset: 0; width: 45%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-      transform: skewX(-24deg);
-      animation: xpSheen 3.2s ease-in-out infinite;
-      pointer-events: none;
+      transform: skewX(-24deg); animation: xpSheen 3.2s ease-in-out infinite; pointer-events: none;
     }
-
     .xp-bar-label {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.88rem;
-      font-weight: 900;
-      color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-      pointer-events: none;
-      padding: 0 10px;
-      white-space: nowrap;
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 0.88rem; font-weight: 900; color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      pointer-events: none; padding: 0 10px; white-space: nowrap;
     }
 
-    .below-bar-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
+    .below-bar-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 0.9rem; font-weight: 700; }
     .bonus-tag { color: #fef08a; }
     .countdown-tag { color: #67e8f9; }
 
     .budget-subtle {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      padding-top: 9px;
-      border-top: 1px solid rgba(148, 163, 184, 0.18);
-      font-size: 0.8rem;
-      color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.8rem; color: var(--muted);
     }
+    .mini-budget-bar { height: 5px; width: 100%; margin-top: 6px; background: #172033; border-radius: 999px; overflow: hidden; }
+    .mini-budget-fill { height: 100%; width: 100%; background: rgba(74, 222, 128, 0.7); transition: width 0.25s ease, background 0.25s ease; }
 
-    .mini-budget-bar {
-      height: 5px;
-      width: 100%;
-      margin-top: 6px;
-      background: #172033;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .mini-budget-fill {
-      height: 100%;
-      width: 100%;
-      background: rgba(74, 222, 128, 0.7);
-      transition: width 0.25s ease, background 0.25s ease;
-    }
-
-    .legend-box {
-      background: #0b101d;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
+    .legend-box { background: #0b101d; border: 1px solid #334155; border-radius: 12px; overflow: hidden; }
     .legend-box summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--cyan);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      list-style: none; cursor: pointer; padding: 10px 14px; font-size: 0.88rem; font-weight: 800;
+      color: var(--cyan); display: flex; justify-content: space-between; align-items: center;
     }
-
     .legend-box summary::-webkit-details-marker { display: none; }
     .legend-body { padding: 0 14px 12px; display: grid; gap: 6px; font-size: 0.84rem; color: var(--text); }
     .legend-line { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
@@ -326,16 +199,9 @@
 
     details.acc { background: var(--panel); border-radius: 14px; overflow: hidden; }
     details.acc summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 13px 14px;
-      font-weight: 800;
-      background: var(--panel-2);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      list-style: none; cursor: pointer; padding: 13px 14px; font-weight: 800;
+      background: var(--panel-2); display: flex; justify-content: space-between; align-items: center;
     }
-
     details.acc.ring-green summary { color: #4ade80; }
     details.acc.ring-yellow summary { color: #fde047; }
     details.acc.ring-red summary { color: #fca5a5; }
@@ -344,49 +210,24 @@
     .acc-body { padding: 14px; display: grid; gap: 10px; }
 
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-
     button {
-      border: 1px solid #3b4b70;
-      background: var(--panel-2);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
+      border: 1px solid #3b4b70; background: var(--panel-2); color: var(--text);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
     }
-
-    button:active { transform: scale(0.98); }
     .btn-green { background: rgba(21, 128, 61, 0.55); border-color: #4ade80; }
     .btn-yellow { background: rgba(161, 98, 7, 0.55); border-color: #facc15; }
     .btn-red { background: rgba(185, 28, 28, 0.55); border-color: #f87171; }
     .btn-mcd { background: rgba(180, 83, 9, 0.55); border-color: #fbbf24; }
 
     .chip {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid #3b4b70;
-      background: var(--panel-2);
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      overflow: hidden;
+      position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+      border-radius: 999px; border: 1px solid #3b4b70; background: var(--panel-2);
+      font-size: 0.86rem; font-weight: 600; cursor: pointer; overflow: hidden;
     }
-
     .chip.holding::after, .hold-row.holding::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(239, 68, 68, 0.42);
-      animation: holdFill 3s linear forwards;
-      pointer-events: none;
+      content: ""; position: absolute; inset: 0; background: rgba(239, 68, 68, 0.42);
+      animation: holdFill 3s linear forwards; pointer-events: none;
     }
-
     @keyframes holdFill { from { transform: translateX(-100%); } to { transform: translateX(0%); } }
 
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
@@ -394,54 +235,28 @@
     .dot-yellow { background: var(--yellow); box-shadow: 0 0 6px var(--yellow); }
     .dot-red { background: var(--red); box-shadow: 0 0 6px var(--red); }
 
-    input, select, textarea {
-      background: #090d16;
-      color: var(--text);
-      border: 1px solid #3b4b70;
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 0.88rem;
-    }
-
+    input, select { background: #090d16; color: var(--text); border: 1px solid #3b4b70; border-radius: 10px; padding: 9px 10px; font-size: 0.88rem; }
     input[type="text"] { flex: 1; min-width: 140px; }
-    textarea { width: 100%; min-height: 76px; margin-top: 8px; font-family: ui-monospace, monospace; }
 
     .menu-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: var(--panel-2);
-      border: 1px solid #3b4b70;
-      border-radius: 10px;
-      padding: 9px 11px;
-      position: relative;
-      overflow: hidden;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--panel-2); border: 1px solid #3b4b70; border-radius: 10px;
+      padding: 9px 11px; position: relative; overflow: hidden;
     }
 
     .summary-box { position: sticky; top: 12px; display: grid; gap: 10px; }
     .pill-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: var(--panel-2);
-      border: 1px solid #3b4b70;
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 0.88rem;
-      position: relative;
-      overflow: hidden;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--panel-2); border: 1px solid #3b4b70; border-radius: 9px;
+      padding: 8px 10px; font-size: 0.88rem; position: relative; overflow: hidden;
     }
-
-    .log { font-size: 0.84rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="title-bar">
       <h1>Mahlzeiten-Tracker</h1>
-      <span class="cloud-badge" id="cloudBadge">Cloud: verbinde…</span>
+      <span class="cloud-badge" id="cloudBadge">Cloud: prüfe…</span>
     </div>
 
     <section class="card">
@@ -536,12 +351,10 @@
         <div class="xp-bar-fill" id="xpBarFill"></div>
         <div class="xp-bar-label" id="xpBarLabel">898 / 916 XP (98%)</div>
       </div>
-
       <div class="below-bar-row">
         <div class="bonus-tag" id="bonusSummaryText">Bonus-XP: +63 XP (1 Std.)</div>
         <div class="countdown-tag" id="hourCountdownText">Nächster Boost in 60 Min. · dranbleiben!</div>
       </div>
-
       <div class="budget-subtle">
         <span id="dailyBudgetText">Heute: 780 / 2.000 XP verbraucht (1.220 übrig)</span>
         <span id="lastDeductText">Letzter Abzug: 110 XP</span>
@@ -639,27 +452,12 @@
       </div>
 
       <aside class="card summary-box">
-        <h2 style="margin:0;font-size:0.95rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.05em">
-          Zusammenfassung
+        <h2 style="margin:0;font-size:0.95rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.05em" id="summaryHeading">
+          Zusammenfassung · Heute
         </h2>
         <div id="summaryList" style="display:grid;gap:6px"></div>
-        <div class="sub">Heute 19:30 + 21:10: 8× Nugget (360 XP). Gestern nachgetragen: 15 Nuggets, 2 Soßen, Brot mit Putenbrust, 1× Pommes Mittel (1.135 XP).</div>
       </aside>
     </div>
-
-    <section class="card">
-      <h2 style="margin:0 0 10px;font-size:0.95rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.05em">Backup &amp; Cloud</h2>
-      <div class="grid-2">
-        <button class="btn-green" id="saveBackupBtn">Backup speichern</button>
-        <button id="loadBackupBtn">Backup laden</button>
-      </div>
-      <div class="row" style="margin-top:8px">
-        <button id="forceCloudSyncBtn" style="flex:1">Jetzt in Firebase sichern</button>
-        <button id="pullCloudBtn" style="flex:1">Aus Firebase neu laden</button>
-      </div>
-      <textarea id="backupBox" placeholder="Optional: Backup-JSON hier einfügen oder nach Download prüfen..."></textarea>
-      <div class="log" id="backupStatus">Bereit – jede Änderung wird automatisch in Firebase synchronisiert.</div>
-    </section>
   </div>
 
   <script>
@@ -694,15 +492,6 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    function isoDayKey(now = new Date()) {
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    }
-
-    function formatBackupFilename(now = new Date()) {
-      const pad = (n) => String(n).padStart(2, "0");
-      return `mahlzeiten-tracker-backup-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}.json`;
-    }
-
     function setCloudBadge(text, color = "#67e8f9", border = "#3b4b70") {
       const badge = document.getElementById("cloudBadge");
       if (!badge) return;
@@ -714,17 +503,11 @@
     function getFastHours(now = new Date(), lastBookingAt = null) {
       const hour = now.getHours();
       if (hour < FAST_WINDOW_START_HOUR) return 0;
-
       const dayStart = new Date(now);
       dayStart.setHours(FAST_WINDOW_START_HOUR, 0, 0, 0);
-
       let anchor = dayStart.getTime();
-      if (typeof lastBookingAt === "number" && lastBookingAt > anchor) {
-        anchor = lastBookingAt;
-      }
-
-      const elapsedHours = Math.floor((now.getTime() - anchor) / 3600000);
-      return Math.max(0, Math.min(FAST_WINDOW_HOURS, elapsedHours));
+      if (typeof lastBookingAt === "number" && lastBookingAt > anchor) anchor = lastBookingAt;
+      return Math.max(0, Math.min(FAST_WINDOW_HOURS, Math.floor((now.getTime() - anchor) / 3600000)));
     }
 
     function computeFastingBoost(now = new Date()) {
@@ -740,21 +523,15 @@
         const savedRatio = (DAILY_XP - usedXp) / DAILY_XP;
         baseRate = Math.round(25 + savedRatio * 95);
       } else {
-        const over = usedXp - DAILY_XP;
-        baseRate = -Math.min(120, Math.round(over * 0.04));
+        baseRate = -Math.min(120, Math.round((usedXp - DAILY_XP) * 0.04));
       }
       return baseRate + computeFastingBoost(now);
     }
 
     function ensureFatItems(stateObj) {
-      const hasBreadButter = stateObj.breadItems.some((i) => i.name.toLowerCase().includes("1 tl butter"));
-      if (!hasBreadButter) stateObj.breadItems.push({ name: "1 TL Butter", color: "yellow" });
-
-      const hasWarmButter = stateObj.warmItems.some((i) => i.name.toLowerCase().includes("1 el butter"));
-      if (!hasWarmButter) stateObj.warmItems.push({ name: "1 EL Butter", color: "red" });
-
-      const hasWarmOil = stateObj.warmItems.some((i) => i.name.toLowerCase().includes("1 el öl"));
-      if (!hasWarmOil) stateObj.warmItems.push({ name: "1 EL Öl", color: "yellow" });
+      if (!stateObj.breadItems.some((i) => i.name.toLowerCase().includes("1 tl butter"))) stateObj.breadItems.push({ name: "1 TL Butter", color: "yellow" });
+      if (!stateObj.warmItems.some((i) => i.name.toLowerCase().includes("1 el butter"))) stateObj.warmItems.push({ name: "1 EL Butter", color: "red" });
+      if (!stateObj.warmItems.some((i) => i.name.toLowerCase().includes("1 el öl"))) stateObj.warmItems.push({ name: "1 EL Öl", color: "yellow" });
     }
 
     function defaultState() {
@@ -762,49 +539,26 @@
         lastResetDay: resetDayKey(),
         lastBookingAt: null,
         updatedAt: Date.now(),
-        retroYesterdayApplied: true,
         usedXp: 0,
         lastDeduct: 0,
         baseLevelXp: 815,
         breadItems: [
-          { name: "Mischbrot", color: "green" },
-          { name: "Toast", color: "yellow" },
-          { name: "Brötchen", color: "yellow" },
-          { name: "Putenbrust", color: "green" },
-          { name: "Hähnchenbrust", color: "green" },
-          { name: "Mehrkornbrot", color: "green" },
-          { name: "Sandwichbrot", color: "yellow" },
-          { name: "Geflügelwurst", color: "yellow" },
-          { name: "Zwiebelmettwurst", color: "yellow" },
-          { name: "Frischkäse Knoblauch", color: "yellow" },
-          { name: "Käse", color: "yellow" },
-          { name: "1 TL Butter", color: "yellow" },
-          { name: "Salami", color: "red" },
-          { name: "Mayo Kania", color: "red" },
-          { name: "Bockwurst", color: "red" }
+          { name: "Mischbrot", color: "green" }, { name: "Toast", color: "yellow" }, { name: "Brötchen", color: "yellow" },
+          { name: "Putenbrust", color: "green" }, { name: "Hähnchenbrust", color: "green" }, { name: "Mehrkornbrot", color: "green" },
+          { name: "Sandwichbrot", color: "yellow" }, { name: "Geflügelwurst", color: "yellow" }, { name: "Zwiebelmettwurst", color: "yellow" },
+          { name: "Frischkäse Knoblauch", color: "yellow" }, { name: "Käse", color: "yellow" }, { name: "1 TL Butter", color: "yellow" },
+          { name: "Salami", color: "red" }, { name: "Mayo Kania", color: "red" }, { name: "Bockwurst", color: "red" }
         ],
         warmItems: [
-          { name: "Kartoffeln", color: "green" },
-          { name: "Rotkohl", color: "green" },
-          { name: "Penne (125 g)", color: "yellow" },
-          { name: "Pesto (½ Glas)", color: "yellow" },
-          { name: "Soße", color: "yellow" },
-          { name: "1 EL Öl", color: "yellow" },
-          { name: "Backofen-Pommes (klein / ~150 g)", color: "yellow" },
-          { name: "Backofen-Pommes (groß / 300+ g)", color: "red" },
-          { name: "Kassler", color: "red" },
-          { name: "1 EL Butter", color: "red" }
+          { name: "Kartoffeln", color: "green" }, { name: "Rotkohl", color: "green" }, { name: "Penne (125 g)", color: "yellow" },
+          { name: "Pesto (½ Glas)", color: "yellow" }, { name: "Soße", color: "yellow" }, { name: "1 EL Öl", color: "yellow" },
+          { name: "Backofen-Pommes (klein / ~150 g)", color: "yellow" }, { name: "Backofen-Pommes (groß / 300+ g)", color: "red" },
+          { name: "Kassler", color: "red" }, { name: "1 EL Butter", color: "red" }
         ],
-        sweetItems: [
-          { name: "Chips", color: "red" },
-          { name: "Schokolade", color: "red" }
-        ],
+        sweetItems: [{ name: "Chips", color: "red" }, { name: "Schokolade", color: "red" }],
         mcdItems: [
-          { name: "Big Mac", color: "red" },
-          { name: "Pommes Mittel", color: "yellow" },
-          { name: "Pommes Groß", color: "red" },
-          { name: "Soße z.B. Majo", color: "yellow" },
-          { name: "Nugget", color: "yellow" }
+          { name: "Big Mac", color: "red" }, { name: "Pommes Mittel", color: "yellow" }, { name: "Pommes Groß", color: "red" },
+          { name: "Soße z.B. Majo", color: "yellow" }, { name: "Nugget", color: "yellow" }
         ],
         savedBreadMenus: [
           { name: "Brot Hähnchen", items: ["Mischbrot", "Putenbrust"], color: "green" },
@@ -812,9 +566,7 @@
           { name: "Mischbrot zwiebelmettwurst", items: ["Mischbrot", "Zwiebelmettwurst"], color: "yellow" },
           { name: "Bockwurst", items: ["Bockwurst"], color: "red" }
         ],
-        savedWarmMenus: [
-          { name: "Kassler mit Kartoffeln", items: ["Kartoffeln", "Rotkohl", "Soße", "Kassler"], color: "yellow" }
-        ],
+        savedWarmMenus: [{ name: "Kassler mit Kartoffeln", items: ["Kartoffeln", "Rotkohl", "Soße", "Kassler"], color: "yellow" }],
         counts: {}
       };
     }
@@ -824,6 +576,7 @@
       const merged = { ...base, ...(raw || {}) };
       ensureFatItems(merged);
       if (typeof merged.updatedAt !== "number") merged.updatedAt = Date.now();
+      if (!merged.counts || typeof merged.counts !== "object") merged.counts = {};
       return merged;
     }
 
@@ -864,66 +617,50 @@
       return res.json();
     }
 
-    async function pushToFirebase(forceDailyBackup = false) {
+    async function pushToFirebase() {
       setCloudBadge("Cloud: sync…", "#fde047", "#eab308");
-      const envelope = {
-        updatedAt: state.updatedAt || Date.now(),
-        device: "galaxy-z-fold-7-pwa",
-        state
-      };
       try {
-        await fbPut(FB_STATE_PATH, envelope);
-        const dayKey = isoDayKey();
-        const backupPath = `/mahlzeitenTracker/backups/${dayKey}.json`;
-        if (forceDailyBackup) {
-          await fbPut(backupPath, envelope);
-        } else {
-          const existing = await fbGet(backupPath).catch(() => null);
-          if (!existing) await fbPut(backupPath, envelope);
-        }
+        await fbPut(FB_STATE_PATH, { updatedAt: state.updatedAt || Date.now(), state });
         setCloudBadge("Cloud: aktiv", "#4ade80", "#22c55e");
-        document.getElementById("backupStatus").textContent =
-          `Firebase synchronisiert (${new Date().toLocaleTimeString("de-DE")}).`;
-      } catch (_) {
-        setCloudBadge("Cloud: offline", "#f87171", "#ef4444");
-        document.getElementById("backupStatus").textContent =
-          "Keine Cloud-Verbindung – lokal gespeichert, wird beim nächsten Sync nachgezogen.";
+      } catch (err) {
+        const msg = err && err.message ? err.message : "offline";
+        setCloudBadge(`Cloud: offline (${msg})`, "#f87171", "#ef4444");
       }
     }
 
-    function scheduleFirebasePush(forceDailyBackup = false) {
+    function scheduleFirebasePush() {
       clearTimeout(syncTimer);
-      syncTimer = setTimeout(() => pushToFirebase(forceDailyBackup), 200);
+      syncTimer = setTimeout(pushToFirebase, 200);
     }
 
-    async function pullFromFirebase(manual = false) {
+    async function pullFromFirebase() {
       setCloudBadge("Cloud: prüfe…", "#67e8f9", "#22d3ee");
       try {
         const remote = await fbGet(FB_STATE_PATH);
+        const today = resetDayKey();
         if (remote && remote.state && typeof remote.state.usedXp === "number") {
+          const remoteDay = remote.state.lastResetDay || today;
           const remoteUpdatedAt = Number(remote.updatedAt || remote.state.updatedAt || 0);
           const localUpdatedAt = Number(state.updatedAt || 0);
-          const hasLocalCache = Boolean(localStorage.getItem(KEY));
-          if (manual || !hasLocalCache || remoteUpdatedAt >= localUpdatedAt) {
+          if (remoteDay === today && remoteUpdatedAt >= localUpdatedAt) {
             state = normalizeState({ ...remote.state, updatedAt: remoteUpdatedAt || Date.now() });
             localStorage.setItem(KEY, JSON.stringify(state));
             renderAll();
-            setCloudBadge("Cloud: aktiv", "#4ade80", "#22c55e");
-            document.getElementById("backupStatus").textContent =
-              "Stand aus Firebase geladen.";
-            return;
           }
+          setCloudBadge("Cloud: aktiv", "#4ade80", "#22c55e");
+          return;
         }
-        await pushToFirebase(false);
-      } catch (_) {
-        setCloudBadge("Cloud: offline", "#f87171", "#ef4444");
+        await pushToFirebase();
+      } catch (err) {
+        const msg = err && err.message ? err.message : "offline";
+        setCloudBadge(`Cloud: offline (${msg})`, "#f87171", "#ef4444");
       }
     }
 
     function save(syncCloud = true) {
       state.updatedAt = Date.now();
       localStorage.setItem(KEY, JSON.stringify(state));
-      if (syncCloud) scheduleFirebasePush(false);
+      if (syncCloud) scheduleFirebasePush();
     }
 
     function checkAutoReset() {
@@ -942,26 +679,15 @@
     }
 
     function attachLongPress(el, onTap, onLongPress) {
-      let timer = null;
-      let triggered = false;
+      let timer = null, triggered = false;
       const start = () => {
         triggered = false;
         el.classList.add("holding");
-        timer = setTimeout(() => {
-          triggered = true;
-          el.classList.remove("holding");
-          onLongPress();
-        }, 3000);
+        timer = setTimeout(() => { triggered = true; el.classList.remove("holding"); onLongPress(); }, 3000);
       };
-      const cancel = () => {
-        clearTimeout(timer);
-        el.classList.remove("holding");
-      };
+      const cancel = () => { clearTimeout(timer); el.classList.remove("holding"); };
       el.addEventListener("pointerdown", start);
-      el.addEventListener("pointerup", () => {
-        cancel();
-        if (!triggered) onTap();
-      });
+      el.addEventListener("pointerup", () => { cancel(); if (!triggered) onTap(); });
       el.addEventListener("pointerleave", cancel);
       el.addEventListener("pointercancel", cancel);
     }
@@ -973,13 +699,7 @@
       if (n.includes("1 el öl")) return 85;
       return Math.round((WARM_XP[item.color] || 320) * factor);
     }
-
-    function breadItemXp(item) {
-      const n = item.name.toLowerCase();
-      if (n.includes("1 tl butter")) return 60;
-      return BREAD_XP[item.color] || 150;
-    }
-
+    function breadItemXp(item) { return item.name.toLowerCase().includes("1 tl butter") ? 60 : (BREAD_XP[item.color] || 150); }
     function mcdItemXp(item) {
       const n = item.name.toLowerCase();
       if (n.includes("nugget")) return item.color === "red" ? 65 : 45;
@@ -988,6 +708,7 @@
     }
 
     function bookXp(label, deduct) {
+      checkAutoReset();
       state.usedXp += deduct;
       state.lastDeduct = deduct;
       state.lastBookingAt = Date.now();
@@ -996,138 +717,61 @@
       renderAll();
     }
 
-    function effectiveLevelXp(now = new Date()) {
-      return Math.max(0, state.baseLevelXp + computeLiveRate(state.usedXp, now));
-    }
-
+    function effectiveLevelXp(now = new Date()) { return Math.max(0, state.baseLevelXp + computeLiveRate(state.usedXp, now)); }
     function getLevelInfo(xp) {
-      let level = 1;
-      let needed = 70;
-      let acc = 0;
-      while (level < 100 && acc + needed <= xp) {
-        acc += needed;
-        level += 1;
-        needed = 70 + level * 4;
-      }
+      let level = 1, needed = 70, acc = 0;
+      while (level < 100 && acc + needed <= xp) { acc += needed; level += 1; needed = 70 + level * 4; }
       const inLevel = Math.max(0, xp - acc);
-      const remaining = level >= 100 ? 0 : Math.max(0, needed - inLevel);
-      const nextThreshold = acc + needed;
-      const pct = level >= 100 ? 100 : Math.max(0, Math.min(100, (inLevel / needed) * 100));
-      return { level, acc, needed, inLevel, remaining, nextThreshold, pct };
+      return { level, remaining: level >= 100 ? 0 : Math.max(0, needed - inLevel), nextThreshold: acc + needed, pct: level >= 100 ? 100 : Math.max(0, Math.min(100, (inLevel / needed) * 100)) };
     }
-
     function getStage(level) {
       let s = STAGES[0];
       for (const item of STAGES) if (level >= item.min) s = item;
       return s;
     }
-
     function getHourCountdownText(now = new Date()) {
       const hour = now.getHours();
-      if (hour < FAST_WINDOW_START_HOUR) {
-        const minsToEight = (FAST_WINDOW_START_HOUR - hour) * 60 - now.getMinutes();
-        return `Boost-Start in ${Math.max(1, minsToEight)} Min. · gleich geht's los!`;
-      }
+      if (hour < FAST_WINDOW_START_HOUR) return `Boost-Start in ${Math.max(1, (FAST_WINDOW_START_HOUR - hour) * 60 - now.getMinutes())} Min. · gleich geht's los!`;
       const hours = getFastHours(now, state.lastBookingAt);
-      if (hours >= FAST_WINDOW_HOURS) {
-        return "Tages-Bonus voll ausgeschöpft · stark!";
-      }
-      const dayStart = new Date(now);
-      dayStart.setHours(FAST_WINDOW_START_HOUR, 0, 0, 0);
-      const anchor = (typeof state.lastBookingAt === "number" && state.lastBookingAt > dayStart.getTime())
-        ? state.lastBookingAt
-        : dayStart.getTime();
-      const elapsedMins = Math.floor((now.getTime() - anchor) / 60000);
-      const minsLeft = Math.max(1, 60 - (elapsedMins % 60));
+      if (hours >= FAST_WINDOW_HOURS) return "Tages-Bonus voll ausgeschöpft · stark!";
+      const dayStart = new Date(now); dayStart.setHours(FAST_WINDOW_START_HOUR, 0, 0, 0);
+      const anchor = (typeof state.lastBookingAt === "number" && state.lastBookingAt > dayStart.getTime()) ? state.lastBookingAt : dayStart.getTime();
+      const minsLeft = Math.max(1, 60 - (Math.floor((now.getTime() - anchor) / 60000) % 60));
       return `Nächster Boost in ${minsLeft} Min. · dranbleiben!`;
     }
 
     function renderBar(now = new Date()) {
-      const totalXp = effectiveLevelXp(now);
-      const info = getLevelInfo(totalXp);
-      const boost = computeFastingBoost(now);
-      const hours = getFastHours(now, state.lastBookingAt);
-
+      const totalXp = effectiveLevelXp(now), info = getLevelInfo(totalXp), boost = computeFastingBoost(now), hours = getFastHours(now, state.lastBookingAt);
       document.getElementById("levelXpText").textContent = `Gesamt-XP: ${totalXp}`;
       document.getElementById("todayUsedBadge").textContent = `Heute genutzt: ${state.usedXp} XP`;
-
-      const pctRounded = Math.round(info.pct);
-      const barText = info.level >= 100
-        ? `${totalXp} / ${totalXp} XP (100%)`
-        : `${totalXp} / ${info.nextThreshold} XP (${pctRounded}%)`;
-
-      document.getElementById("levelRemainText").textContent =
-        info.level >= 100 ? "Maximal-Level 100 erreicht" : `Noch ${info.remaining} XP bis Level ${info.level + 1}`;
-      document.getElementById("xpBarLabel").textContent = barText;
-      document.getElementById("levelMetricsText").textContent =
-        info.level >= 100
-          ? `Gesamt: ${totalXp} XP`
-          : `Gesamt: ${totalXp} XP · Ziel Level ${info.level + 1}: ${info.nextThreshold} XP`;
-
+      document.getElementById("levelRemainText").textContent = info.level >= 100 ? "Maximal-Level 100 erreicht" : `Noch ${info.remaining} XP bis Level ${info.level + 1}`;
+      document.getElementById("xpBarLabel").textContent = info.level >= 100 ? `${totalXp} / ${totalXp} XP (100%)` : `${totalXp} / ${info.nextThreshold} XP (${Math.round(info.pct)}%)`;
+      document.getElementById("levelMetricsText").textContent = info.level >= 100 ? `Gesamt: ${totalXp} XP` : `Gesamt: ${totalXp} XP · Ziel Level ${info.level + 1}: ${info.nextThreshold} XP`;
       const barFill = document.getElementById("xpBarFill");
       barFill.style.width = `${info.pct}%`;
-      if (info.pct >= 75) {
-        barFill.style.background = "linear-gradient(90deg, #facc15, #f97316, #ef4444, #fef08a)";
-      } else if (info.pct >= 40) {
-        barFill.style.background = "linear-gradient(90deg, #22c55e, #facc15, #f97316, #fef08a)";
-      } else {
-        barFill.style.background = "linear-gradient(90deg, #15803d, #22c55e, #facc15, #4ade80)";
-      }
-
-      document.getElementById("bonusSummaryText").textContent =
-        hours >= 1 ? `Bonus-XP: +${boost} XP (${hours} Std.)` : "Bonus-XP: +0 XP";
+      barFill.style.background = info.pct >= 75 ? "linear-gradient(90deg, #facc15, #f97316, #ef4444, #fef08a)" : info.pct >= 40 ? "linear-gradient(90deg, #22c55e, #facc15, #f97316, #fef08a)" : "linear-gradient(90deg, #15803d, #22c55e, #facc15, #4ade80)";
+      document.getElementById("bonusSummaryText").textContent = hours >= 1 ? `Bonus-XP: +${boost} XP (${hours} Std.)` : "Bonus-XP: +0 XP";
       document.getElementById("hourCountdownText").textContent = getHourCountdownText(now);
-
-      const remainBudget = DAILY_XP - state.usedXp;
-      const budgetPct = Math.max(0, Math.min(100, (remainBudget / DAILY_XP) * 100));
-      document.getElementById("dailyBudgetText").textContent =
-        remainBudget >= 0
-          ? `Heute: ${state.usedXp} / ${DAILY_XP} XP verbraucht (${remainBudget} übrig)`
-          : `Heute: ${state.usedXp} / ${DAILY_XP} XP verbraucht (${Math.abs(remainBudget)} über Budget)`;
+      const remainBudget = DAILY_XP - state.usedXp, budgetPct = Math.max(0, Math.min(100, (remainBudget / DAILY_XP) * 100));
+      document.getElementById("dailyBudgetText").textContent = remainBudget >= 0 ? `Heute: ${state.usedXp} / ${DAILY_XP} XP verbraucht (${remainBudget} übrig)` : `Heute: ${state.usedXp} / ${DAILY_XP} XP verbraucht (${Math.abs(remainBudget)} über Budget)`;
       document.getElementById("lastDeductText").textContent = `Letzter Abzug: ${state.lastDeduct} XP`;
-
       const miniFill = document.getElementById("miniBudgetFill");
       miniFill.style.width = `${budgetPct}%`;
       miniFill.style.background = budgetPct < 25 ? "#ef4444" : budgetPct < 55 ? "#facc15" : "rgba(74, 222, 128, 0.75)";
-
-      const banner = document.getElementById("streakBanner");
-      const label = document.getElementById("streakLabel");
-      const pill = document.getElementById("streakPill");
-      const badge = document.getElementById("statusBadge");
-      const stampBox = document.getElementById("stampBox");
-
-      banner.className = "streak-banner";
-      pill.className = "streak-pill";
-      badge.className = "status-badge";
-      stampBox.className = "stamp-box";
-
+      const banner = document.getElementById("streakBanner"), label = document.getElementById("streakLabel"), pill = document.getElementById("streakPill"), badge = document.getElementById("statusBadge"), stampBox = document.getElementById("stampBox");
+      banner.className = "streak-banner"; pill.className = "streak-pill"; badge.className = "status-badge"; stampBox.className = "stamp-box";
       if (hours >= 1 && boost > 0) {
-        const stdText = hours === 1 ? "1 Std. in Folge" : `${hours} Std. in Folge`;
-        label.textContent = `Bonus aktiv: ${stdText} ohne Buchung`;
+        label.textContent = `Bonus aktiv: ${hours === 1 ? "1 Std. in Folge" : `${hours} Std. in Folge`} ohne Buchung`;
         pill.textContent = `+${boost} XP`;
-        if (hours >= 6) {
-          banner.classList.add("active-high");
-          pill.classList.add("gold");
-          badge.classList.add("boost-high");
-          stampBox.classList.add("glow-gold");
-        } else {
-          banner.classList.add("active-low");
-          badge.classList.add("boost-low");
-          stampBox.classList.add("glow-cyan");
-        }
-      } else {
-        label.textContent = "Pausen-Boost läuft im Fenster 08:00–23:59 (+63 XP/Std.)";
-        pill.textContent = "+0 XP";
-      }
+        if (hours >= 6) { banner.classList.add("active-high"); pill.classList.add("gold"); badge.classList.add("boost-high"); stampBox.classList.add("glow-gold"); }
+        else { banner.classList.add("active-low"); badge.classList.add("boost-low"); stampBox.classList.add("glow-cyan"); }
+      } else { label.textContent = "Pausen-Boost läuft im Fenster 08:00–23:59 (+63 XP/Std.)"; pill.textContent = "+0 XP"; }
     }
 
     function renderStage(now = new Date()) {
-      const xp = effectiveLevelXp(now);
-      const { level } = getLevelInfo(xp);
-      const stage = getStage(level);
+      const { level } = getLevelInfo(effectiveLevelXp(now)), stage = getStage(level);
       document.getElementById("levelText").textContent = `Level ${level} / 100`;
       document.getElementById("stageText").textContent = `${stage.name} · ${stage.stamp}`;
-
       document.getElementById("skyTop").setAttribute("stop-color", stage.skyTop);
       document.getElementById("skyBot").setAttribute("stop-color", stage.skyBot);
       document.getElementById("gearTorso").setAttribute("fill", stage.torso);
@@ -1147,95 +791,48 @@
     }
 
     function renderSimpleChips(boxId, items, xpFn) {
-      const box = document.getElementById(boxId);
-      box.innerHTML = "";
+      const box = document.getElementById(boxId); box.innerHTML = "";
       items.forEach((item, idx) => {
-        const chip = document.createElement("div");
-        chip.className = "chip";
+        const chip = document.createElement("div"); chip.className = "chip";
         chip.innerHTML = `<span class="dot dot-${item.color}"></span>${item.name}`;
-        attachLongPress(
-          chip,
-          () => bookXp(item.name, xpFn(item)),
-          () => {
-            if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
-              items.splice(idx, 1);
-              save(true);
-              renderSimpleChips(boxId, items, xpFn);
-            }
-          }
-        );
+        attachLongPress(chip, () => bookXp(item.name, xpFn(item)), () => {
+          if (confirm(`Möchtest du „${item.name}“ löschen?`)) { items.splice(idx, 1); save(true); renderSimpleChips(boxId, items, xpFn); }
+        });
         box.appendChild(chip);
       });
     }
 
     function renderSavedMenus() {
-      const breadList = document.getElementById("savedBreadMenus");
-      breadList.innerHTML = "";
+      const breadList = document.getElementById("savedBreadMenus"); breadList.innerHTML = "";
       state.savedBreadMenus.forEach((m, idx) => {
-        const row = document.createElement("div");
-        row.className = "menu-card hold-row";
-        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong><div class="sub">${m.items.join(" + ")}</div></div>
-          <button class="btn-green" style="padding:7px 11px;font-size:0.82rem" onclick="bookBreadMenu(${idx})">Buchen</button>`;
-        attachLongPress(row, () => {}, () => {
-          if (confirm(`Möchtest du „${m.name}“ löschen?`)) {
-            state.savedBreadMenus.splice(idx, 1);
-            save(true);
-            renderSavedMenus();
-          }
-        });
+        const row = document.createElement("div"); row.className = "menu-card hold-row";
+        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong><div class="sub">${m.items.join(" + ")}</div></div><button class="btn-green" style="padding:7px 11px;font-size:0.82rem" onclick="bookBreadMenu(${idx})">Buchen</button>`;
+        attachLongPress(row, () => {}, () => { if (confirm(`Möchtest du „${m.name}“ löschen?`)) { state.savedBreadMenus.splice(idx, 1); save(true); renderSavedMenus(); } });
         breadList.appendChild(row);
       });
-
-      const warmList = document.getElementById("savedWarmMenus");
-      warmList.innerHTML = "";
+      const warmList = document.getElementById("savedWarmMenus"); warmList.innerHTML = "";
       state.savedWarmMenus.forEach((m, idx) => {
-        const row = document.createElement("div");
-        row.className = "menu-card hold-row";
-        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong><div class="sub">${m.items.join(" + ")}</div></div>
-          <button class="btn-yellow" style="padding:7px 10px;font-size:0.82rem" onclick="bookWarmMenu(${idx})">Essen</button>`;
-        attachLongPress(row, () => {}, () => {
-          if (confirm(`Möchtest du „${m.name}“ löschen?`)) {
-            state.savedWarmMenus.splice(idx, 1);
-            save(true);
-            renderSavedMenus();
-          }
-        });
+        const row = document.createElement("div"); row.className = "menu-card hold-row";
+        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong><div class="sub">${m.items.join(" + ")}</div></div><button class="btn-yellow" style="padding:7px 10px;font-size:0.82rem" onclick="bookWarmMenu(${idx})">Essen</button>`;
+        attachLongPress(row, () => {}, () => { if (confirm(`Möchtest du „${m.name}“ löschen?`)) { state.savedWarmMenus.splice(idx, 1); save(true); renderSavedMenus(); } });
         warmList.appendChild(row);
       });
     }
 
-    window.bookBreadMenu = (idx) => {
-      const m = state.savedBreadMenus[idx];
-      if (!m) return;
-      bookXp(m.name, BREAD_XP[m.color] || 150);
-    };
-
-    window.bookWarmMenu = (idx) => {
-      const m = state.savedWarmMenus[idx];
-      if (!m) return;
-      const factor = Number(document.getElementById("warmSize").value) || 1;
-      bookXp(m.name, Math.round((WARM_XP[m.color] || 320) * factor));
-    };
+    window.bookBreadMenu = (idx) => { const m = state.savedBreadMenus[idx]; if (m) bookXp(m.name, BREAD_XP[m.color] || 150); };
+    window.bookWarmMenu = (idx) => { const m = state.savedWarmMenus[idx]; if (m) bookXp(m.name, Math.round((WARM_XP[m.color] || 320) * (Number(document.getElementById("warmSize").value) || 1))); };
 
     function renderSummary() {
       const box = document.getElementById("summaryList");
-      const entries = Object.entries(state.counts).filter(([, n]) => n > 0);
-      if (!entries.length) {
-        box.innerHTML = '<div class="sub">Noch nichts erfasst.</div>';
-        return;
-      }
+      const today = resetDayKey();
+      document.getElementById("summaryHeading").textContent = `Zusammenfassung · Heute (${today})`;
+      const entries = state.lastResetDay === today ? Object.entries(state.counts).filter(([, n]) => n > 0) : [];
+      if (!entries.length) { box.innerHTML = '<div class="sub">Heute noch nichts erfasst.</div>'; return; }
       box.innerHTML = "";
       entries.forEach(([label, count]) => {
-        const row = document.createElement("div");
-        row.className = "pill-line hold-row";
+        const row = document.createElement("div"); row.className = "pill-line hold-row";
         row.innerHTML = `<span>${label}</span><strong>(${count})</strong>`;
-        attachLongPress(row, () => {}, () => {
-          if (confirm(`Möchtest du „${label}“ löschen?`)) {
-            delete state.counts[label];
-            save(true);
-            renderSummary();
-          }
-        });
+        attachLongPress(row, () => {}, () => { if (confirm(`Möchtest du „${label}“ löschen?`)) { delete state.counts[label]; save(true); renderSummary(); } });
         box.appendChild(row);
       });
     }
@@ -1243,96 +840,21 @@
     function renderAll() {
       checkAutoReset();
       const now = new Date();
-      renderBar(now);
-      renderStage(now);
+      renderBar(now); renderStage(now);
       renderSimpleChips("breadChips", state.breadItems, breadItemXp);
       renderSimpleChips("warmChips", state.warmItems, warmItemXp);
       renderSimpleChips("sweetChips", state.sweetItems, (item) => SWEET_XP[item.color] || 125);
       renderSimpleChips("mcdChips", state.mcdItems, mcdItemXp);
-      renderSavedMenus();
-      renderSummary();
+      renderSavedMenus(); renderSummary();
     }
 
-    document.getElementById("addBreadBtn").onclick = () => {
-      const name = document.getElementById("newBreadName").value.trim();
-      const color = document.getElementById("newBreadColor").value;
-      if (!name) return;
-      state.breadItems.push({ name, color });
-      document.getElementById("newBreadName").value = "";
-      save(true);
-      renderSimpleChips("breadChips", state.breadItems, breadItemXp);
-    };
-
-    document.getElementById("addWarmBtn").onclick = () => {
-      const name = document.getElementById("newWarmName").value.trim();
-      const color = document.getElementById("newWarmColor").value;
-      if (!name) return;
-      state.warmItems.push({ name, color });
-      document.getElementById("newWarmName").value = "";
-      save(true);
-      renderSimpleChips("warmChips", state.warmItems, warmItemXp);
-    };
-
-    document.getElementById("addSweetBtn").onclick = () => {
-      const name = document.getElementById("newSweetName").value.trim();
-      const color = document.getElementById("newSweetColor").value;
-      if (!name) return;
-      state.sweetItems.push({ name, color });
-      document.getElementById("newSweetName").value = "";
-      save(true);
-      renderSimpleChips("sweetChips", state.sweetItems, (item) => SWEET_XP[item.color] || 125);
-    };
-
-    document.getElementById("addMcdBtn").onclick = () => {
-      const name = document.getElementById("newMcdName").value.trim();
-      const color = document.getElementById("newMcdColor").value;
-      if (!name) return;
-      state.mcdItems.push({ name, color });
-      document.getElementById("newMcdName").value = "";
-      save(true);
-      renderSimpleChips("mcdChips", state.mcdItems, mcdItemXp);
-    };
-
-    document.getElementById("forceCloudSyncBtn").onclick = () => pushToFirebase(true);
-    document.getElementById("pullCloudBtn").onclick = () => pullFromFirebase(true);
-
-    document.getElementById("saveBackupBtn").onclick = async () => {
-      const now = new Date();
-      const filename = formatBackupFilename(now);
-      const payload = JSON.stringify({ version: KEY, exportedAt: now.toISOString(), state }, null, 2);
-      document.getElementById("backupBox").value = payload;
-
-      const blob = new Blob([payload], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-
-      try { await navigator.clipboard.writeText(payload); } catch (_) {}
-      document.getElementById("backupStatus").textContent = `Backup heruntergeladen: ${filename}`;
-    };
-
-    document.getElementById("loadBackupBtn").onclick = () => {
-      try {
-        const raw = JSON.parse(document.getElementById("backupBox").value);
-        const parsed = raw && raw.state && typeof raw.state.usedXp === "number" ? raw.state : raw;
-        if (parsed && typeof parsed.usedXp === "number") {
-          state = normalizeState({ ...parsed, updatedAt: Date.now() });
-          save(true);
-          renderAll();
-          document.getElementById("backupStatus").textContent = "Backup aufgespielt und in Firebase gesichert.";
-        }
-      } catch (_) {
-        document.getElementById("backupStatus").textContent = "Ungültiges Backup.";
-      }
-    };
+    document.getElementById("addBreadBtn").onclick = () => { const name = document.getElementById("newBreadName").value.trim(); if (!name) return; state.breadItems.push({ name, color: document.getElementById("newBreadColor").value }); document.getElementById("newBreadName").value = ""; save(true); renderSimpleChips("breadChips", state.breadItems, breadItemXp); };
+    document.getElementById("addWarmBtn").onclick = () => { const name = document.getElementById("newWarmName").value.trim(); if (!name) return; state.warmItems.push({ name, color: document.getElementById("newWarmColor").value }); document.getElementById("newWarmName").value = ""; save(true); renderSimpleChips("warmChips", state.warmItems, warmItemXp); };
+    document.getElementById("addSweetBtn").onclick = () => { const name = document.getElementById("newSweetName").value.trim(); if (!name) return; state.sweetItems.push({ name, color: document.getElementById("newSweetColor").value }); document.getElementById("newSweetName").value = ""; save(true); renderSimpleChips("sweetChips", state.sweetItems, (item) => SWEET_XP[item.color] || 125); };
+    document.getElementById("addMcdBtn").onclick = () => { const name = document.getElementById("newMcdName").value.trim(); if (!name) return; state.mcdItems.push({ name, color: document.getElementById("newMcdColor").value }); document.getElementById("newMcdName").value = ""; save(true); renderSimpleChips("mcdChips", state.mcdItems, mcdItemXp); };
 
     renderAll();
-    pullFromFirebase(false);
+    pullFromFirebase();
     setInterval(renderAll, 30000);
   </script>
 </body>
