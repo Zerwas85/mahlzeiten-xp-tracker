@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101522" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Mahlzeiten-Tracker v18</title>
+  <title>Mahlzeiten-Tracker v19</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./mahlzeiten-icon.png" />
   <link rel="apple-touch-icon" href="./mahlzeiten-icon.png" />
@@ -69,6 +69,18 @@
     @keyframes glowMcd {
       0%, 100% { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.35); }
       50% { border-color: #fde047; box-shadow: 0 0 20px rgba(253, 224, 71, 0.6); }
+    }
+    @keyframes ledGreen {
+      0%, 100% { border-color: rgba(74, 222, 128, 0.55); box-shadow: 0 0 6px rgba(34, 197, 94, 0.22), inset 0 0 5px rgba(34, 197, 94, 0.08); }
+      50% { border-color: #bbf7d0; box-shadow: 0 0 13px rgba(74, 222, 128, 0.62), inset 0 0 8px rgba(74, 222, 128, 0.2); }
+    }
+    @keyframes ledYellow {
+      0%, 100% { border-color: rgba(250, 204, 21, 0.55); box-shadow: 0 0 6px rgba(234, 179, 8, 0.22), inset 0 0 5px rgba(234, 179, 8, 0.08); }
+      50% { border-color: #fef08a; box-shadow: 0 0 13px rgba(250, 204, 21, 0.62), inset 0 0 8px rgba(250, 204, 21, 0.2); }
+    }
+    @keyframes ledRed {
+      0%, 100% { border-color: rgba(248, 113, 113, 0.55); box-shadow: 0 0 6px rgba(239, 68, 68, 0.22), inset 0 0 5px rgba(239, 68, 68, 0.08); }
+      50% { border-color: #fecaca; box-shadow: 0 0 13px rgba(248, 113, 113, 0.65), inset 0 0 8px rgba(248, 113, 113, 0.2); }
     }
     @keyframes boostPulseCyan {
       0%, 100% { border-color: #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, 0.35); }
@@ -224,6 +236,9 @@
       border-radius: 999px; border: 1px solid #3b4b70; background: var(--panel-2);
       font-size: 0.82rem; font-weight: 600; cursor: pointer; overflow: hidden;
     }
+    .chip-green { animation: ledGreen 2.8s ease-in-out infinite; background: rgba(20, 83, 45, 0.32); }
+    .chip-yellow { animation: ledYellow 2.8s ease-in-out infinite; background: rgba(113, 63, 18, 0.32); }
+    .chip-red { animation: ledRed 2.8s ease-in-out infinite; background: rgba(127, 29, 29, 0.34); }
     .chip-xp { color: #fca5a5; font-weight: 800; font-size: 0.76rem; }
     .chip.holding::after, .hold-row.holding::after {
       content: ""; position: absolute; inset: 0; background: rgba(239, 68, 68, 0.42);
@@ -232,9 +247,9 @@
     @keyframes holdFill { from { transform: translateX(-100%); } to { transform: translateX(0%); } }
 
     .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
-    .dot-green { background: var(--green); box-shadow: 0 0 6px var(--green); }
-    .dot-yellow { background: var(--yellow); box-shadow: 0 0 6px var(--yellow); }
-    .dot-red { background: var(--red); box-shadow: 0 0 6px var(--red); }
+    .dot-green { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot-yellow { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+    .dot-red { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
     input, select { background: #090d16; color: var(--text); border: 1px solid #3b4b70; border-radius: 10px; padding: 9px 10px; font-size: 0.88rem; }
     input[type="text"] { flex: 1; min-width: 140px; }
@@ -377,6 +392,22 @@
     <div class="main-grid">
       <div style="display:grid;gap:12px">
         <details class="acc ring-green">
+          <summary><span>Obst &amp; Gemüse · Direkt-Klick</span><span class="sub" style="margin:0">A–Z · 3s = löschen</span></summary>
+          <div class="acc-body">
+            <div id="produceChips" class="row"></div>
+            <div class="row">
+              <input id="newProduceName" type="text" placeholder="Neues Obst / Gemüse" />
+              <select id="newProduceColor">
+                <option value="green" selected>Grün</option>
+                <option value="yellow">Gelb</option>
+                <option value="red">Rot</option>
+              </select>
+              <button class="btn-green" id="addProduceBtn">+ Hinzufügen</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc ring-green">
           <summary><span>Brot &amp; Beläge · Direkt-Klick</span><span class="sub" style="margin:0">A–Z · 3s = löschen</span></summary>
           <div class="acc-body">
             <div id="breadChips" class="row"></div>
@@ -426,7 +457,7 @@
           </div>
         </details>
 
-        <details class="acc ring-mcd">
+        <details class="acc ring-mcd" open>
           <summary><span>McDonald's &amp; Soßen</span><span class="sub" style="margin:0">A–Z · 3s = löschen</span></summary>
           <div class="acc-body">
             <div id="mcdChips" class="row"></div>
@@ -453,17 +484,18 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v18";
-    const LEGACY_KEYS = ["zerwas_tracker_v17", "zerwas_tracker_v16", "zerwas_tracker_v15", "zerwas_tracker_v14"];
+    const KEY = "zerwas_tracker_v19";
+    const LEGACY_KEYS = ["zerwas_tracker_v18", "zerwas_tracker_v17", "zerwas_tracker_v16", "zerwas_tracker_v15"];
     const FB_DB_URL = "https://mahlzeiten-tracker-764d1-default-rtdb.europe-west1.firebasedatabase.app";
     const FB_STATE_PATH = "/mahlzeitenTracker/zerwas/state.json";
 
     const DAILY_XP = 2000;
     const FAST_START_HOUR = 8;
-    const FAST_GRACE_MINUTES = 60;          // 1 Stunde nach letzter Buchung
-    const FAST_WINDOW_MINUTES = 16 * 60;    // max. Fenster ab 08:00
-    const FAST_DAYS_PER_LEVEL_TARGET = 2.0; // ~2 Tage ohne Überziehung für 1 volles Level
+    const FAST_GRACE_MINUTES = 60;
+    const FAST_WINDOW_MINUTES = 16 * 60;
+    const FAST_DAYS_PER_LEVEL_TARGET = 2.0;
 
+    const PRODUCE_XP = { green: 85, yellow: 135, red: 190 };
     const BREAD_XP = { green: 110, yellow: 170, red: 230 };
     const WARM_XP = { green: 240, yellow: 360, red: 500 };
     const SWEET_XP = { green: 75, yellow: 125, red: 185 };
@@ -497,17 +529,14 @@
       while (level < 100 && acc + needed <= xp) { acc += needed; level += 1; needed = 70 + level * 4; }
       const inLevel = Math.max(0, xp - acc);
       return {
-        level,
-        needed,
+        level, needed,
         remaining: level >= 100 ? 0 : Math.max(0, needed - inLevel),
         nextThreshold: acc + needed,
         pct: level >= 100 ? 100 : Math.max(0, Math.min(100, (inLevel / needed) * 100))
       };
     }
 
-    function getLevelBoostCap(level) {
-      return Math.round((70 + level * 4) / FAST_DAYS_PER_LEVEL_TARGET);
-    }
+    function getLevelBoostCap(level) { return Math.round((70 + level * 4) / FAST_DAYS_PER_LEVEL_TARGET); }
 
     function getFastState(now = new Date(), lastBookingAt = null) {
       const hour = now.getHours();
@@ -518,45 +547,60 @@
       if (typeof lastBookingAt !== "number" || lastBookingAt <= 0) {
         const dayStart = new Date(now); dayStart.setHours(FAST_START_HOUR, 0, 0, 0);
         const mins = Math.max(0, Math.min(FAST_WINDOW_MINUTES, Math.floor((now.getTime() - dayStart.getTime()) / 60000)));
-        const secsLeft = 60 - now.getSeconds();
-        return { active: mins >= 1, reason: "active", secsLeft, boostMinutes: mins };
+        return { active: mins >= 1, reason: "active", secsLeft: 60 - now.getSeconds(), boostMinutes: mins };
       }
       const elapsedSecs = Math.max(0, Math.floor((now.getTime() - lastBookingAt) / 1000));
       const graceSecs = FAST_GRACE_MINUTES * 60;
-      if (elapsedSecs < graceSecs) {
-        return { active: false, reason: "grace", secsLeft: graceSecs - elapsedSecs, boostMinutes: 0 };
-      }
+      if (elapsedSecs < graceSecs) return { active: false, reason: "grace", secsLeft: graceSecs - elapsedSecs, boostMinutes: 0 };
       const activeSecs = elapsedSecs - graceSecs;
       const boostMinutes = Math.max(1, Math.min(FAST_WINDOW_MINUTES, Math.floor(activeSecs / 60) + 1));
-      const secsLeft = 60 - (activeSecs % 60);
-      return { active: true, reason: "active", secsLeft, boostMinutes };
+      return { active: true, reason: "active", secsLeft: 60 - (activeSecs % 60), boostMinutes };
     }
 
     function computeFastingBoost(now = new Date(), levelForCap = 10) {
       const fs = getFastState(now, state.lastBookingAt);
       if (!fs.active || fs.boostMinutes <= 0) return 0;
       const cap = getLevelBoostCap(levelForCap);
-      const ratio = Math.min(1, fs.boostMinutes / FAST_WINDOW_MINUTES);
-      return Math.min(cap, Math.round(cap * ratio));
+      return Math.min(cap, Math.round(cap * Math.min(1, fs.boostMinutes / FAST_WINDOW_MINUTES)));
     }
 
-    function computeRatePerMinute(levelForCap = 10) {
-      return Number((getLevelBoostCap(levelForCap) / FAST_WINDOW_MINUTES).toFixed(2));
-    }
+    function computeRatePerMinute(levelForCap = 10) { return Number((getLevelBoostCap(levelForCap) / FAST_WINDOW_MINUTES).toFixed(2)); }
 
     function computeLiveRate(usedXp, now = new Date(), levelForCap = 10) {
       const baseRate = usedXp <= DAILY_XP ? Math.round(25 + ((DAILY_XP - usedXp) / DAILY_XP) * 95) : 0;
       return baseRate + computeFastingBoost(now, levelForCap);
     }
 
-    function ensureCatalog(stateObj) {
-      const addList = (arr, entries) => {
-        for (const [name, color] of entries) {
-          if (!arr.some((i) => i.name.toLowerCase() === name.toLowerCase())) {
-            arr.push({ name, color });
+    function cleanCatalog(stateObj) {
+      const removeNames = (arr, patterns) => {
+        for (let i = arr.length - 1; i >= 0; i--) {
+          const n = arr[i].name.toLowerCase();
+          if (patterns.some((p) => n.includes(p)) || n.includes("eis") || n.includes("shake") || n.includes("mcflurry") || n.includes("sundae")) {
+            arr.splice(i, 1);
           }
         }
       };
+
+      removeNames(stateObj.mcdItems, ["pommes groß", "pommes mittel", "nugget", "soße z.b. majo"]);
+      removeNames(stateObj.breadItems, ["gurke", "tomate", "paprika", "radieschen", "apfel", "banane", "erdbeeren"]);
+      removeNames(stateObj.warmItems, ["rotkohl", "sauerkraut", "grünkohl", "wirsing", "brokkoli", "blumenkohl"]);
+      removeNames(stateObj.sweetItems, ["apfel", "banane", "erdbeeren"]);
+
+      const addList = (arr, entries) => {
+        for (const [name, color] of entries) {
+          if (!arr.some((i) => i.name.toLowerCase() === name.toLowerCase())) arr.push({ name, color });
+        }
+      };
+
+      addList(stateObj.produceItems, [
+        ["Ananas", "yellow"], ["Apfel", "green"], ["Avocado", "yellow"], ["Banane", "yellow"],
+        ["Birne", "green"], ["Blumenkohl", "green"], ["Brokkoli", "green"], ["Champignons", "green"],
+        ["Erdbeeren", "green"], ["Grünkohl", "green"], ["Gurke", "green"], ["Karotten / Möhren", "green"],
+        ["Kohlrabi", "green"], ["Mais", "yellow"], ["Mandarine", "green"], ["Melone", "green"],
+        ["Orange", "green"], ["Paprika", "green"], ["Radieschen", "green"], ["Rotkohl", "green"],
+        ["Sauerkraut", "green"], ["Spinat", "green"], ["Tomate", "green"], ["Trauben", "yellow"],
+        ["Wirsing", "green"], ["Zucchini", "green"], ["Zwiebeln", "green"]
+      ]);
 
       addList(stateObj.breadItems, [
         ["Mischbrot", "green"], ["Toast", "yellow"], ["Brötchen", "yellow"], ["Putenbrust", "green"],
@@ -564,40 +608,40 @@
         ["Zwiebelmettwurst", "yellow"], ["Frischkäse Knoblauch", "yellow"], ["Käse", "yellow"], ["1 TL Butter", "yellow"],
         ["Salami", "red"], ["Mayo Kania", "red"], ["Bockwurst", "red"], ["Wiener Wurst (1 Stück)", "red"],
         ["Bierschinken", "yellow"], ["Corned Beef", "yellow"], ["Ei (gekocht)", "green"], ["Fleischsalat", "red"],
-        ["Gouda (jung)", "yellow"], ["Gouda (mittelalt)", "yellow"], ["Gurke", "green"], ["Jagdwurst", "yellow"],
+        ["Gouda (jung)", "yellow"], ["Gouda (mittelalt)", "yellow"], ["Jagdwurst", "yellow"],
         ["Kochschinken", "green"], ["Kräuterquark", "green"], ["Leberkäse", "red"], ["Leberwurst (grob)", "red"],
-        ["Mortadella", "yellow"], ["Paprika", "green"], ["Radieschen", "green"], ["Remoulade", "red"],
-        ["Roggenbrot", "green"], ["Schmelzkäse", "yellow"], ["Tomate", "green"], ["Vollkornbrot", "green"]
+        ["Mortadella", "yellow"], ["Remoulade", "red"], ["Roggenbrot", "green"], ["Schmelzkäse", "yellow"],
+        ["Vollkornbrot", "green"], ["Croissant", "red"], ["Laugenstange", "yellow"]
       ]);
 
       addList(stateObj.warmItems, [
-        ["Kartoffeln", "green"], ["Rotkohl", "green"], ["Penne", "yellow"], ["Pesto", "yellow"],
-        ["Soße", "yellow"], ["1 EL Öl", "yellow"], ["Backofen-Pommes", "yellow"], ["Kassler", "red"],
-        ["1 EL Butter", "red"], ["Hähnchenkeule (Ofen, frittiert)", "yellow"], ["Blumenkohl", "green"],
-        ["Bratkartoffeln", "yellow"], ["Brokkoli", "green"], ["Buletten / Frikadellen", "yellow"],
-        ["Eisbein", "red"], ["Erbseneintopf", "yellow"], ["Grünkohl", "green"], ["Gulasch", "yellow"],
-        ["Hähnchenbrustfilet", "green"], ["Kartoffelpüree", "yellow"], ["Klöße / Knödel", "yellow"],
-        ["Königsberger Klopse", "yellow"], ["Linseneintopf", "green"], ["Maultaschen", "yellow"],
-        ["Rinderroulade", "yellow"], ["Sauerkraut", "green"], ["Schnitzel (paniert)", "red"],
-        ["Spätzle", "yellow"], ["Wirsing", "green"]
+        ["Kartoffeln", "green"], ["Penne", "yellow"], ["Pesto", "yellow"], ["Soße", "yellow"],
+        ["1 EL Öl", "yellow"], ["Backofen-Pommes", "yellow"], ["Kassler", "red"], ["1 EL Butter", "red"],
+        ["Hähnchenkeule (Ofen, frittiert)", "yellow"], ["Bratkartoffeln", "yellow"], ["Buletten / Frikadellen", "yellow"],
+        ["Eisbein", "red"], ["Erbseneintopf", "yellow"], ["Gulasch", "yellow"], ["Hähnchenbrustfilet", "green"],
+        ["Kartoffelpüree", "yellow"], ["Klöße / Knödel", "yellow"], ["Königsberger Klopse", "yellow"],
+        ["Linseneintopf", "green"], ["Maultaschen", "yellow"], ["Rinderroulade", "yellow"],
+        ["Schnitzel (paniert)", "red"], ["Spätzle", "yellow"]
       ]);
 
       addList(stateObj.sweetItems, [
-        ["Chips", "red"], ["Schokolade", "red"], ["Apfel", "green"], ["Banane", "green"],
-        ["Berliner / Pfannkuchen", "red"], ["Erdbeeren", "green"], ["Gummibärchen", "red"],
-        ["Joghurt (natur)", "green"], ["Keks", "yellow"], ["Milchreis", "yellow"], ["Muffin", "red"],
-        ["Pudding", "yellow"], ["Riegel (Schoko)", "red"], ["Salzstangen", "yellow"]
+        ["Chips", "red"], ["Schokolade", "red"], ["Berliner / Pfannkuchen", "red"],
+        ["Gummibärchen", "red"], ["Joghurt (natur)", "green"], ["Keks", "yellow"], ["Milchreis", "yellow"],
+        ["Muffin", "red"], ["Pudding", "yellow"], ["Riegel (Schoko)", "red"], ["Salzstangen", "yellow"]
       ]);
 
       addList(stateObj.mcdItems, [
-        ["Big Mac", "red"], ["Cheeseburger", "yellow"], ["Chicken McNuggets (4er)", "yellow"],
-        ["Chicken McNuggets (6er)", "yellow"], ["Chicken McNuggets (9er)", "red"], ["Chicken McNuggets (20er)", "red"],
+        ["Big Mac", "red"], ["Big Tasty", "red"], ["Big Tasty Bacon", "red"], ["Cheeseburger", "yellow"],
+        ["Chicken Burger", "yellow"], ["Chicken McNuggets (4er)", "yellow"], ["Chicken McNuggets (6er)", "yellow"],
+        ["Chicken McNuggets (9er)", "red"], ["Chicken McNuggets (20er)", "red"], ["Chickenwrap", "yellow"],
         ["Chili Cheese Burger", "red"], ["Double Cheeseburger", "red"], ["Filet-o-Fish", "yellow"],
-        ["Hamburger", "yellow"], ["McChicken", "yellow"], ["McDouble", "red"], ["McRib", "red"],
-        ["Pommes (Klein)", "yellow"], ["Pommes (Mittel)", "yellow"], ["Pommes (Groß)", "red"],
-        ["Salat (Beilage)", "green"], ["Soße: Barbecue", "yellow"], ["Soße: Chili-Cheese-Dip", "red"],
-        ["Soße: Curry / Sweet Curry", "yellow"], ["Soße: Honig-Senf", "yellow"], ["Soße: Ketchup", "yellow"],
-        ["Soße: Mayo", "red"], ["Soße: Senf", "green"], ["Soße: Sour Cream", "yellow"], ["Soße: Sweet & Sour", "yellow"]
+        ["Hamburger", "yellow"], ["Hamburger Royal TS", "red"], ["McChicken", "yellow"], ["McCrispy", "red"],
+        ["McDouble", "red"], ["McPlant", "yellow"], ["McRib", "red"], ["Pommes (Klein)", "yellow"],
+        ["Pommes (Mittel)", "yellow"], ["Pommes (Groß)", "red"], ["Royal Käse", "yellow"],
+        ["Salat (Beilage)", "green"], ["Twister Fries", "red"], ["Soße: Barbecue", "yellow"],
+        ["Soße: Chili-Cheese-Dip", "red"], ["Soße: Curry / Sweet Curry", "yellow"], ["Soße: Honig-Senf", "yellow"],
+        ["Soße: Ketchup", "yellow"], ["Soße: Mayo", "red"], ["Soße: Senf", "green"],
+        ["Soße: Sour Cream", "yellow"], ["Soße: Sweet & Sour", "yellow"]
       ]);
     }
 
@@ -609,6 +653,7 @@
         usedXp: 0,
         lastDeduct: 0,
         baseLevelXp: 815,
+        produceItems: [],
         breadItems: [],
         warmItems: [],
         sweetItems: [],
@@ -622,14 +667,14 @@
         savedWarmMenus: [{ name: "Kassler mit Kartoffeln", items: ["Kartoffeln", "Rotkohl", "Soße", "Kassler"], color: "yellow" }],
         counts: {}
       };
-      ensureCatalog(base);
+      cleanCatalog(base);
       return base;
     }
 
     function normalizeState(raw) {
       const base = defaultState();
       const merged = { ...base, ...(raw || {}) };
-      ensureCatalog(merged);
+      cleanCatalog(merged);
       if (typeof merged.updatedAt !== "number") merged.updatedAt = Date.now();
       if (!merged.counts || typeof merged.counts !== "object") merged.counts = {};
       return merged;
@@ -736,12 +781,18 @@
       el.addEventListener("pointercancel", cancel);
     }
 
+    function produceItemXp(item) {
+      const n = item.name.toLowerCase();
+      if (n.includes("avocado")) return 150;
+      if (n.includes("sauerkraut") || n.includes("rotkohl") || n.includes("brokkoli") || n.includes("blumenkohl")) return 130;
+      return PRODUCE_XP[item.color] || 85;
+    }
+
     function breadItemXp(item) {
       const n = item.name.toLowerCase();
       if (n.includes("1 tl butter")) return 60;
       if (n.includes("wiener wurst")) return 240;
       if (n.includes("remoulade") || n.includes("fleischsalat") || n.includes("leberkäse")) return 210;
-      if (n.includes("gurke") || n.includes("tomate") || n.includes("radieschen") || n.includes("paprika")) return 65;
       return BREAD_XP[item.color] || 150;
     }
 
@@ -751,22 +802,20 @@
       if (n.includes("1 el öl")) return 85;
       if (n.includes("hähnchenkeule")) return 360;
       if (n.includes("eisbein") || n.includes("schnitzel")) return 520;
-      if (n.includes("sauerkraut") || n.includes("rotkohl") || n.includes("brokkoli") || n.includes("blumenkohl")) return 140;
       return WARM_XP[item.color] || 320;
     }
 
-    function sweetItemXp(item) {
-      const n = item.name.toLowerCase();
-      if (n.includes("apfel") || n.includes("banane") || n.includes("erdbeeren") || n.includes("joghurt")) return 80;
-      return SWEET_XP[item.color] || 125;
-    }
+    function sweetItemXp(item) { return SWEET_XP[item.color] || 125; }
 
     function mcdItemXp(item) {
       const n = item.name.toLowerCase();
+      if (n.includes("big tasty bacon")) return 640;
+      if (n.includes("big tasty")) return 580;
       if (n.includes("20er")) return 880;
       if (n.includes("9er")) return 420;
       if (n.includes("6er")) return 270;
       if (n.includes("4er")) return 180;
+      if (n.includes("chicken burger")) return 240;
       if (n.includes("soße:")) return n.includes("mayo") || n.includes("chili-cheese") ? 115 : 75;
       if (n.includes("salat")) return 95;
       if (n.includes("pommes (klein)")) return 180;
@@ -821,13 +870,9 @@
       barFill.style.background = info.pct >= 75 ? "linear-gradient(90deg, #facc15, #f97316, #ef4444, #fef08a)" : info.pct >= 40 ? "linear-gradient(90deg, #22c55e, #facc15, #f97316, #fef08a)" : "linear-gradient(90deg, #15803d, #22c55e, #facc15, #4ade80)";
 
       document.getElementById("bonusSummaryText").textContent = `Bonus-XP: +${boost} / ${cap} XP (Lv.${info.level})`;
-      if (fs.reason === "before8") {
-        document.getElementById("hourCountdownText").textContent = `Boost-Start um 08:00 in ${fmtCountdown(fs.secsLeft)}`;
-      } else if (fs.reason === "grace") {
-        document.getElementById("hourCountdownText").textContent = `Karenzzeit läuft: ${fmtCountdown(fs.secsLeft)} bis Boost`;
-      } else {
-        document.getElementById("hourCountdownText").textContent = `Nächste XP-Rate in ${fmtCountdown(fs.secsLeft)} · ${fs.boostMinutes} Min.`;
-      }
+      if (fs.reason === "before8") document.getElementById("hourCountdownText").textContent = `Boost-Start um 08:00 in ${fmtCountdown(fs.secsLeft)}`;
+      else if (fs.reason === "grace") document.getElementById("hourCountdownText").textContent = `Karenzzeit läuft: ${fmtCountdown(fs.secsLeft)} bis Boost`;
+      else document.getElementById("hourCountdownText").textContent = `Nächste XP-Rate in ${fmtCountdown(fs.secsLeft)} · ${fs.boostMinutes} Min.`;
 
       const remainBudget = DAILY_XP - state.usedXp, budgetPct = Math.max(0, Math.min(100, (remainBudget / DAILY_XP) * 100));
       document.getElementById("dailyBudgetText").textContent = remainBudget >= 0 ? `Heute: ${state.usedXp} / ${DAILY_XP} XP verbraucht (${remainBudget} übrig)` : `Heute: ${state.usedXp} / ${DAILY_XP} XP verbraucht (${Math.abs(remainBudget)} über Budget)`;
@@ -876,14 +921,16 @@
     function renderSimpleChips(boxId, items, xpFn) {
       const box = document.getElementById(boxId); box.innerHTML = "";
       const sorted = items.slice().sort((a, b) => a.name.localeCompare(b.name, "de", { sensitivity: "base" }));
-      sorted.forEach((item) => {
+      sorted.forEach((item, idx) => {
         const xpVal = xpFn(item);
-        const chip = document.createElement("div"); chip.className = "chip";
+        const chip = document.createElement("div");
+        chip.className = `chip chip-${item.color}`;
+        chip.style.animationDelay = `${(idx % 6) * 0.25}s`;
         chip.innerHTML = `<span class="dot dot-${item.color}"></span><span>${item.name}</span><span class="chip-xp">-${xpVal} XP</span>`;
         attachLongPress(chip, () => bookXp(item.name, xpVal), () => {
           if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
-            const idx = items.findIndex((x) => x.name === item.name && x.color === item.color);
-            if (idx >= 0) items.splice(idx, 1);
+            const i = items.findIndex((x) => x.name === item.name && x.color === item.color);
+            if (i >= 0) items.splice(i, 1);
             save(true);
             renderSimpleChips(boxId, items, xpFn);
           }
@@ -935,6 +982,7 @@
       checkAutoReset();
       const now = new Date();
       renderBar(now); renderStage(now);
+      renderSimpleChips("produceChips", state.produceItems, produceItemXp);
       renderSimpleChips("breadChips", state.breadItems, breadItemXp);
       renderSimpleChips("warmChips", state.warmItems, warmItemXp);
       renderSimpleChips("sweetChips", state.sweetItems, sweetItemXp);
@@ -942,6 +990,7 @@
       renderSavedMenus(); renderSummary();
     }
 
+    document.getElementById("addProduceBtn").onclick = () => { const name = document.getElementById("newProduceName").value.trim(); if (!name) return; state.produceItems.push({ name, color: document.getElementById("newProduceColor").value }); document.getElementById("newProduceName").value = ""; save(true); renderSimpleChips("produceChips", state.produceItems, produceItemXp); };
     document.getElementById("addBreadBtn").onclick = () => { const name = document.getElementById("newBreadName").value.trim(); if (!name) return; state.breadItems.push({ name, color: document.getElementById("newBreadColor").value }); document.getElementById("newBreadName").value = ""; save(true); renderSimpleChips("breadChips", state.breadItems, breadItemXp); };
     document.getElementById("addWarmBtn").onclick = () => { const name = document.getElementById("newWarmName").value.trim(); if (!name) return; state.warmItems.push({ name, color: document.getElementById("newWarmColor").value }); document.getElementById("newWarmName").value = ""; save(true); renderSimpleChips("warmChips", state.warmItems, warmItemXp); };
     document.getElementById("addSweetBtn").onclick = () => { const name = document.getElementById("newSweetName").value.trim(); if (!name) return; state.sweetItems.push({ name, color: document.getElementById("newSweetColor").value }); document.getElementById("newSweetName").value = ""; save(true); renderSimpleChips("sweetChips", state.sweetItems, sweetItemXp); };
