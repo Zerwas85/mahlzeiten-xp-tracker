@@ -209,7 +209,7 @@
     details.acc summary::-webkit-details-marker { display: none; }
     .acc-body { padding: 14px; display: grid; gap: 10px; }
 
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
     button {
       border: 1px solid #3b4b70; background: var(--panel-2); color: var(--text);
       border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
@@ -220,17 +220,18 @@
     .btn-mcd { background: rgba(180, 83, 9, 0.55); border-color: #fbbf24; }
 
     .chip {
-      position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+      position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px;
       border-radius: 999px; border: 1px solid #3b4b70; background: var(--panel-2);
-      font-size: 0.86rem; font-weight: 600; cursor: pointer; overflow: hidden;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; overflow: hidden;
     }
+    .chip-xp { color: #fca5a5; font-weight: 800; font-size: 0.76rem; }
     .chip.holding::after, .hold-row.holding::after {
       content: ""; position: absolute; inset: 0; background: rgba(239, 68, 68, 0.42);
       animation: holdFill 3s linear forwards; pointer-events: none;
     }
     @keyframes holdFill { from { transform: translateX(-100%); } to { transform: translateX(0%); } }
 
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
     .dot-green { background: var(--green); box-shadow: 0 0 6px var(--green); }
     .dot-yellow { background: var(--yellow); box-shadow: 0 0 6px var(--yellow); }
     .dot-red { background: var(--red); box-shadow: 0 0 6px var(--red); }
@@ -267,12 +268,12 @@
         </div>
         <div class="status-badge" id="statusBadge">
           <div style="font-weight:800;font-size:0.92rem" id="levelXpText">Gesamt-XP: 898</div>
-          <div class="sub" style="margin:0" id="todayUsedBadge">Heute genutzt: 780 XP</div>
+          <div class="sub" style="margin:0" id="rateBadge">Rate: +0 XP/Min. · Heute: 0 XP</div>
         </div>
       </div>
 
       <div class="streak-banner" id="streakBanner">
-        <span id="streakLabel">Pausen-Boost startet ab 08:00 Uhr</span>
+        <span id="streakLabel">Boost startet 60 Min. nach letzter Buchung</span>
         <span class="streak-pill" id="streakPill">+0 XP</span>
       </div>
 
@@ -353,7 +354,7 @@
       </div>
       <div class="below-bar-row">
         <div class="bonus-tag" id="bonusSummaryText">Bonus-XP: +0 XP</div>
-        <div class="countdown-tag" id="hourCountdownText">Läuft minütlich ab 08:00 Uhr</div>
+        <div class="countdown-tag" id="hourCountdownText">Karenzzeit: 60 Min. nach Buchung</div>
       </div>
       <div class="budget-subtle">
         <span id="dailyBudgetText">Heute: 0 / 2.000 XP verbraucht (2.000 übrig)</span>
@@ -367,22 +368,21 @@
     <details class="legend-box">
       <summary><span>? Hilfe bei der Einordnung</span><span class="sub" style="margin:0">aufklappen</span></summary>
       <div class="legend-body">
-        <div class="legend-line"><span class="dot dot-green"></span><span><strong>Grün:</strong> Naturbelassen / mager, nicht paniert, kein Ölbad (Kartoffeln, Gemüse, Puten-/Hähnchenbrust, Ei).</span></div>
-        <div class="legend-line"><span class="dot dot-yellow"></span><span><strong>Gelb:</strong> Normales Alltagsessen / leicht verarbeitet (Brot, Nudeln, Käse, 1 TL Butter, 1 EL Öl, kleine Pommes, Hähnchenkeule Ofen).</span></div>
-        <div class="legend-line"><span class="dot dot-red"></span><span><strong>Rot:</strong> Stark verarbeitet, paniert + Pfanne/Fritteuse, fettig oder süß (1 EL Butter, Wiener Wurst, Bockwurst, Kassler, Chips, Mayo).</span></div>
+        <div class="legend-line"><span class="dot dot-green"></span><span><strong>Grün:</strong> Naturbelassen / mager, nicht paniert, kein Ölbad.</span></div>
+        <div class="legend-line"><span class="dot dot-yellow"></span><span><strong>Gelb:</strong> Normales Alltagsessen / leicht verarbeitet.</span></div>
+        <div class="legend-line"><span class="dot dot-red"></span><span><strong>Rot:</strong> Stark verarbeitet, paniert, fettig oder süß.</span></div>
       </div>
     </details>
 
     <div class="main-grid">
       <div style="display:grid;gap:12px">
         <details class="acc ring-green">
-          <summary><span>Brot &amp; Co. · Direkt-Klick</span><span class="sub" style="margin:0">aufklappen · 3s = löschen</span></summary>
+          <summary><span>Brot &amp; Beläge · Direkt-Klick</span><span class="sub" style="margin:0">A–Z · 3s = löschen</span></summary>
           <div class="acc-body">
-            <div class="sub">Alphabetisch sortiert · jedes Antippen bucht sofort einzeln.</div>
             <div id="breadChips" class="row"></div>
             <div id="savedBreadMenus" style="display:grid;gap:6px"></div>
             <div class="row">
-              <input id="newBreadName" type="text" placeholder="Neue Zutat (z. B. Gurke, Käse)" />
+              <input id="newBreadName" type="text" placeholder="Neue Zutat / Belag" />
               <select id="newBreadColor">
                 <option value="green">Grün</option>
                 <option value="yellow">Gelb</option>
@@ -394,20 +394,12 @@
         </details>
 
         <details class="acc ring-yellow">
-          <summary><span>Warme Mahlzeiten · Direkt-Klick</span><span class="sub" style="margin:0">aufklappen · 3s = löschen</span></summary>
+          <summary><span>Warme Mahlzeiten · Direkt-Klick</span><span class="sub" style="margin:0">A–Z · 3s = löschen</span></summary>
           <div class="acc-body">
-            <div class="sub">Alphabetisch sortiert · Normalportionen (Fette direkt antippen).</div>
             <div id="warmChips" class="row"></div>
-            <div class="row">
-              <select id="warmSize">
-                <option value="0.75">Wenig (≤ 100 g)</option>
-                <option value="1" selected>Mittel (≤ 200 g)</option>
-                <option value="1.35">Viel (&gt; 200 g)</option>
-              </select>
-            </div>
             <div id="savedWarmMenus" style="display:grid;gap:6px"></div>
             <div class="row">
-              <input id="newWarmName" type="text" placeholder="Neue Zutat (z. B. TK-Schnitzel Ofen)" />
+              <input id="newWarmName" type="text" placeholder="Neue warme Zutat" />
               <select id="newWarmColor">
                 <option value="green">Grün</option>
                 <option value="yellow">Gelb</option>
@@ -419,11 +411,11 @@
         </details>
 
         <details class="acc ring-red">
-          <summary><span>Süßigkeiten</span><span class="sub" style="margin:0">aufklappen · 3s = löschen</span></summary>
+          <summary><span>Süßigkeiten</span><span class="sub" style="margin:0">A–Z · 3s = löschen</span></summary>
           <div class="acc-body">
             <div id="sweetChips" class="row"></div>
             <div class="row">
-              <input id="newSweetName" type="text" placeholder="Neue Süßigkeit (z. B. Chips, Schokolade)" />
+              <input id="newSweetName" type="text" placeholder="Neue Süßigkeit" />
               <select id="newSweetColor">
                 <option value="green">Grün</option>
                 <option value="yellow">Gelb</option>
@@ -435,11 +427,11 @@
         </details>
 
         <details class="acc ring-mcd">
-          <summary><span>McDonald's</span><span class="sub" style="margin:0">aufklappen · 3s = löschen</span></summary>
+          <summary><span>McDonald's &amp; Soßen</span><span class="sub" style="margin:0">A–Z · 3s = löschen</span></summary>
           <div class="acc-body">
             <div id="mcdChips" class="row"></div>
             <div class="row">
-              <input id="newMcdName" type="text" placeholder="McDonald's Eintrag (z. B. Big Mac, Pommes)" />
+              <input id="newMcdName" type="text" placeholder="McDonald's Produkt / Soße" />
               <select id="newMcdColor">
                 <option value="green">Grün</option>
                 <option value="yellow" selected>Gelb</option>
@@ -467,9 +459,10 @@
     const FB_STATE_PATH = "/mahlzeitenTracker/zerwas/state.json";
 
     const DAILY_XP = 2000;
-    const FAST_WINDOW_START_HOUR = 8;
-    const FAST_WINDOW_MINUTES = 16 * 60; // 960 Min. (08:00 bis 00:00)
-    const FAST_DAYS_PER_LEVEL_TARGET = 2.0; // ~2 Tage ohne Überziehung für ein volles Level
+    const FAST_START_HOUR = 8;
+    const FAST_GRACE_MINUTES = 60;          // 1 Stunde nach letzter Buchung
+    const FAST_WINDOW_MINUTES = 16 * 60;    // max. Fenster ab 08:00
+    const FAST_DAYS_PER_LEVEL_TARGET = 2.0; // ~2 Tage ohne Überziehung für 1 volles Level
 
     const BREAD_XP = { green: 110, yellow: 170, red: 230 };
     const WARM_XP = { green: 240, yellow: 360, red: 500 };
@@ -512,70 +505,100 @@
       };
     }
 
-    function getFastMinutes(now = new Date(), lastBookingAt = null) {
-      const hour = now.getHours();
-      if (hour < FAST_WINDOW_START_HOUR) return 0;
-      const dayStart = new Date(now);
-      dayStart.setHours(FAST_WINDOW_START_HOUR, 0, 0, 0);
-      let anchor = dayStart.getTime();
-      if (typeof lastBookingAt === "number" && lastBookingAt > anchor) anchor = lastBookingAt;
-      const elapsedMins = Math.floor((now.getTime() - anchor) / 60000);
-      return Math.max(0, Math.min(FAST_WINDOW_MINUTES, elapsedMins));
+    function getLevelBoostCap(level) {
+      return Math.round((70 + level * 4) / FAST_DAYS_PER_LEVEL_TARGET);
     }
 
-    function getLevelBoostCap(level) {
-      const neededForLevel = 70 + level * 4;
-      return Math.round(neededForLevel / FAST_DAYS_PER_LEVEL_TARGET);
+    function getFastState(now = new Date(), lastBookingAt = null) {
+      const hour = now.getHours();
+      if (hour < FAST_START_HOUR) {
+        const secsToStart = Math.max(1, (FAST_START_HOUR - hour) * 3600 - now.getMinutes() * 60 - now.getSeconds());
+        return { active: false, reason: "before8", secsLeft: secsToStart, boostMinutes: 0 };
+      }
+      if (typeof lastBookingAt !== "number" || lastBookingAt <= 0) {
+        const dayStart = new Date(now); dayStart.setHours(FAST_START_HOUR, 0, 0, 0);
+        const mins = Math.max(0, Math.min(FAST_WINDOW_MINUTES, Math.floor((now.getTime() - dayStart.getTime()) / 60000)));
+        const secsLeft = 60 - now.getSeconds();
+        return { active: mins >= 1, reason: "active", secsLeft, boostMinutes: mins };
+      }
+      const elapsedSecs = Math.max(0, Math.floor((now.getTime() - lastBookingAt) / 1000));
+      const graceSecs = FAST_GRACE_MINUTES * 60;
+      if (elapsedSecs < graceSecs) {
+        return { active: false, reason: "grace", secsLeft: graceSecs - elapsedSecs, boostMinutes: 0 };
+      }
+      const activeSecs = elapsedSecs - graceSecs;
+      const boostMinutes = Math.max(1, Math.min(FAST_WINDOW_MINUTES, Math.floor(activeSecs / 60) + 1));
+      const secsLeft = 60 - (activeSecs % 60);
+      return { active: true, reason: "active", secsLeft, boostMinutes };
     }
 
     function computeFastingBoost(now = new Date(), levelForCap = 10) {
-      const mins = getFastMinutes(now, state.lastBookingAt);
-      if (mins <= 0) return 0;
+      const fs = getFastState(now, state.lastBookingAt);
+      if (!fs.active || fs.boostMinutes <= 0) return 0;
       const cap = getLevelBoostCap(levelForCap);
-      const ratio = mins / FAST_WINDOW_MINUTES;
+      const ratio = Math.min(1, fs.boostMinutes / FAST_WINDOW_MINUTES);
       return Math.min(cap, Math.round(cap * ratio));
     }
 
+    function computeRatePerMinute(levelForCap = 10) {
+      return Number((getLevelBoostCap(levelForCap) / FAST_WINDOW_MINUTES).toFixed(2));
+    }
+
     function computeLiveRate(usedXp, now = new Date(), levelForCap = 10) {
-      let baseRate;
-      if (usedXp <= DAILY_XP) {
-        const savedRatio = (DAILY_XP - usedXp) / DAILY_XP;
-        baseRate = Math.round(25 + savedRatio * 95);
-      } else {
-        // Überziehung erzeugt keine Strafpunkte für den Boost, nur Basis-Abzug bleibt gedeckelt
-        baseRate = 0;
-      }
+      const baseRate = usedXp <= DAILY_XP ? Math.round(25 + ((DAILY_XP - usedXp) / DAILY_XP) * 95) : 0;
       return baseRate + computeFastingBoost(now, levelForCap);
     }
 
-    function ensureItems(stateObj) {
-      const addIfMissing = (arr, name, color) => {
-        if (!arr.some((i) => i.name.toLowerCase() === name.toLowerCase())) {
-          arr.push({ name, color });
+    function ensureCatalog(stateObj) {
+      const addList = (arr, entries) => {
+        for (const [name, color] of entries) {
+          if (!arr.some((i) => i.name.toLowerCase() === name.toLowerCase())) {
+            arr.push({ name, color });
+          }
         }
       };
 
-      addIfMissing(stateObj.breadItems, "1 TL Butter", "yellow");
-      addIfMissing(stateObj.breadItems, "Wiener Wurst (1 Stück)", "red");
-      addIfMissing(stateObj.breadItems, "Ei (gekocht)", "green");
-      addIfMissing(stateObj.breadItems, "Gurke", "green");
-      addIfMissing(stateObj.breadItems, "Tomate", "green");
-      addIfMissing(stateObj.breadItems, "Remoulade", "red");
+      addList(stateObj.breadItems, [
+        ["Mischbrot", "green"], ["Toast", "yellow"], ["Brötchen", "yellow"], ["Putenbrust", "green"],
+        ["Hähnchenbrust", "green"], ["Mehrkornbrot", "green"], ["Sandwichbrot", "yellow"], ["Geflügelwurst", "yellow"],
+        ["Zwiebelmettwurst", "yellow"], ["Frischkäse Knoblauch", "yellow"], ["Käse", "yellow"], ["1 TL Butter", "yellow"],
+        ["Salami", "red"], ["Mayo Kania", "red"], ["Bockwurst", "red"], ["Wiener Wurst (1 Stück)", "red"],
+        ["Bierschinken", "yellow"], ["Corned Beef", "yellow"], ["Ei (gekocht)", "green"], ["Fleischsalat", "red"],
+        ["Gouda (jung)", "yellow"], ["Gouda (mittelalt)", "yellow"], ["Gurke", "green"], ["Jagdwurst", "yellow"],
+        ["Kochschinken", "green"], ["Kräuterquark", "green"], ["Leberkäse", "red"], ["Leberwurst (grob)", "red"],
+        ["Mortadella", "yellow"], ["Paprika", "green"], ["Radieschen", "green"], ["Remoulade", "red"],
+        ["Roggenbrot", "green"], ["Schmelzkäse", "yellow"], ["Tomate", "green"], ["Vollkornbrot", "green"]
+      ]);
 
-      addIfMissing(stateObj.warmItems, "1 EL Butter", "red");
-      addIfMissing(stateObj.warmItems, "1 EL Öl", "yellow");
-      addIfMissing(stateObj.warmItems, "Hähnchenkeule (Ofen, frittiert)", "yellow");
-      addIfMissing(stateObj.warmItems, "Brokkoli", "green");
-      addIfMissing(stateObj.warmItems, "Reis (gekocht)", "yellow");
-      addIfMissing(stateObj.warmItems, "Schnitzel (paniert)", "red");
+      addList(stateObj.warmItems, [
+        ["Kartoffeln", "green"], ["Rotkohl", "green"], ["Penne", "yellow"], ["Pesto", "yellow"],
+        ["Soße", "yellow"], ["1 EL Öl", "yellow"], ["Backofen-Pommes", "yellow"], ["Kassler", "red"],
+        ["1 EL Butter", "red"], ["Hähnchenkeule (Ofen, frittiert)", "yellow"], ["Blumenkohl", "green"],
+        ["Bratkartoffeln", "yellow"], ["Brokkoli", "green"], ["Buletten / Frikadellen", "yellow"],
+        ["Eisbein", "red"], ["Erbseneintopf", "yellow"], ["Grünkohl", "green"], ["Gulasch", "yellow"],
+        ["Hähnchenbrustfilet", "green"], ["Kartoffelpüree", "yellow"], ["Klöße / Knödel", "yellow"],
+        ["Königsberger Klopse", "yellow"], ["Linseneintopf", "green"], ["Maultaschen", "yellow"],
+        ["Rinderroulade", "yellow"], ["Sauerkraut", "green"], ["Schnitzel (paniert)", "red"],
+        ["Spätzle", "yellow"], ["Wirsing", "green"]
+      ]);
 
-      addIfMissing(stateObj.sweetItems, "Gummibärchen", "red");
-      addIfMissing(stateObj.sweetItems, "Joghurt (natur)", "green");
-      addIfMissing(stateObj.sweetItems, "Keks", "yellow");
+      addList(stateObj.sweetItems, [
+        ["Chips", "red"], ["Schokolade", "red"], ["Apfel", "green"], ["Banane", "green"],
+        ["Berliner / Pfannkuchen", "red"], ["Erdbeeren", "green"], ["Gummibärchen", "red"],
+        ["Joghurt (natur)", "green"], ["Keks", "yellow"], ["Milchreis", "yellow"], ["Muffin", "red"],
+        ["Pudding", "yellow"], ["Riegel (Schoko)", "red"], ["Salzstangen", "yellow"]
+      ]);
 
-      addIfMissing(stateObj.mcdItems, "Chicken McNuggets (6er)", "yellow");
-      addIfMissing(stateObj.mcdItems, "McChicken", "yellow");
-      addIfMissing(stateObj.mcdItems, "Salat", "green");
+      addList(stateObj.mcdItems, [
+        ["Big Mac", "red"], ["Cheeseburger", "yellow"], ["Chicken McNuggets (4er)", "yellow"],
+        ["Chicken McNuggets (6er)", "yellow"], ["Chicken McNuggets (9er)", "red"], ["Chicken McNuggets (20er)", "red"],
+        ["Chili Cheese Burger", "red"], ["Double Cheeseburger", "red"], ["Filet-o-Fish", "yellow"],
+        ["Hamburger", "yellow"], ["McChicken", "yellow"], ["McDouble", "red"], ["McRib", "red"],
+        ["Pommes (Klein)", "yellow"], ["Pommes (Mittel)", "yellow"], ["Pommes (Groß)", "red"],
+        ["Salat (Beilage)", "green"], ["Soße: Barbecue", "yellow"], ["Soße: Chili-Cheese-Dip", "red"],
+        ["Soße: Curry / Sweet Curry", "yellow"], ["Soße: Honig-Senf", "yellow"], ["Soße: Ketchup", "yellow"],
+        ["Soße: Mayo", "red"], ["Soße: Senf", "green"], ["Soße: Sour Cream", "yellow"], ["Soße: Sweet & Sour", "yellow"]
+      ]);
     }
 
     function defaultState() {
@@ -586,43 +609,27 @@
         usedXp: 0,
         lastDeduct: 0,
         baseLevelXp: 815,
-        breadItems: [
-          { name: "Mischbrot", color: "green" }, { name: "Toast", color: "yellow" }, { name: "Brötchen", color: "yellow" },
-          { name: "Putenbrust", color: "green" }, { name: "Hähnchenbrust", color: "green" }, { name: "Mehrkornbrot", color: "green" },
-          { name: "Sandwichbrot", color: "yellow" }, { name: "Geflügelwurst", color: "yellow" }, { name: "Zwiebelmettwurst", color: "yellow" },
-          { name: "Frischkäse Knoblauch", color: "yellow" }, { name: "Käse", color: "yellow" }, { name: "1 TL Butter", color: "yellow" },
-          { name: "Salami", color: "red" }, { name: "Mayo Kania", color: "red" }, { name: "Bockwurst", color: "red" },
-          { name: "Wiener Wurst (1 Stück)", color: "red" }
-        ],
-        warmItems: [
-          { name: "Kartoffeln", color: "green" }, { name: "Rotkohl", color: "green" }, { name: "Penne (125 g)", color: "yellow" },
-          { name: "Pesto (½ Glas)", color: "yellow" }, { name: "Soße", color: "yellow" }, { name: "1 EL Öl", color: "yellow" },
-          { name: "Backofen-Pommes (klein / ~150 g)", color: "yellow" }, { name: "Backofen-Pommes (groß / 300+ g)", color: "red" },
-          { name: "Kassler", color: "red" }, { name: "1 EL Butter", color: "red" },
-          { name: "Hähnchenkeule (Ofen, frittiert)", color: "yellow" }
-        ],
-        sweetItems: [{ name: "Chips", color: "red" }, { name: "Schokolade", color: "red" }],
-        mcdItems: [
-          { name: "Big Mac", color: "red" }, { name: "Pommes Mittel", color: "yellow" }, { name: "Pommes Groß", color: "red" },
-          { name: "Soße z.B. Majo", color: "yellow" }, { name: "Nugget", color: "yellow" }
-        ],
+        breadItems: [],
+        warmItems: [],
+        sweetItems: [],
+        mcdItems: [],
         savedBreadMenus: [
           { name: "Brot Hähnchen", items: ["Mischbrot", "Putenbrust"], color: "green" },
-          { name: "Mischbrot geflügelwurst", items: ["Mischbrot", "Geflügelwurst"], color: "yellow" },
-          { name: "Mischbrot zwiebelmettwurst", items: ["Mischbrot", "Zwiebelmettwurst"], color: "yellow" },
+          { name: "Mischbrot Geflügelwurst", items: ["Mischbrot", "Geflügelwurst"], color: "yellow" },
+          { name: "Mischbrot Zwiebelmettwurst", items: ["Mischbrot", "Zwiebelmettwurst"], color: "yellow" },
           { name: "Bockwurst", items: ["Bockwurst"], color: "red" }
         ],
         savedWarmMenus: [{ name: "Kassler mit Kartoffeln", items: ["Kartoffeln", "Rotkohl", "Soße", "Kassler"], color: "yellow" }],
         counts: {}
       };
-      ensureItems(base);
+      ensureCatalog(base);
       return base;
     }
 
     function normalizeState(raw) {
       const base = defaultState();
       const merged = { ...base, ...(raw || {}) };
-      ensureItems(merged);
+      ensureCatalog(merged);
       if (typeof merged.updatedAt !== "number") merged.updatedAt = Date.now();
       if (!merged.counts || typeof merged.counts !== "object") merged.counts = {};
       return merged;
@@ -651,10 +658,7 @@
 
     async function fbPut(path, payload) {
       const res = await fetch(`${FB_DB_URL}${path}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        keepalive: true
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), keepalive: true
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
     }
@@ -671,15 +675,11 @@
         await fbPut(FB_STATE_PATH, { updatedAt: state.updatedAt || Date.now(), state });
         setCloudBadge("Cloud: aktiv", "#4ade80", "#22c55e");
       } catch (err) {
-        const msg = err && err.message ? err.message : "offline";
-        setCloudBadge(`Cloud: offline (${msg})`, "#f87171", "#ef4444");
+        setCloudBadge(`Cloud: offline (${err?.message || "err"})`, "#f87171", "#ef4444");
       }
     }
 
-    function scheduleFirebasePush() {
-      clearTimeout(syncTimer);
-      syncTimer = setTimeout(pushToFirebase, 200);
-    }
+    function scheduleFirebasePush() { clearTimeout(syncTimer); syncTimer = setTimeout(pushToFirebase, 200); }
 
     async function pullFromFirebase() {
       setCloudBadge("Cloud: prüfe…", "#67e8f9", "#22d3ee");
@@ -700,8 +700,7 @@
         }
         await pushToFirebase();
       } catch (err) {
-        const msg = err && err.message ? err.message : "offline";
-        setCloudBadge(`Cloud: offline (${msg})`, "#f87171", "#ef4444");
+        setCloudBadge(`Cloud: offline (${err?.message || "err"})`, "#f87171", "#ef4444");
       }
     }
 
@@ -729,11 +728,7 @@
 
     function attachLongPress(el, onTap, onLongPress) {
       let timer = null, triggered = false;
-      const start = () => {
-        triggered = false;
-        el.classList.add("holding");
-        timer = setTimeout(() => { triggered = true; el.classList.remove("holding"); onLongPress(); }, 3000);
-      };
+      const start = () => { triggered = false; el.classList.add("holding"); timer = setTimeout(() => { triggered = true; el.classList.remove("holding"); onLongPress(); }, 3000); };
       const cancel = () => { clearTimeout(timer); el.classList.remove("holding"); };
       el.addEventListener("pointerdown", start);
       el.addEventListener("pointerup", () => { cancel(); if (!triggered) onTap(); });
@@ -741,27 +736,43 @@
       el.addEventListener("pointercancel", cancel);
     }
 
-    function warmItemXp(item) {
-      const n = item.name.toLowerCase();
-      const factor = Number(document.getElementById("warmSize").value) || 1;
-      if (n.includes("1 el butter")) return 130;
-      if (n.includes("1 el öl")) return 85;
-      if (n.includes("hähnchenkeule")) return Math.round(360 * factor);
-      return Math.round((WARM_XP[item.color] || 320) * factor);
-    }
-
     function breadItemXp(item) {
       const n = item.name.toLowerCase();
       if (n.includes("1 tl butter")) return 60;
       if (n.includes("wiener wurst")) return 240;
+      if (n.includes("remoulade") || n.includes("fleischsalat") || n.includes("leberkäse")) return 210;
+      if (n.includes("gurke") || n.includes("tomate") || n.includes("radieschen") || n.includes("paprika")) return 65;
       return BREAD_XP[item.color] || 150;
+    }
+
+    function warmItemXp(item) {
+      const n = item.name.toLowerCase();
+      if (n.includes("1 el butter")) return 130;
+      if (n.includes("1 el öl")) return 85;
+      if (n.includes("hähnchenkeule")) return 360;
+      if (n.includes("eisbein") || n.includes("schnitzel")) return 520;
+      if (n.includes("sauerkraut") || n.includes("rotkohl") || n.includes("brokkoli") || n.includes("blumenkohl")) return 140;
+      return WARM_XP[item.color] || 320;
+    }
+
+    function sweetItemXp(item) {
+      const n = item.name.toLowerCase();
+      if (n.includes("apfel") || n.includes("banane") || n.includes("erdbeeren") || n.includes("joghurt")) return 80;
+      return SWEET_XP[item.color] || 125;
     }
 
     function mcdItemXp(item) {
       const n = item.name.toLowerCase();
-      if (n.includes("nugget")) return item.color === "red" ? 65 : 45;
-      if (n.includes("soße") || n.includes("dip") || n.includes("majo") || n.includes("mayo")) return item.color === "red" ? 95 : 65;
-      return MCD_XP_BASE[item.color] || 180;
+      if (n.includes("20er")) return 880;
+      if (n.includes("9er")) return 420;
+      if (n.includes("6er")) return 270;
+      if (n.includes("4er")) return 180;
+      if (n.includes("soße:")) return n.includes("mayo") || n.includes("chili-cheese") ? 115 : 75;
+      if (n.includes("salat")) return 95;
+      if (n.includes("pommes (klein)")) return 180;
+      if (n.includes("pommes (mittel)")) return 260;
+      if (n.includes("pommes (groß)")) return 370;
+      return MCD_XP_BASE[item.color] || 220;
     }
 
     function bookXp(label, deduct) {
@@ -785,27 +796,22 @@
       return s;
     }
 
-    function getMinuteCountdownText(now = new Date()) {
-      const hour = now.getHours();
-      if (hour < FAST_WINDOW_START_HOUR) {
-        const minsToEight = (FAST_WINDOW_START_HOUR - hour) * 60 - now.getMinutes();
-        return `Boost-Start in ${Math.max(1, minsToEight)} Min. · läuft ab 08:00 minütlich`;
-      }
-      const mins = getFastMinutes(now, state.lastBookingAt);
-      if (mins >= FAST_WINDOW_MINUTES) return "Tages-Bonus voll erreicht · läuft weiter";
-      const secsLeft = 60 - now.getSeconds();
-      return `Nächste Bonus-Minute in ${secsLeft}s · ${mins} Min. aktiv`;
+    function fmtCountdown(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
     function renderBar(now = new Date()) {
       const totalXp = effectiveLevelXp(now);
       const info = getLevelInfo(totalXp);
-      const mins = getFastMinutes(now, state.lastBookingAt);
+      const fs = getFastState(now, state.lastBookingAt);
       const boost = computeFastingBoost(now, info.level);
       const cap = getLevelBoostCap(info.level);
+      const ratePerMin = computeRatePerMinute(info.level);
 
       document.getElementById("levelXpText").textContent = `Gesamt-XP: ${totalXp}`;
-      document.getElementById("todayUsedBadge").textContent = `Heute genutzt: ${state.usedXp} XP`;
+      document.getElementById("rateBadge").textContent = `Rate: ${fs.active ? `+${ratePerMin}` : "+0"} XP/Min. · Heute: ${state.usedXp} XP`;
       document.getElementById("levelRemainText").textContent = info.level >= 100 ? "Maximal-Level 100 erreicht" : `Noch ${info.remaining} XP bis Level ${info.level + 1}`;
       document.getElementById("xpBarLabel").textContent = info.level >= 100 ? `${totalXp} / ${totalXp} XP (100%)` : `${totalXp} / ${info.nextThreshold} XP (${Math.round(info.pct)}%)`;
       document.getElementById("levelMetricsText").textContent = info.level >= 100 ? `Gesamt: ${totalXp} XP` : `Gesamt: ${totalXp} XP · Ziel Level ${info.level + 1}: ${info.nextThreshold} XP`;
@@ -815,10 +821,15 @@
       barFill.style.background = info.pct >= 75 ? "linear-gradient(90deg, #facc15, #f97316, #ef4444, #fef08a)" : info.pct >= 40 ? "linear-gradient(90deg, #22c55e, #facc15, #f97316, #fef08a)" : "linear-gradient(90deg, #15803d, #22c55e, #facc15, #4ade80)";
 
       document.getElementById("bonusSummaryText").textContent = `Bonus-XP: +${boost} / ${cap} XP (Lv.${info.level})`;
-      document.getElementById("hourCountdownText").textContent = getMinuteCountdownText(now);
+      if (fs.reason === "before8") {
+        document.getElementById("hourCountdownText").textContent = `Boost-Start um 08:00 in ${fmtCountdown(fs.secsLeft)}`;
+      } else if (fs.reason === "grace") {
+        document.getElementById("hourCountdownText").textContent = `Karenzzeit läuft: ${fmtCountdown(fs.secsLeft)} bis Boost`;
+      } else {
+        document.getElementById("hourCountdownText").textContent = `Nächste XP-Rate in ${fmtCountdown(fs.secsLeft)} · ${fs.boostMinutes} Min.`;
+      }
 
-      const remainBudget = DAILY_XP - state.usedXp;
-      const budgetPct = Math.max(0, Math.min(100, (remainBudget / DAILY_XP) * 100));
+      const remainBudget = DAILY_XP - state.usedXp, budgetPct = Math.max(0, Math.min(100, (remainBudget / DAILY_XP) * 100));
       document.getElementById("dailyBudgetText").textContent = remainBudget >= 0 ? `Heute: ${state.usedXp} / ${DAILY_XP} XP verbraucht (${remainBudget} übrig)` : `Heute: ${state.usedXp} / ${DAILY_XP} XP verbraucht (${Math.abs(remainBudget)} über Budget)`;
       document.getElementById("lastDeductText").textContent = `Letzter Abzug: ${state.lastDeduct} XP`;
 
@@ -829,16 +840,13 @@
       const banner = document.getElementById("streakBanner"), label = document.getElementById("streakLabel"), pill = document.getElementById("streakPill"), badge = document.getElementById("statusBadge"), stampBox = document.getElementById("stampBox");
       banner.className = "streak-banner"; pill.className = "streak-pill"; badge.className = "status-badge"; stampBox.className = "stamp-box";
 
-      if (mins >= 1 && boost > 0) {
-        const std = Math.floor(mins / 60);
-        const remMin = mins % 60;
-        const timeStr = std > 0 ? `${std} Std. ${remMin} Min.` : `${remMin} Min.`;
-        label.textContent = `Bonus läuft minütlich: ${timeStr} ohne Buchung`;
+      if (fs.active && boost > 0) {
+        label.textContent = `Minütlicher Boost aktiv (${fs.boostMinutes} Min. · +${ratePerMin} XP/Min.)`;
         pill.textContent = `+${boost} XP`;
-        if (mins >= 360) { banner.classList.add("active-high"); pill.classList.add("gold"); badge.classList.add("boost-high"); stampBox.classList.add("glow-gold"); }
+        if (fs.boostMinutes >= 360) { banner.classList.add("active-high"); pill.classList.add("gold"); badge.classList.add("boost-high"); stampBox.classList.add("glow-gold"); }
         else { banner.classList.add("active-low"); badge.classList.add("boost-low"); stampBox.classList.add("glow-cyan"); }
       } else {
-        label.textContent = "Pausen-Boost läuft minütlich ab 08:00 Uhr (Level-skaliert)";
+        label.textContent = fs.reason === "grace" ? `Pause nach Buchung (${fmtCountdown(fs.secsLeft)})` : "Boost startet ab 08:00 Uhr (60 Min. nach Buchung)";
         pill.textContent = "+0 XP";
       }
     }
@@ -869,9 +877,10 @@
       const box = document.getElementById(boxId); box.innerHTML = "";
       const sorted = items.slice().sort((a, b) => a.name.localeCompare(b.name, "de", { sensitivity: "base" }));
       sorted.forEach((item) => {
+        const xpVal = xpFn(item);
         const chip = document.createElement("div"); chip.className = "chip";
-        chip.innerHTML = `<span class="dot dot-${item.color}"></span>${item.name}`;
-        attachLongPress(chip, () => bookXp(item.name, xpFn(item)), () => {
+        chip.innerHTML = `<span class="dot dot-${item.color}"></span><span>${item.name}</span><span class="chip-xp">-${xpVal} XP</span>`;
+        attachLongPress(chip, () => bookXp(item.name, xpVal), () => {
           if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
             const idx = items.findIndex((x) => x.name === item.name && x.color === item.color);
             if (idx >= 0) items.splice(idx, 1);
@@ -886,22 +895,24 @@
     function renderSavedMenus() {
       const breadList = document.getElementById("savedBreadMenus"); breadList.innerHTML = "";
       state.savedBreadMenus.forEach((m, idx) => {
+        const xpVal = BREAD_XP[m.color] || 150;
         const row = document.createElement("div"); row.className = "menu-card hold-row";
-        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong><div class="sub">${m.items.join(" + ")}</div></div><button class="btn-green" style="padding:7px 11px;font-size:0.82rem" onclick="bookBreadMenu(${idx})">Buchen</button>`;
+        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong> <span class="chip-xp">-${xpVal} XP</span><div class="sub">${m.items.join(" + ")}</div></div><button class="btn-green" style="padding:7px 11px;font-size:0.82rem" onclick="bookBreadMenu(${idx})">Buchen</button>`;
         attachLongPress(row, () => {}, () => { if (confirm(`Möchtest du „${m.name}“ löschen?`)) { state.savedBreadMenus.splice(idx, 1); save(true); renderSavedMenus(); } });
         breadList.appendChild(row);
       });
       const warmList = document.getElementById("savedWarmMenus"); warmList.innerHTML = "";
       state.savedWarmMenus.forEach((m, idx) => {
+        const xpVal = WARM_XP[m.color] || 320;
         const row = document.createElement("div"); row.className = "menu-card hold-row";
-        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong><div class="sub">${m.items.join(" + ")}</div></div><button class="btn-yellow" style="padding:7px 10px;font-size:0.82rem" onclick="bookWarmMenu(${idx})">Essen</button>`;
+        row.innerHTML = `<div><span class="dot dot-${m.color}"></span> <strong>${m.name}</strong> <span class="chip-xp">-${xpVal} XP</span><div class="sub">${m.items.join(" + ")}</div></div><button class="btn-yellow" style="padding:7px 10px;font-size:0.82rem" onclick="bookWarmMenu(${idx})">Essen</button>`;
         attachLongPress(row, () => {}, () => { if (confirm(`Möchtest du „${m.name}“ löschen?`)) { state.savedWarmMenus.splice(idx, 1); save(true); renderSavedMenus(); } });
         warmList.appendChild(row);
       });
     }
 
     window.bookBreadMenu = (idx) => { const m = state.savedBreadMenus[idx]; if (m) bookXp(m.name, BREAD_XP[m.color] || 150); };
-    window.bookWarmMenu = (idx) => { const m = state.savedWarmMenus[idx]; if (m) bookXp(m.name, Math.round((WARM_XP[m.color] || 320) * (Number(document.getElementById("warmSize").value) || 1))); };
+    window.bookWarmMenu = (idx) => { const m = state.savedWarmMenus[idx]; if (m) bookXp(m.name, WARM_XP[m.color] || 320); };
 
     function renderSummary() {
       const box = document.getElementById("summaryList");
@@ -926,23 +937,29 @@
       renderBar(now); renderStage(now);
       renderSimpleChips("breadChips", state.breadItems, breadItemXp);
       renderSimpleChips("warmChips", state.warmItems, warmItemXp);
-      renderSimpleChips("sweetChips", state.sweetItems, (item) => SWEET_XP[item.color] || 125);
+      renderSimpleChips("sweetChips", state.sweetItems, sweetItemXp);
       renderSimpleChips("mcdChips", state.mcdItems, mcdItemXp);
       renderSavedMenus(); renderSummary();
     }
 
     document.getElementById("addBreadBtn").onclick = () => { const name = document.getElementById("newBreadName").value.trim(); if (!name) return; state.breadItems.push({ name, color: document.getElementById("newBreadColor").value }); document.getElementById("newBreadName").value = ""; save(true); renderSimpleChips("breadChips", state.breadItems, breadItemXp); };
     document.getElementById("addWarmBtn").onclick = () => { const name = document.getElementById("newWarmName").value.trim(); if (!name) return; state.warmItems.push({ name, color: document.getElementById("newWarmColor").value }); document.getElementById("newWarmName").value = ""; save(true); renderSimpleChips("warmChips", state.warmItems, warmItemXp); };
-    document.getElementById("addSweetBtn").onclick = () => { const name = document.getElementById("newSweetName").value.trim(); if (!name) return; state.sweetItems.push({ name, color: document.getElementById("newSweetColor").value }); document.getElementById("newSweetName").value = ""; save(true); renderSimpleChips("sweetChips", state.sweetItems, (item) => SWEET_XP[item.color] || 125); };
+    document.getElementById("addSweetBtn").onclick = () => { const name = document.getElementById("newSweetName").value.trim(); if (!name) return; state.sweetItems.push({ name, color: document.getElementById("newSweetColor").value }); document.getElementById("newSweetName").value = ""; save(true); renderSimpleChips("sweetChips", state.sweetItems, sweetItemXp); };
     document.getElementById("addMcdBtn").onclick = () => { const name = document.getElementById("newMcdName").value.trim(); if (!name) return; state.mcdItems.push({ name, color: document.getElementById("newMcdColor").value }); document.getElementById("newMcdName").value = ""; save(true); renderSimpleChips("mcdChips", state.mcdItems, mcdItemXp); };
 
+    let lastBoostMin = -1;
     renderAll();
     pullFromFirebase();
     setInterval(() => {
       checkAutoReset();
       const now = new Date();
+      const fs = getFastState(now, state.lastBookingAt);
       renderBar(now);
       renderStage(now);
+      if (fs.active && fs.boostMinutes !== lastBoostMin) {
+        lastBoostMin = fs.boostMinutes;
+        save(true);
+      }
     }, 1000);
   </script>
 </body>
