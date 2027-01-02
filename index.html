@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101522" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Mahlzeiten-Tracker v19</title>
+  <title>Mahlzeiten-Tracker v20</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./mahlzeiten-icon.png" />
   <link rel="apple-touch-icon" href="./mahlzeiten-icon.png" />
@@ -457,7 +457,7 @@
           </div>
         </details>
 
-        <details class="acc ring-mcd" open>
+        <details class="acc ring-mcd">
           <summary><span>McDonald's &amp; Soßen</span><span class="sub" style="margin:0">A–Z · 3s = löschen</span></summary>
           <div class="acc-body">
             <div id="mcdChips" class="row"></div>
@@ -484,8 +484,8 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v19";
-    const LEGACY_KEYS = ["zerwas_tracker_v18", "zerwas_tracker_v17", "zerwas_tracker_v16", "zerwas_tracker_v15"];
+    const KEY = "zerwas_tracker_v20";
+    const LEGACY_KEYS = ["zerwas_tracker_v19", "zerwas_tracker_v18", "zerwas_tracker_v17", "zerwas_tracker_v16"];
     const FB_DB_URL = "https://mahlzeiten-tracker-764d1-default-rtdb.europe-west1.firebasedatabase.app";
     const FB_STATE_PATH = "/mahlzeitenTracker/zerwas/state.json";
 
@@ -493,7 +493,7 @@
     const FAST_START_HOUR = 8;
     const FAST_GRACE_MINUTES = 60;
     const FAST_WINDOW_MINUTES = 16 * 60;
-    const FAST_DAYS_PER_LEVEL_TARGET = 2.0;
+    const FAST_DAYS_PER_LEVEL_TARGET = 1.8;
 
     const PRODUCE_XP = { green: 85, yellow: 135, red: 190 };
     const BREAD_XP = { green: 110, yellow: 170, red: 230 };
@@ -536,39 +536,50 @@
       };
     }
 
-    function getLevelBoostCap(level) { return Math.round((70 + level * 4) / FAST_DAYS_PER_LEVEL_TARGET); }
+    function getLevelBoostCap(level) {
+      return Math.max(65, Math.round((70 + level * 4) / FAST_DAYS_PER_LEVEL_TARGET));
+    }
 
     function getFastState(now = new Date(), lastBookingAt = null) {
       const hour = now.getHours();
       if (hour < FAST_START_HOUR) {
         const secsToStart = Math.max(1, (FAST_START_HOUR - hour) * 3600 - now.getMinutes() * 60 - now.getSeconds());
-        return { active: false, reason: "before8", secsLeft: secsToStart, boostMinutes: 0 };
+        return { active: false, reason: "before8", secsLeft: secsToStart, boostMinutes: 0, ratio: 0 };
       }
       if (typeof lastBookingAt !== "number" || lastBookingAt <= 0) {
         const dayStart = new Date(now); dayStart.setHours(FAST_START_HOUR, 0, 0, 0);
-        const mins = Math.max(0, Math.min(FAST_WINDOW_MINUTES, Math.floor((now.getTime() - dayStart.getTime()) / 60000)));
-        return { active: mins >= 1, reason: "active", secsLeft: 60 - now.getSeconds(), boostMinutes: mins };
+        const elapsedSecs = Math.max(0, Math.floor((now.getTime() - dayStart.getTime()) / 1000));
+        const boostMinutes = Math.max(1, Math.min(FAST_WINDOW_MINUTES, Math.floor(elapsedSecs / 60) + 1));
+        const ratio = Math.min(1, elapsedSecs / (FAST_WINDOW_MINUTES * 60));
+        return { active: true, reason: "active", secsLeft: 60 - (elapsedSecs % 60), boostMinutes, ratio };
       }
       const elapsedSecs = Math.max(0, Math.floor((now.getTime() - lastBookingAt) / 1000));
       const graceSecs = FAST_GRACE_MINUTES * 60;
-      if (elapsedSecs < graceSecs) return { active: false, reason: "grace", secsLeft: graceSecs - elapsedSecs, boostMinutes: 0 };
+      if (elapsedSecs < graceSecs) {
+        return { active: false, reason: "grace", secsLeft: graceSecs - elapsedSecs, boostMinutes: 0, ratio: 0 };
+      }
       const activeSecs = elapsedSecs - graceSecs;
       const boostMinutes = Math.max(1, Math.min(FAST_WINDOW_MINUTES, Math.floor(activeSecs / 60) + 1));
-      return { active: true, reason: "active", secsLeft: 60 - (activeSecs % 60), boostMinutes };
+      const ratio = Math.min(1, activeSecs / (FAST_WINDOW_MINUTES * 60));
+      return { active: true, reason: "active", secsLeft: 60 - (activeSecs % 60), boostMinutes, ratio };
     }
 
-    function computeFastingBoost(now = new Date(), levelForCap = 10) {
+    function computeFastingBoostExact(now = new Date(), levelForCap = 10) {
       const fs = getFastState(now, state.lastBookingAt);
-      if (!fs.active || fs.boostMinutes <= 0) return 0;
+      if (!fs.active) return 0;
       const cap = getLevelBoostCap(levelForCap);
-      return Math.min(cap, Math.round(cap * Math.min(1, fs.boostMinutes / FAST_WINDOW_MINUTES)));
+      // Mindestens +1 XP pro aktiver Minute nach Karenz (gedeckelt auf cap), damit es nicht auf 0 einfriert
+      const minStep = Math.min(cap, Math.max(1, Math.floor(fs.boostMinutes / 10)));
+      return Math.min(cap, Math.max(minStep, cap * fs.ratio));
     }
 
-    function computeRatePerMinute(levelForCap = 10) { return Number((getLevelBoostCap(levelForCap) / FAST_WINDOW_MINUTES).toFixed(2)); }
+    function computeRatePerMinute(levelForCap = 10) {
+      return Number((getLevelBoostCap(levelForCap) / FAST_WINDOW_MINUTES).toFixed(2));
+    }
 
     function computeLiveRate(usedXp, now = new Date(), levelForCap = 10) {
       const baseRate = usedXp <= DAILY_XP ? Math.round(25 + ((DAILY_XP - usedXp) / DAILY_XP) * 95) : 0;
-      return baseRate + computeFastingBoost(now, levelForCap);
+      return baseRate + computeFastingBoostExact(now, levelForCap);
     }
 
     function cleanCatalog(stateObj) {
@@ -735,8 +746,8 @@
           const remoteDay = remote.state.lastResetDay || today;
           const remoteUpdatedAt = Number(remote.updatedAt || remote.state.updatedAt || 0);
           const localUpdatedAt = Number(state.updatedAt || 0);
-          if (remoteDay === today && remoteUpdatedAt >= localUpdatedAt) {
-            state = normalizeState({ ...remote.state, updatedAt: remoteUpdatedAt || Date.now() });
+          if (remoteDay === today && remoteUpdatedAt > localUpdatedAt) {
+            state = normalizeState({ ...remote.state, updatedAt: remoteUpdatedAt });
             localStorage.setItem(KEY, JSON.stringify(state));
             renderAll();
           }
@@ -760,7 +771,7 @@
       const currentKey = resetDayKey(now);
       if (state.lastResetDay !== currentKey) {
         const estLevel = getLevelInfo(state.baseLevelXp).level;
-        const prevDelta = computeLiveRate(state.usedXp, now, estLevel);
+        const prevDelta = Math.round(computeLiveRate(state.usedXp, now, estLevel));
         state.baseLevelXp = Math.max(0, state.baseLevelXp + prevDelta);
         state.lastResetDay = currentKey;
         state.lastBookingAt = null;
@@ -834,7 +845,7 @@
       renderAll();
     }
 
-    function effectiveLevelXp(now = new Date()) {
+    function effectiveLevelXpExact(now = new Date()) {
       const baseLevel = getLevelInfo(state.baseLevelXp).level;
       return Math.max(0, state.baseLevelXp + computeLiveRate(state.usedXp, now, baseLevel));
     }
@@ -852,14 +863,16 @@
     }
 
     function renderBar(now = new Date()) {
-      const totalXp = effectiveLevelXp(now);
+      const totalXpExact = effectiveLevelXpExact(now);
+      const totalXp = Math.round(totalXpExact);
       const info = getLevelInfo(totalXp);
       const fs = getFastState(now, state.lastBookingAt);
-      const boost = computeFastingBoost(now, info.level);
+      const boostExact = computeFastingBoostExact(now, info.level);
+      const boost = Math.round(boostExact);
       const cap = getLevelBoostCap(info.level);
       const ratePerMin = computeRatePerMinute(info.level);
 
-      document.getElementById("levelXpText").textContent = `Gesamt-XP: ${totalXp}`;
+      document.getElementById("levelXpText").textContent = `Gesamt-XP: ${totalXpExact.toFixed(1)}`;
       document.getElementById("rateBadge").textContent = `Rate: ${fs.active ? `+${ratePerMin}` : "+0"} XP/Min. · Heute: ${state.usedXp} XP`;
       document.getElementById("levelRemainText").textContent = info.level >= 100 ? "Maximal-Level 100 erreicht" : `Noch ${info.remaining} XP bis Level ${info.level + 1}`;
       document.getElementById("xpBarLabel").textContent = info.level >= 100 ? `${totalXp} / ${totalXp} XP (100%)` : `${totalXp} / ${info.nextThreshold} XP (${Math.round(info.pct)}%)`;
@@ -869,7 +882,7 @@
       barFill.style.width = `${info.pct}%`;
       barFill.style.background = info.pct >= 75 ? "linear-gradient(90deg, #facc15, #f97316, #ef4444, #fef08a)" : info.pct >= 40 ? "linear-gradient(90deg, #22c55e, #facc15, #f97316, #fef08a)" : "linear-gradient(90deg, #15803d, #22c55e, #facc15, #4ade80)";
 
-      document.getElementById("bonusSummaryText").textContent = `Bonus-XP: +${boost} / ${cap} XP (Lv.${info.level})`;
+      document.getElementById("bonusSummaryText").textContent = `Bonus-XP: +${boostExact.toFixed(1)} / ${cap} XP (Lv.${info.level})`;
       if (fs.reason === "before8") document.getElementById("hourCountdownText").textContent = `Boost-Start um 08:00 in ${fmtCountdown(fs.secsLeft)}`;
       else if (fs.reason === "grace") document.getElementById("hourCountdownText").textContent = `Karenzzeit läuft: ${fmtCountdown(fs.secsLeft)} bis Boost`;
       else document.getElementById("hourCountdownText").textContent = `Nächste XP-Rate in ${fmtCountdown(fs.secsLeft)} · ${fs.boostMinutes} Min.`;
@@ -885,7 +898,7 @@
       const banner = document.getElementById("streakBanner"), label = document.getElementById("streakLabel"), pill = document.getElementById("streakPill"), badge = document.getElementById("statusBadge"), stampBox = document.getElementById("stampBox");
       banner.className = "streak-banner"; pill.className = "streak-pill"; badge.className = "status-badge"; stampBox.className = "stamp-box";
 
-      if (fs.active && boost > 0) {
+      if (fs.active && boostExact > 0) {
         label.textContent = `Minütlicher Boost aktiv (${fs.boostMinutes} Min. · +${ratePerMin} XP/Min.)`;
         pill.textContent = `+${boost} XP`;
         if (fs.boostMinutes >= 360) { banner.classList.add("active-high"); pill.classList.add("gold"); badge.classList.add("boost-high"); stampBox.classList.add("glow-gold"); }
@@ -897,7 +910,7 @@
     }
 
     function renderStage(now = new Date()) {
-      const { level } = getLevelInfo(effectiveLevelXp(now)), stage = getStage(level);
+      const { level } = getLevelInfo(Math.round(effectiveLevelXpExact(now))), stage = getStage(level);
       document.getElementById("levelText").textContent = `Level ${level} / 100`;
       document.getElementById("stageText").textContent = `${stage.name} · ${stage.stamp}`;
       document.getElementById("skyTop").setAttribute("stop-color", stage.skyTop);
