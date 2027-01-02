@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101522" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Mahlzeiten-Tracker v20</title>
+  <title>Mahlzeiten-Tracker v21</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./mahlzeiten-icon.png" />
   <link rel="apple-touch-icon" href="./mahlzeiten-icon.png" />
@@ -282,8 +282,8 @@
           <div class="sub" id="stageText">Feld-Neuling · Start-Markierer</div>
         </div>
         <div class="status-badge" id="statusBadge">
-          <div style="font-weight:800;font-size:0.92rem" id="levelXpText">Gesamt-XP: 898</div>
-          <div class="sub" style="margin:0" id="rateBadge">Rate: +0 XP/Min. · Heute: 0 XP</div>
+          <div style="font-weight:800;font-size:0.92rem" id="levelXpText">Gesamt-XP: 898.0</div>
+          <div class="sub" style="margin:0" id="rateBadge">Rate: +1.04 XP/Min. · Heute: 0 XP</div>
         </div>
       </div>
 
@@ -368,7 +368,7 @@
         <div class="xp-bar-label" id="xpBarLabel">898 / 916 XP (98%)</div>
       </div>
       <div class="below-bar-row">
-        <div class="bonus-tag" id="bonusSummaryText">Bonus-XP: +0 XP</div>
+        <div class="bonus-tag" id="bonusSummaryText">Bonus-XP: +0.0 / 1000 XP</div>
         <div class="countdown-tag" id="hourCountdownText">Karenzzeit: 60 Min. nach Buchung</div>
       </div>
       <div class="budget-subtle">
@@ -484,16 +484,15 @@
   </div>
 
   <script>
-    const KEY = "zerwas_tracker_v20";
-    const LEGACY_KEYS = ["zerwas_tracker_v19", "zerwas_tracker_v18", "zerwas_tracker_v17", "zerwas_tracker_v16"];
+    const KEY = "zerwas_tracker_v21";
+    const LEGACY_KEYS = ["zerwas_tracker_v20", "zerwas_tracker_v19", "zerwas_tracker_v18", "zerwas_tracker_v17"];
     const FB_DB_URL = "https://mahlzeiten-tracker-764d1-default-rtdb.europe-west1.firebasedatabase.app";
     const FB_STATE_PATH = "/mahlzeitenTracker/zerwas/state.json";
 
     const DAILY_XP = 2000;
     const FAST_START_HOUR = 8;
     const FAST_GRACE_MINUTES = 60;
-    const FAST_WINDOW_MINUTES = 16 * 60;
-    const FAST_DAYS_PER_LEVEL_TARGET = 1.8;
+    const FAST_WINDOW_MINUTES = 16 * 60; // 960 Min. (08:00 - 00:00)
 
     const PRODUCE_XP = { green: 85, yellow: 135, red: 190 };
     const BREAD_XP = { green: 110, yellow: 170, red: 230 };
@@ -536,8 +535,9 @@
       };
     }
 
+    // 1.000 XP/Tag Basis ab Level 10 (1,04 XP/Min.), +20 XP pro weiterem Level
     function getLevelBoostCap(level) {
-      return Math.max(65, Math.round((70 + level * 4) / FAST_DAYS_PER_LEVEL_TARGET));
+      return 1000 + Math.max(0, level - 10) * 20;
     }
 
     function getFastState(now = new Date(), lastBookingAt = null) {
@@ -568,9 +568,7 @@
       const fs = getFastState(now, state.lastBookingAt);
       if (!fs.active) return 0;
       const cap = getLevelBoostCap(levelForCap);
-      // Mindestens +1 XP pro aktiver Minute nach Karenz (gedeckelt auf cap), damit es nicht auf 0 einfriert
-      const minStep = Math.min(cap, Math.max(1, Math.floor(fs.boostMinutes / 10)));
-      return Math.min(cap, Math.max(minStep, cap * fs.ratio));
+      return Math.min(cap, cap * fs.ratio);
     }
 
     function computeRatePerMinute(levelForCap = 10) {
