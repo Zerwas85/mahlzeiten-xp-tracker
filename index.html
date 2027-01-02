@@ -352,12 +352,12 @@
         <div class="xp-bar-label" id="xpBarLabel">898 / 916 XP (98%)</div>
       </div>
       <div class="below-bar-row">
-        <div class="bonus-tag" id="bonusSummaryText">Bonus-XP: +63 XP (1 Std.)</div>
-        <div class="countdown-tag" id="hourCountdownText">Nächster Boost in 60 Min. · dranbleiben!</div>
+        <div class="bonus-tag" id="bonusSummaryText">Bonus-XP: +0 XP</div>
+        <div class="countdown-tag" id="hourCountdownText">Läuft minütlich ab 08:00 Uhr</div>
       </div>
       <div class="budget-subtle">
-        <span id="dailyBudgetText">Heute: 780 / 2.000 XP verbraucht (1.220 übrig)</span>
-        <span id="lastDeductText">Letzter Abzug: 110 XP</span>
+        <span id="dailyBudgetText">Heute: 0 / 2.000 XP verbraucht (2.000 übrig)</span>
+        <span id="lastDeductText">Letzter Abzug: 0 XP</span>
       </div>
       <div class="mini-budget-bar">
         <div class="mini-budget-fill" id="miniBudgetFill"></div>
@@ -368,8 +368,8 @@
       <summary><span>? Hilfe bei der Einordnung</span><span class="sub" style="margin:0">aufklappen</span></summary>
       <div class="legend-body">
         <div class="legend-line"><span class="dot dot-green"></span><span><strong>Grün:</strong> Naturbelassen / mager, nicht paniert, kein Ölbad (Kartoffeln, Gemüse, Puten-/Hähnchenbrust, Ei).</span></div>
-        <div class="legend-line"><span class="dot dot-yellow"></span><span><strong>Gelb:</strong> Normales Alltagsessen / leicht verarbeitet (Brot, Nudeln, Käse, 1 TL Butter, 1 EL Öl, kleine Pommes).</span></div>
-        <div class="legend-line"><span class="dot dot-red"></span><span><strong>Rot:</strong> Stark verarbeitet, paniert + Pfanne/Fritteuse, fettig oder süß (1 EL Butter, Bockwurst, Kassler, Chips, Mayo).</span></div>
+        <div class="legend-line"><span class="dot dot-yellow"></span><span><strong>Gelb:</strong> Normales Alltagsessen / leicht verarbeitet (Brot, Nudeln, Käse, 1 TL Butter, 1 EL Öl, kleine Pommes, Hähnchenkeule Ofen).</span></div>
+        <div class="legend-line"><span class="dot dot-red"></span><span><strong>Rot:</strong> Stark verarbeitet, paniert + Pfanne/Fritteuse, fettig oder süß (1 EL Butter, Wiener Wurst, Bockwurst, Kassler, Chips, Mayo).</span></div>
       </div>
     </details>
 
@@ -378,7 +378,7 @@
         <details class="acc ring-green">
           <summary><span>Brot &amp; Co. · Direkt-Klick</span><span class="sub" style="margin:0">aufklappen · 3s = löschen</span></summary>
           <div class="acc-body">
-            <div class="sub">Jedes Antippen bucht sofort einzeln (Brot und Beilage getrennt).</div>
+            <div class="sub">Alphabetisch sortiert · jedes Antippen bucht sofort einzeln.</div>
             <div id="breadChips" class="row"></div>
             <div id="savedBreadMenus" style="display:grid;gap:6px"></div>
             <div class="row">
@@ -396,7 +396,7 @@
         <details class="acc ring-yellow">
           <summary><span>Warme Mahlzeiten · Direkt-Klick</span><span class="sub" style="margin:0">aufklappen · 3s = löschen</span></summary>
           <div class="acc-body">
-            <div class="sub">Einzelne Zutaten und Fette direkt antippen (Normalportionen).</div>
+            <div class="sub">Alphabetisch sortiert · Normalportionen (Fette direkt antippen).</div>
             <div id="warmChips" class="row"></div>
             <div class="row">
               <select id="warmSize">
@@ -468,9 +468,8 @@
 
     const DAILY_XP = 2000;
     const FAST_WINDOW_START_HOUR = 8;
-    const FAST_WINDOW_HOURS = 16;
-    const FAST_MAX_XP = 1000;
-    const FAST_XP_PER_HOUR = Math.round(FAST_MAX_XP / FAST_WINDOW_HOURS);
+    const FAST_WINDOW_MINUTES = 16 * 60; // 960 Min. (08:00 bis 00:00)
+    const FAST_DAYS_PER_LEVEL_TARGET = 2.0; // ~2 Tage ohne Überziehung für ein volles Level
 
     const BREAD_XP = { green: 110, yellow: 170, red: 230 };
     const WARM_XP = { green: 240, yellow: 360, red: 500 };
@@ -500,42 +499,87 @@
       badge.style.borderColor = border;
     }
 
-    function getFastHours(now = new Date(), lastBookingAt = null) {
+    function getLevelInfo(xp) {
+      let level = 1, needed = 70, acc = 0;
+      while (level < 100 && acc + needed <= xp) { acc += needed; level += 1; needed = 70 + level * 4; }
+      const inLevel = Math.max(0, xp - acc);
+      return {
+        level,
+        needed,
+        remaining: level >= 100 ? 0 : Math.max(0, needed - inLevel),
+        nextThreshold: acc + needed,
+        pct: level >= 100 ? 100 : Math.max(0, Math.min(100, (inLevel / needed) * 100))
+      };
+    }
+
+    function getFastMinutes(now = new Date(), lastBookingAt = null) {
       const hour = now.getHours();
       if (hour < FAST_WINDOW_START_HOUR) return 0;
       const dayStart = new Date(now);
       dayStart.setHours(FAST_WINDOW_START_HOUR, 0, 0, 0);
       let anchor = dayStart.getTime();
       if (typeof lastBookingAt === "number" && lastBookingAt > anchor) anchor = lastBookingAt;
-      return Math.max(0, Math.min(FAST_WINDOW_HOURS, Math.floor((now.getTime() - anchor) / 3600000)));
+      const elapsedMins = Math.floor((now.getTime() - anchor) / 60000);
+      return Math.max(0, Math.min(FAST_WINDOW_MINUTES, elapsedMins));
     }
 
-    function computeFastingBoost(now = new Date()) {
-      const hours = getFastHours(now, state.lastBookingAt);
-      if (hours <= 0) return 0;
-      if (hours >= FAST_WINDOW_HOURS) return FAST_MAX_XP;
-      return Math.min(FAST_MAX_XP, hours * FAST_XP_PER_HOUR);
+    function getLevelBoostCap(level) {
+      const neededForLevel = 70 + level * 4;
+      return Math.round(neededForLevel / FAST_DAYS_PER_LEVEL_TARGET);
     }
 
-    function computeLiveRate(usedXp, now = new Date()) {
+    function computeFastingBoost(now = new Date(), levelForCap = 10) {
+      const mins = getFastMinutes(now, state.lastBookingAt);
+      if (mins <= 0) return 0;
+      const cap = getLevelBoostCap(levelForCap);
+      const ratio = mins / FAST_WINDOW_MINUTES;
+      return Math.min(cap, Math.round(cap * ratio));
+    }
+
+    function computeLiveRate(usedXp, now = new Date(), levelForCap = 10) {
       let baseRate;
       if (usedXp <= DAILY_XP) {
         const savedRatio = (DAILY_XP - usedXp) / DAILY_XP;
         baseRate = Math.round(25 + savedRatio * 95);
       } else {
-        baseRate = -Math.min(120, Math.round((usedXp - DAILY_XP) * 0.04));
+        // Überziehung erzeugt keine Strafpunkte für den Boost, nur Basis-Abzug bleibt gedeckelt
+        baseRate = 0;
       }
-      return baseRate + computeFastingBoost(now);
+      return baseRate + computeFastingBoost(now, levelForCap);
     }
 
-    function ensureFatItems(stateObj) {
-      if (!stateObj.breadItems.some((i) => i.name.toLowerCase().includes("1 tl butter"))) stateObj.breadItems.push({ name: "1 TL Butter", color: "yellow" });
-      if (!stateObj.warmItems.some((i) => i.name.toLowerCase().includes("1 el butter"))) stateObj.warmItems.push({ name: "1 EL Butter", color: "red" });
-      if (!stateObj.warmItems.some((i) => i.name.toLowerCase().includes("1 el öl"))) stateObj.warmItems.push({ name: "1 EL Öl", color: "yellow" });
+    function ensureItems(stateObj) {
+      const addIfMissing = (arr, name, color) => {
+        if (!arr.some((i) => i.name.toLowerCase() === name.toLowerCase())) {
+          arr.push({ name, color });
+        }
+      };
+
+      addIfMissing(stateObj.breadItems, "1 TL Butter", "yellow");
+      addIfMissing(stateObj.breadItems, "Wiener Wurst (1 Stück)", "red");
+      addIfMissing(stateObj.breadItems, "Ei (gekocht)", "green");
+      addIfMissing(stateObj.breadItems, "Gurke", "green");
+      addIfMissing(stateObj.breadItems, "Tomate", "green");
+      addIfMissing(stateObj.breadItems, "Remoulade", "red");
+
+      addIfMissing(stateObj.warmItems, "1 EL Butter", "red");
+      addIfMissing(stateObj.warmItems, "1 EL Öl", "yellow");
+      addIfMissing(stateObj.warmItems, "Hähnchenkeule (Ofen, frittiert)", "yellow");
+      addIfMissing(stateObj.warmItems, "Brokkoli", "green");
+      addIfMissing(stateObj.warmItems, "Reis (gekocht)", "yellow");
+      addIfMissing(stateObj.warmItems, "Schnitzel (paniert)", "red");
+
+      addIfMissing(stateObj.sweetItems, "Gummibärchen", "red");
+      addIfMissing(stateObj.sweetItems, "Joghurt (natur)", "green");
+      addIfMissing(stateObj.sweetItems, "Keks", "yellow");
+
+      addIfMissing(stateObj.mcdItems, "Chicken McNuggets (6er)", "yellow");
+      addIfMissing(stateObj.mcdItems, "McChicken", "yellow");
+      addIfMissing(stateObj.mcdItems, "Salat", "green");
     }
 
     function defaultState() {
-      return {
+      const base = {
         lastResetDay: resetDayKey(),
         lastBookingAt: null,
         updatedAt: Date.now(),
@@ -547,13 +591,15 @@
           { name: "Putenbrust", color: "green" }, { name: "Hähnchenbrust", color: "green" }, { name: "Mehrkornbrot", color: "green" },
           { name: "Sandwichbrot", color: "yellow" }, { name: "Geflügelwurst", color: "yellow" }, { name: "Zwiebelmettwurst", color: "yellow" },
           { name: "Frischkäse Knoblauch", color: "yellow" }, { name: "Käse", color: "yellow" }, { name: "1 TL Butter", color: "yellow" },
-          { name: "Salami", color: "red" }, { name: "Mayo Kania", color: "red" }, { name: "Bockwurst", color: "red" }
+          { name: "Salami", color: "red" }, { name: "Mayo Kania", color: "red" }, { name: "Bockwurst", color: "red" },
+          { name: "Wiener Wurst (1 Stück)", color: "red" }
         ],
         warmItems: [
           { name: "Kartoffeln", color: "green" }, { name: "Rotkohl", color: "green" }, { name: "Penne (125 g)", color: "yellow" },
           { name: "Pesto (½ Glas)", color: "yellow" }, { name: "Soße", color: "yellow" }, { name: "1 EL Öl", color: "yellow" },
           { name: "Backofen-Pommes (klein / ~150 g)", color: "yellow" }, { name: "Backofen-Pommes (groß / 300+ g)", color: "red" },
-          { name: "Kassler", color: "red" }, { name: "1 EL Butter", color: "red" }
+          { name: "Kassler", color: "red" }, { name: "1 EL Butter", color: "red" },
+          { name: "Hähnchenkeule (Ofen, frittiert)", color: "yellow" }
         ],
         sweetItems: [{ name: "Chips", color: "red" }, { name: "Schokolade", color: "red" }],
         mcdItems: [
@@ -569,12 +615,14 @@
         savedWarmMenus: [{ name: "Kassler mit Kartoffeln", items: ["Kartoffeln", "Rotkohl", "Soße", "Kassler"], color: "yellow" }],
         counts: {}
       };
+      ensureItems(base);
+      return base;
     }
 
     function normalizeState(raw) {
       const base = defaultState();
       const merged = { ...base, ...(raw || {}) };
-      ensureFatItems(merged);
+      ensureItems(merged);
       if (typeof merged.updatedAt !== "number") merged.updatedAt = Date.now();
       if (!merged.counts || typeof merged.counts !== "object") merged.counts = {};
       return merged;
@@ -667,7 +715,8 @@
       const now = new Date();
       const currentKey = resetDayKey(now);
       if (state.lastResetDay !== currentKey) {
-        const prevDelta = computeLiveRate(state.usedXp, now);
+        const estLevel = getLevelInfo(state.baseLevelXp).level;
+        const prevDelta = computeLiveRate(state.usedXp, now, estLevel);
         state.baseLevelXp = Math.max(0, state.baseLevelXp + prevDelta);
         state.lastResetDay = currentKey;
         state.lastBookingAt = null;
@@ -697,9 +746,17 @@
       const factor = Number(document.getElementById("warmSize").value) || 1;
       if (n.includes("1 el butter")) return 130;
       if (n.includes("1 el öl")) return 85;
+      if (n.includes("hähnchenkeule")) return Math.round(360 * factor);
       return Math.round((WARM_XP[item.color] || 320) * factor);
     }
-    function breadItemXp(item) { return item.name.toLowerCase().includes("1 tl butter") ? 60 : (BREAD_XP[item.color] || 150); }
+
+    function breadItemXp(item) {
+      const n = item.name.toLowerCase();
+      if (n.includes("1 tl butter")) return 60;
+      if (n.includes("wiener wurst")) return 240;
+      return BREAD_XP[item.color] || 150;
+    }
+
     function mcdItemXp(item) {
       const n = item.name.toLowerCase();
       if (n.includes("nugget")) return item.color === "red" ? 65 : 45;
@@ -717,55 +774,73 @@
       renderAll();
     }
 
-    function effectiveLevelXp(now = new Date()) { return Math.max(0, state.baseLevelXp + computeLiveRate(state.usedXp, now)); }
-    function getLevelInfo(xp) {
-      let level = 1, needed = 70, acc = 0;
-      while (level < 100 && acc + needed <= xp) { acc += needed; level += 1; needed = 70 + level * 4; }
-      const inLevel = Math.max(0, xp - acc);
-      return { level, remaining: level >= 100 ? 0 : Math.max(0, needed - inLevel), nextThreshold: acc + needed, pct: level >= 100 ? 100 : Math.max(0, Math.min(100, (inLevel / needed) * 100)) };
+    function effectiveLevelXp(now = new Date()) {
+      const baseLevel = getLevelInfo(state.baseLevelXp).level;
+      return Math.max(0, state.baseLevelXp + computeLiveRate(state.usedXp, now, baseLevel));
     }
+
     function getStage(level) {
       let s = STAGES[0];
       for (const item of STAGES) if (level >= item.min) s = item;
       return s;
     }
-    function getHourCountdownText(now = new Date()) {
+
+    function getMinuteCountdownText(now = new Date()) {
       const hour = now.getHours();
-      if (hour < FAST_WINDOW_START_HOUR) return `Boost-Start in ${Math.max(1, (FAST_WINDOW_START_HOUR - hour) * 60 - now.getMinutes())} Min. · gleich geht's los!`;
-      const hours = getFastHours(now, state.lastBookingAt);
-      if (hours >= FAST_WINDOW_HOURS) return "Tages-Bonus voll ausgeschöpft · stark!";
-      const dayStart = new Date(now); dayStart.setHours(FAST_WINDOW_START_HOUR, 0, 0, 0);
-      const anchor = (typeof state.lastBookingAt === "number" && state.lastBookingAt > dayStart.getTime()) ? state.lastBookingAt : dayStart.getTime();
-      const minsLeft = Math.max(1, 60 - (Math.floor((now.getTime() - anchor) / 60000) % 60));
-      return `Nächster Boost in ${minsLeft} Min. · dranbleiben!`;
+      if (hour < FAST_WINDOW_START_HOUR) {
+        const minsToEight = (FAST_WINDOW_START_HOUR - hour) * 60 - now.getMinutes();
+        return `Boost-Start in ${Math.max(1, minsToEight)} Min. · läuft ab 08:00 minütlich`;
+      }
+      const mins = getFastMinutes(now, state.lastBookingAt);
+      if (mins >= FAST_WINDOW_MINUTES) return "Tages-Bonus voll erreicht · läuft weiter";
+      const secsLeft = 60 - now.getSeconds();
+      return `Nächste Bonus-Minute in ${secsLeft}s · ${mins} Min. aktiv`;
     }
 
     function renderBar(now = new Date()) {
-      const totalXp = effectiveLevelXp(now), info = getLevelInfo(totalXp), boost = computeFastingBoost(now), hours = getFastHours(now, state.lastBookingAt);
+      const totalXp = effectiveLevelXp(now);
+      const info = getLevelInfo(totalXp);
+      const mins = getFastMinutes(now, state.lastBookingAt);
+      const boost = computeFastingBoost(now, info.level);
+      const cap = getLevelBoostCap(info.level);
+
       document.getElementById("levelXpText").textContent = `Gesamt-XP: ${totalXp}`;
       document.getElementById("todayUsedBadge").textContent = `Heute genutzt: ${state.usedXp} XP`;
       document.getElementById("levelRemainText").textContent = info.level >= 100 ? "Maximal-Level 100 erreicht" : `Noch ${info.remaining} XP bis Level ${info.level + 1}`;
       document.getElementById("xpBarLabel").textContent = info.level >= 100 ? `${totalXp} / ${totalXp} XP (100%)` : `${totalXp} / ${info.nextThreshold} XP (${Math.round(info.pct)}%)`;
       document.getElementById("levelMetricsText").textContent = info.level >= 100 ? `Gesamt: ${totalXp} XP` : `Gesamt: ${totalXp} XP · Ziel Level ${info.level + 1}: ${info.nextThreshold} XP`;
+
       const barFill = document.getElementById("xpBarFill");
       barFill.style.width = `${info.pct}%`;
       barFill.style.background = info.pct >= 75 ? "linear-gradient(90deg, #facc15, #f97316, #ef4444, #fef08a)" : info.pct >= 40 ? "linear-gradient(90deg, #22c55e, #facc15, #f97316, #fef08a)" : "linear-gradient(90deg, #15803d, #22c55e, #facc15, #4ade80)";
-      document.getElementById("bonusSummaryText").textContent = hours >= 1 ? `Bonus-XP: +${boost} XP (${hours} Std.)` : "Bonus-XP: +0 XP";
-      document.getElementById("hourCountdownText").textContent = getHourCountdownText(now);
-      const remainBudget = DAILY_XP - state.usedXp, budgetPct = Math.max(0, Math.min(100, (remainBudget / DAILY_XP) * 100));
+
+      document.getElementById("bonusSummaryText").textContent = `Bonus-XP: +${boost} / ${cap} XP (Lv.${info.level})`;
+      document.getElementById("hourCountdownText").textContent = getMinuteCountdownText(now);
+
+      const remainBudget = DAILY_XP - state.usedXp;
+      const budgetPct = Math.max(0, Math.min(100, (remainBudget / DAILY_XP) * 100));
       document.getElementById("dailyBudgetText").textContent = remainBudget >= 0 ? `Heute: ${state.usedXp} / ${DAILY_XP} XP verbraucht (${remainBudget} übrig)` : `Heute: ${state.usedXp} / ${DAILY_XP} XP verbraucht (${Math.abs(remainBudget)} über Budget)`;
       document.getElementById("lastDeductText").textContent = `Letzter Abzug: ${state.lastDeduct} XP`;
+
       const miniFill = document.getElementById("miniBudgetFill");
       miniFill.style.width = `${budgetPct}%`;
       miniFill.style.background = budgetPct < 25 ? "#ef4444" : budgetPct < 55 ? "#facc15" : "rgba(74, 222, 128, 0.75)";
+
       const banner = document.getElementById("streakBanner"), label = document.getElementById("streakLabel"), pill = document.getElementById("streakPill"), badge = document.getElementById("statusBadge"), stampBox = document.getElementById("stampBox");
       banner.className = "streak-banner"; pill.className = "streak-pill"; badge.className = "status-badge"; stampBox.className = "stamp-box";
-      if (hours >= 1 && boost > 0) {
-        label.textContent = `Bonus aktiv: ${hours === 1 ? "1 Std. in Folge" : `${hours} Std. in Folge`} ohne Buchung`;
+
+      if (mins >= 1 && boost > 0) {
+        const std = Math.floor(mins / 60);
+        const remMin = mins % 60;
+        const timeStr = std > 0 ? `${std} Std. ${remMin} Min.` : `${remMin} Min.`;
+        label.textContent = `Bonus läuft minütlich: ${timeStr} ohne Buchung`;
         pill.textContent = `+${boost} XP`;
-        if (hours >= 6) { banner.classList.add("active-high"); pill.classList.add("gold"); badge.classList.add("boost-high"); stampBox.classList.add("glow-gold"); }
+        if (mins >= 360) { banner.classList.add("active-high"); pill.classList.add("gold"); badge.classList.add("boost-high"); stampBox.classList.add("glow-gold"); }
         else { banner.classList.add("active-low"); badge.classList.add("boost-low"); stampBox.classList.add("glow-cyan"); }
-      } else { label.textContent = "Pausen-Boost läuft im Fenster 08:00–23:59 (+63 XP/Std.)"; pill.textContent = "+0 XP"; }
+      } else {
+        label.textContent = "Pausen-Boost läuft minütlich ab 08:00 Uhr (Level-skaliert)";
+        pill.textContent = "+0 XP";
+      }
     }
 
     function renderStage(now = new Date()) {
@@ -792,11 +867,17 @@
 
     function renderSimpleChips(boxId, items, xpFn) {
       const box = document.getElementById(boxId); box.innerHTML = "";
-      items.forEach((item, idx) => {
+      const sorted = items.slice().sort((a, b) => a.name.localeCompare(b.name, "de", { sensitivity: "base" }));
+      sorted.forEach((item) => {
         const chip = document.createElement("div"); chip.className = "chip";
         chip.innerHTML = `<span class="dot dot-${item.color}"></span>${item.name}`;
         attachLongPress(chip, () => bookXp(item.name, xpFn(item)), () => {
-          if (confirm(`Möchtest du „${item.name}“ löschen?`)) { items.splice(idx, 1); save(true); renderSimpleChips(boxId, items, xpFn); }
+          if (confirm(`Möchtest du „${item.name}“ löschen?`)) {
+            const idx = items.findIndex((x) => x.name === item.name && x.color === item.color);
+            if (idx >= 0) items.splice(idx, 1);
+            save(true);
+            renderSimpleChips(boxId, items, xpFn);
+          }
         });
         box.appendChild(chip);
       });
@@ -826,7 +907,9 @@
       const box = document.getElementById("summaryList");
       const today = resetDayKey();
       document.getElementById("summaryHeading").textContent = `Zusammenfassung · Heute (${today})`;
-      const entries = state.lastResetDay === today ? Object.entries(state.counts).filter(([, n]) => n > 0) : [];
+      const entries = state.lastResetDay === today
+        ? Object.entries(state.counts).filter(([, n]) => n > 0).sort((a, b) => a[0].localeCompare(b[0], "de"))
+        : [];
       if (!entries.length) { box.innerHTML = '<div class="sub">Heute noch nichts erfasst.</div>'; return; }
       box.innerHTML = "";
       entries.forEach(([label, count]) => {
@@ -855,7 +938,12 @@
 
     renderAll();
     pullFromFirebase();
-    setInterval(renderAll, 30000);
+    setInterval(() => {
+      checkAutoReset();
+      const now = new Date();
+      renderBar(now);
+      renderStage(now);
+    }, 1000);
   </script>
 </body>
 </html>
